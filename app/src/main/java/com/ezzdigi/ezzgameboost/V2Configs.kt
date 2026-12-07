@@ -216,7 +216,7 @@ internal fun parseV2Json(json: String): List<Pair<String, String>>? {
             for (i in 0 until minOf(arr.length(), 100)) {
                 val c = arr.optJSONObject(i) ?: continue
                 var link = ""
-                for (k in arrayOf("link", "uri", "url", "config", "conf", "vless", "vmess", "trojan")) {
+                for (k in arrayOf("link", "uri", "url", "config", "conf", "vless", "vmess", "trojan", "ss")) {
                     val v = c.optString(k, "").trim()
                     if (v.isNotEmpty() && parseV2Link(v) != null) { link = v; break }
                 }
@@ -738,6 +738,40 @@ internal fun v2PairsFromMixedJson(json: String): List<Pair<String, String>> {
                     break
                 }
             }
+        }
+    } catch (_: Exception) {
+    }
+    return out
+}
+
+
+// Location info (country/city/flag/lat/lng/displayName/group) that the panel stores beside a V2 link,
+// exactly like for WireGuard entries. Key = hash of the parsed link (V2Item.raw).
+internal fun v2MetaFromJson(json: String): Map<String, JSONObject> {
+    val out = HashMap<String, JSONObject>()
+    try {
+        val arr = JSONObject(json).optJSONArray("configs") ?: return out
+        for (i in 0 until minOf(arr.length(), 200)) {
+            val c = arr.optJSONObject(i) ?: continue
+            var raw = ""
+            for (k in arrayOf("link", "uri", "url", "config", "conf", "vless", "vmess", "trojan", "ss")) {
+                val v = c.optString(k, "").trim()
+                if (v.isNotEmpty() && !v.contains("[Interface]")) {
+                    val it0 = parseV2Link(v)
+                    if (it0 != null) { raw = it0.raw; break }
+                }
+            }
+            if (raw.isEmpty()) continue
+            val m = JSONObject()
+            for (k in arrayOf("displayName", "group", "country", "countryCode", "city", "flag")) {
+                val v = c.optString(k, "").trim()
+                if (v.isNotEmpty()) m.put(k, v)
+            }
+            if (c.has("lat") && c.has("lng")) {
+                m.put("lat", c.optDouble("lat"))
+                m.put("lng", c.optDouble("lng"))
+            }
+            if (m.length() > 0) out[raw.hashCode().toString()] = m
         }
     } catch (_: Exception) {
     }
