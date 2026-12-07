@@ -228,6 +228,7 @@ class MainActivity : Activity() {
     internal var pendingWg: String? = null
     internal var pendingWgTest: String? = null
     internal var pendingWgTestSpeed = true
+    internal var pendingWgBatch: ArrayList<String>? = null
     internal val wgTestRes = HashMap<String, String>()
     internal var importName = ""
     internal var pendingDns: DnsProvider? = null
@@ -798,6 +799,11 @@ class MainActivity : Activity() {
             pendingWgTest = null
             if (resultCode == Activity.RESULT_OK && n != null) runWgTest(n, pendingWgTestSpeed)
             else toast("اجازه‌ی VPN داده نشد؛ بدون آن تست ممکن نیست.")
+        } else if (requestCode == 4761) {
+            val batch = pendingWgBatch
+            pendingWgBatch = null
+            if (resultCode == Activity.RESULT_OK && !batch.isNullOrEmpty()) runWgBatch(batch)
+            else toast("اجازه‌ی VPN داده نشد؛ بدون آن تست گروهی ممکن نیست.")
         } else if (requestCode == 4731) {
             val uri = data?.data
             if (resultCode == Activity.RESULT_OK && uri != null) importDnsWgFromUri(uri)
