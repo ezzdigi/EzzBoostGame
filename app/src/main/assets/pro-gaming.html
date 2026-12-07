@@ -3,89 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>EzzGameBoost Pro Gaming</title>
+<title>EzzGameBOOST - Pro Gaming</title>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#08090f;color:#f5efff;font-family:Tahoma,Arial}
-.app{min-height:100dvh;display:flex;flex-direction:column;background:#08090f}
-header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#090a10;border-bottom:1px solid #252033;flex:none}
-.brand{font-size:21px;font-weight:900;direction:ltr}.brand b{color:#ffbd45}
-.live{font-size:10px;color:#83e5dc;border:1px solid #326b70;border-radius:20px;padding:8px 10px}
-main{flex:1;padding:16px;background:radial-gradient(ellipse at 50% 10%,#241044,#120c25 65%,#100b20)}
-.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-h1{font-size:23px;margin:0} .sub{font-size:11px;color:#aaa2bd;margin-top:6px}
-.globe{height:128px;border:1px solid #68449a66;border-radius:18px;margin-bottom:14px;display:grid;place-items:center;background:radial-gradient(circle at center,#25204d,#101020 70%);overflow:hidden}
-.globe .earth{font-size:62px;filter:drop-shadow(0 0 20px #7c42ff)}
-.globe p{font-size:10px;color:#b9a8df;margin:4px 0 0}
-.list{display:grid;gap:10px}
-.empty{padding:24px 12px;text-align:center;border:1px dashed #66518a;border-radius:16px;color:#c5b7df;font-size:13px;line-height:2}
-.server{border:1px solid #624b8b88;border-radius:15px;padding:12px;background:#ffffff09}
-.server.active{border-color:#35d6a5;background:#0eaa7a1a;box-shadow:0 0 18px #25d99a22}
-.info{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.name{font-size:14px;font-weight:bold}.location{font-size:10px;color:#aaa2bd;margin-top:5px}
-.ping{font-size:10px;color:#72e6c1;direction:ltr;text-align:left;white-space:pre-line}
-.actions{display:flex;gap:8px;margin-top:11px}
-button{flex:1;border:1px solid #8e65ca88;border-radius:11px;padding:11px 8px;background:#ffffff0b;color:#f4eaff;font-weight:bold;font-size:12px}
-button.connect{background:linear-gradient(90deg,#763cff,#a52bd5);border:0}
-button.disconnect{background:linear-gradient(90deg,#087d68,#13a982);border:0}
-button:disabled{opacity:.55}
-.status{min-height:22px;text-align:center;color:#cbbaff;font-size:11px;margin-top:14px;line-height:1.8}
-.foot{text-align:center;color:#82799e;font-size:9px;line-height:1.9;margin-top:16px}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#08090f;color:#f5efff;font-family:Tahoma,Arial,sans-serif}
+.app{height:100dvh;min-height:100%;display:flex;flex-direction:column;background:#08090f}
+header{height:68px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#090a10;border-bottom:1px solid #252033}
+.brand{font-size:23px;font-weight:bold;direction:ltr}.brand b{color:#ffbd45}.ver{font-size:11px;color:#ffbd45;border:1px solid #ffbd45;border-radius:20px;padding:6px;margin-left:5px}
+main{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px 20px 18px;background:radial-gradient(ellipse at 50% 40%,#241044,#120c25 65%,#100b20);overflow-y:auto;overscroll-behavior:contain}
+.head{display:flex;justify-content:space-between;align-items:center;min-height:54px}h1{font-size:24px;margin:0}small{font-size:10px;color:#aaa2bd;display:block;margin-top:5px}.live{font-size:10px;color:#83e5dc;border:1px solid #326b70;border-radius:18px;padding:9px;direction:ltr;white-space:nowrap}
+.globearea{height:174px;min-height:150px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid #49345f;border-radius:24px;background:radial-gradient(ellipse at center,#24164a,#130d25 72%);margin:2px 0 8px}.globe{font-size:88px;line-height:1;filter:drop-shadow(0 0 22px #087dff)}.globe-caption{font-size:11px;color:#aaa2bd;margin-top:10px;text-align:center}
+#servers{display:flex;flex-direction:column;gap:12px}.empty{text-align:center;padding:24px 12px;color:#b9acd9;font-size:12px;border:1px solid #49345f;border-radius:18px;background:#1a1230}
+.card{border:1px solid #51406e;border-radius:21px;background:linear-gradient(145deg,#24183f,#1b1232);padding:15px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 5px 16px #0002}.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.server-title{font-size:16px;color:#f7f1ff}.server-meta{font-size:11px;color:#aaa2bd;margin-top:7px}.flag{color:#19bfff}.state{font-size:10px;color:#83e5dc;white-space:nowrap;padding-top:5px}.result{font-size:11px;line-height:1.7;color:#b9e8df;white-space:pre-line;display:none}.result.show{display:block}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{font-family:inherit;color:#fff;border:1px solid #6f4a9f;border-radius:16px;padding:14px 5px;background:#21153a;font-size:14px;min-height:54px}.primary{border:0;background:linear-gradient(100deg,#743cff,#b02bdf);font-weight:bold}.primary.connected{background:linear-gradient(100deg,#087d68,#13b88d)}.btn:disabled{opacity:.55}
+.status{text-align:center;color:#c5bbd8;font-size:11px;line-height:1.7;margin:5px 0 12px;min-height:18px}
+nav{height:62px;flex:none;background:#0d0e15;border-top:1px solid #30283c;display:flex;justify-content:space-around;align-items:center;color:#928b9f;font-size:10px}nav span{text-align:center}nav b{display:block;font-size:18px;margin-bottom:3px}nav .on{color:#ffbd45}
+@media(max-height:760px){header{height:56px}main{gap:8px;padding:8px 14px 12px}.globearea{height:145px;min-height:130px}.globe{font-size:72px}.card{padding:12px 13px;gap:9px}.btn{min-height:46px;padding:10px 4px}.actions{gap:8px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="brand">EzzGame<b>BOOST</b></div><div class="live">● LIVE SERVERS</div></header>
+<header><div class="brand"><span class="ver">v2.4.630</span>EzzGame<b>BOOST</b></div><div>🎮</div></header>
 <main>
- <div class="heading"><div><h1>PRO GAMING</h1><div class="sub">لوکیشن‌ها و کانفیگ‌های ثبت‌شده در پنل مدیریت</div></div><div>⚡</div></div>
- <div class="globe"><div style="text-align:center"><div class="earth">🌐</div><p>اتصال اختصاصی هر لوکیشن</p></div></div>
- <section class="list" id="servers"><div class="empty">در حال دریافت لوکیشن‌های پنل…</div></section>
- <div class="status" id="status">برای شروع، یکی از لوکیشن‌های پنل را انتخاب کن</div>
- <div class="foot">هر لوکیشن از کانفیگ اختصاصی خودش استفاده می‌کند. اتصال و تست از موتور WireGuard برنامه انجام می‌شود.</div>
+ <div class="head"><div class="live">LIVE SERVERS ●</div><div><h1>PRO GAMING</h1><small>لوکیشن‌ها و کانفیگ‌های ثبت‌شده در پنل مدیریت</small></div></div>
+ <div class="globearea"><div><div class="globe">🌐</div><div class="globe-caption">اتصال اختصاصی هر لوکیشن</div></div></div>
+ <section id="servers"><div class="empty">در حال دریافت لوکیشن‌های پنل…</div></section>
+ <div class="status" id="status">برای اتصال یا تست، لوکیشن موردنظر را انتخاب کن</div>
 </main>
+<nav><span>📊<br>آمار</span><span>🛠<br>سرور گیمینگ</span><span class="on"><b>⚡</b>Pro Gaming</span><span>🛡<br>PRO DNS</span><span>💎<br>اشتراک ویژه</span><span>📡<br>DNS</span><span>🎮<br>بازی‌ها</span></nav>
 </div>
 <script>
-let servers=[],states={};
+'use strict';
 const $=id=>document.getElementById(id);
+let servers=[],state={up:false,busy:false,name:'',error:''};
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function stateFor(id){try{return JSON.parse(Android.getState(id));}catch(e){return {up:false,busy:false,testResult:''};}}
-function render(){
- const box=$('servers');box.innerHTML='';
- if(!servers.length){box.innerHTML='<div class="empty">هنوز هیچ لوکیشنی در پنل مدیریت برای این حساب اضافه نشده است.<br>بعد از افزودن کانفیگ در پنل، فهرست را همگام‌سازی کن.</div>';return;}
+function renderServers(){
+ const box=$('servers');
+ if(!servers.length){box.innerHTML='<div class="empty">هیچ لوکیشنی در پنل مدیریت برای این حساب ثبت نشده است.</div>';return;}
+ box.innerHTML='';
  servers.forEach(s=>{
-  const st=stateFor(s.id),active=st.up&&st.name===s.name;
-  const loc=[s.country,s.city].filter(Boolean).join(' · ')||'لوکیشن اختصاصی';
-  const result=s.ping&&s.ping!=='—'?s.ping:(st.testResult||'');
-  const card=document.createElement('article');
-  card.className='server'+(active?' active':'');
-  card.innerHTML=`<div class="info"><div><div class="name">${esc(s.flag||'🌐')} ${esc(s.displayName||s.name||s.id)}</div><div class="location">${esc(loc)}</div></div><div class="ping">${esc(result||'آماده تست')}</div></div>
-   <div class="actions">
-    <button class="connect ${active?'disconnect':''}" data-action="connect">${active?'قطع اتصال':'اتصال ⚡'}</button>
-    <button data-action="test">🧪 تست همین کانفیگ</button>
-   </div>
-   <div class="location test-result">${esc(st.testResult||'')}</div>`;
-  card.querySelector('[data-action="connect"]').onclick=()=>{
-   if(st.up&&st.name===s.name){Android.disconnect();}
-   else {Android.connect(s.id);}
-   $('status').textContent='درخواست اتصال برای '+(s.displayName||s.name||s.id)+' ارسال شد…';
-   setTimeout(refresh,500);
-  };
-  card.querySelector('[data-action="test"]').onclick=()=>{
-   $('status').textContent='در حال تست کانفیگ '+(s.displayName||s.name||s.id)+'…';
-   Android.test(s.id);
-   setTimeout(refresh,500);
-  };
-  box.appendChild(card);
+  const active=state.up&&state.name===s.id;
+  const card=document.createElement('article');card.className='card';
+  const top=document.createElement('div');top.className='card-top';
+  const info=document.createElement('div');
+  const title=document.createElement('div');title.className='server-title';title.innerHTML='<span class="flag">🌐</span> '+esc(s.name||s.id);
+  const meta=document.createElement('div');meta.className='server-meta';meta.textContent=[s.country,s.city].filter(Boolean).join(' · ')||'لوکیشن اختصاصی';
+  info.append(title,meta);
+  const st=document.createElement('div');st.className='state';st.textContent=active?'● متصل':(s.ping&&s.ping!=='—'?'تست انجام شده':'آماده تست');
+  top.append(info,st);
+  const result=document.createElement('div');result.className='result'+(s.ping&&s.ping!=='—'?' show':'');result.textContent=s.ping||'';
+  const actions=document.createElement('div');actions.className='actions';
+  const test=document.createElement('button');test.className='btn';test.textContent='تست همین کانفیگ 🧪';test.disabled=state.busy;
+  test.addEventListener('click',()=>runTest(s.id));
+  const connect=document.createElement('button');connect.className='btn primary'+(active?' connected':'');connect.textContent=active?'قطع اتصال':'⚡ اتصال';connect.disabled=state.busy&&!active;
+  connect.addEventListener('click',()=>toggleServer(s.id));
+  actions.append(test,connect);card.append(top,result,actions);box.appendChild(card);
  });
 }
-function refresh(){
- if(!window.Android)return;
- try{servers=JSON.parse(Android.getServers()||'[]');render();
-  const running=servers.find(s=>{const st=stateFor(s.id);return st.up&&st.name===s.name;});
-  if(running)$('status').textContent='متصل به '+(running.displayName||running.name||running.id);
- }catch(e){$('status').textContent='خطا در دریافت اطلاعات لوکیشن‌ها';}
+function refreshServers(){try{const next=JSON.parse(Android.getServers()||'[]');if(Array.isArray(next)){servers=next;}}catch(e){}renderServers();}
+function refreshState(){try{state=JSON.parse(Android.getState()||'{}');}catch(e){state={up:false,busy:false,name:'',error:''};}
+ $('status').textContent=state.busy?'در حال انجام عملیات…':state.up?'اتصال فعال است: '+(state.name||'سرور انتخاب‌شده'):(state.error||'آماده اتصال');
+ renderServers();
 }
-window.proGamingUpdate=refresh;
-window.addEventListener('load',()=>{refresh();setInterval(refresh,1200);});
+function toggleServer(id){if(!window.Android)return;if(state.up&&state.name===id){Android.disconnect();}else{Android.connect(id);} $('status').textContent='در حال تغییر وضعیت اتصال…';setTimeout(refreshState,500);}
+function runTest(id){if(!window.Android)return;$('status').textContent='تست کانفیگ در حال اجراست؛ نتیجه پس از پایان نمایش داده می‌شود.';Android.test(id);setTimeout(refreshServers,500);}
+window.proGamingUpdate=function(){refreshState();refreshServers();};
+function init(){if(!window.Android){$('servers').innerHTML='<div class="empty">این بخش باید داخل برنامه EzzGameBOOST اجرا شود.</div>';return;}refreshServers();refreshState();setInterval(()=>{refreshServers();refreshState();},1200);}
+window.addEventListener('load',init);
 </script>
-</body></html>
+</body>
+</html>
