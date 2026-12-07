@@ -4,6 +4,10 @@ import android.net.Uri
 import android.text.InputType
 import android.view.View
 import android.view.ViewGroup
+import android.webkit.JavascriptInterface
+import android.webkit.WebChromeClient
+import android.webkit.WebSettings
+import android.webkit.WebView
 import android.widget.LinearLayout
 import com.wireguard.config.Config
 import java.io.ByteArrayInputStream
@@ -324,7 +328,7 @@ internal fun wgSanitize(text: String): String {
     return out.joinToString("\n")
 }
 
-private data class SubWgEntry(val name: String, val conf: String, val group: String = "", val displayName: String = "")
+private data class SubWgEntry(val name: String, val conf: String, val group: String = "", val displayName: String = "", val country: String = "", val city: String = "", val flag: String = "", val lat: Double? = null, val lng: Double? = null)
 
 private fun MainActivity.parseWgEntries(body: String): List<SubWgEntry> {
     val out = ArrayList<SubWgEntry>()
@@ -348,7 +352,7 @@ private fun MainActivity.parseWgEntries(body: String): List<SubWgEntry> {
                 } catch (_: Throwable) {
                 }
             }
-            out.add(SubWgEntry(nm, use, o.optString("group").trim(), o.optString("displayName").trim()))
+            out.add(SubWgEntry(nm, use, o.optString("group").trim(), o.optString("displayName").trim(), o.optString("country").trim(), o.optString("city").trim(), o.optString("flag").trim(), if (o.has("lat")) o.optDouble("lat") else null, if (o.has("lng")) o.optDouble("lng") else null))
         }
     } catch (_: Throwable) {
     }
@@ -438,8 +442,10 @@ internal fun MainActivity.syncSubscription(manual: Boolean, onDone: ((String) ->
                                 listed.add(b)
                                 if (fromGh) ghNames.add(b)
                                 writeCfg("wg", "$b.conf", e.conf)
-                                if (fromGh && (e.group.isNotEmpty() || e.displayName.isNotEmpty())) {
-                                    meta.put(b, JSONObject().put("group", e.group).put("displayName", e.displayName))
+                                if (e.group.isNotEmpty() || e.displayName.isNotEmpty() || e.country.isNotEmpty() || e.city.isNotEmpty() || e.flag.isNotEmpty() || (e.lat != null && e.lng != null)) {
+                                    val m = JSONObject().put("group", e.group).put("displayName", e.displayName).put("country", e.country).put("city", e.city).put("flag", e.flag)
+                                    if (e.lat != null && e.lng != null) m.put("lat", e.lat).put("lng", e.lng)
+                                    meta.put(b, m)
                                 }
                             }
                         }
@@ -669,64 +675,73 @@ internal fun MainActivity.buildSubWg() {
         subNeedLogin("Pro Gaming")
         return
     }
-    // X-PRO was removed: drop any DNS selection saved by older versions so it is no longer applied in tunnels.
     if (prefs.contains("xproSel") || prefs.contains("xproIps")) prefs.edit().remove("xproSel").remove("xproIps").apply()
-    section("Pro Gaming")
-    val wCard = subGlass(14)
-    val wStatus = label("", 15f, white, true, false)
-    wCard.addView(wStatus)
-    val wList = LinearLayout(this)
-    wList.orientation = LinearLayout.VERTICAL
-    wCard.addView(wList, vlp(8, 0))
-    content.addView(wCard, vlp(0, 4))
+    val web = WebView(this)
+    web.setBackgroundColor(android.graphics.Color.TRANSPARENT)
+    web.settings.javaScriptEnabled = true
+    web.settings.domStorageEnabled = true
+    web.settings.cacheMode = WebSettings.LOAD_DEFAULT
+    web.settings.loadsImagesAutomatically = true
+    web.settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+    web.webChromeClient = WebChromeClient()
+    web.addJavascriptInterface(ProGamingWebBridge(this, web), "Android")
+    content.addView(web, LinearLayout.LayoutParams(MATCH, dp(720)))
+    web.loadUrl("file:///android_asset/pro-gaming.html")
+}
 
-    var wKey = ""
-    fun renderW(force: Boolean) {
-        val up = WgState.up
-        val act = WgState.activeName
-        wStatus.text = if (wgBusy) "⏳ ..." else if (up) Tr.t("🟢 متصل: ") + act else Tr.t("⚪ قطع")
-        wStatus.setTextColor(if (up) good else white)
-        val names = subWgList()
-        val k = "$up|$act|$wgBusy|" + names.joinToString(",") + "|" + wgTestRes.toString()
-        if (!force && k == wKey) return
-        wKey = k
-        wList.removeAllViews()
-        if (names.isEmpty()) {
-            wList.addView(label("هنوز کانفیگی نیست.", 12.5f, muted))
-            return
-        }
-        val groups = listOf("Gaming" to "🎮 Gaming", "EzzViP" to "⚡ EzzViP")
-        for ((group, title) in groups) {
-            val groupNames = names.filter { subWgGroup(it) == group }
-            if (groupNames.isEmpty()) continue
-
-            // Separate glass card for each server category, one card per category.
-            val groupCard = subGlass(12)
-            val head = LinearLayout(this)
-            head.orientation = LinearLayout.HORIZONTAL
-            head.gravity = android.view.Gravity.CENTER_VERTICAL
-            head.addView(label(title, 15f, white, true, false),
-                LinearLayout.LayoutParams(0, WRAP, 1f))
-            head.addView(label("${groupNames.size} سرور", 10.5f, muted, true, false))
-            groupCard.addView(head, vlp(0, 9))
-
-            for (base in groupNames) {
-                groupCard.addView(subWgRow(base, subWgDisplayName(base)), vlp(0, 7))
+internal class ProGamingWebBridge(
+    private val activity: MainActivity,
+    private val web: WebView
+) {
+    @JavascriptInterface
+    fun getServers(): String {
+        val arr = org.json.JSONArray()
+        val meta = try { JSONObject(activity.prefs.getString("subWgMeta", "{}") ?: "{}") } catch (_: Throwable) { JSONObject() }
+        for (base in activity.subWgList()) {
+            val m = meta.optJSONObject(base) ?: JSONObject()
+            val display = m.optString("displayName").ifBlank { base }
+            val item = JSONObject()
+                .put("id", base)
+                .put("name", display)
+                .put("country", m.optString("country"))
+                .put("city", m.optString("city"))
+                .put("flag", m.optString("flag"))
+            if (m.has("lat") && m.has("lng")) {
+                item.put("lat", m.optDouble("lat"))
+                item.put("lng", m.optDouble("lng"))
             }
-            wList.addView(groupCard, vlp(0, 9))
+            item.put("ping", activity.wgTestRes[base] ?: "—")
+            arr.put(item)
         }
-        val ungrouped = names.filter { subWgGroup(it).isEmpty() }
-        if (ungrouped.isNotEmpty()) {
-            val otherCard = subGlass(12)
-            otherCard.addView(label("پیشنهاد ویژه", 14f, white, true), vlp(0, 8))
-            for (base in ungrouped) otherCard.addView(subWgRow(base), vlp(0, 7))
-            wList.addView(otherCard, vlp(0, 9))
+        return arr.toString()
+    }
+
+    @JavascriptInterface
+    fun getState(): String {
+        val active = WgState.up
+        return JSONObject()
+            .put("up", active)
+            .put("busy", activity.wgBusy)
+            .put("name", if (active) WgState.activeName else "")
+            .put("error", "")
+            .toString()
+    }
+
+    @JavascriptInterface
+    fun connect(id: String) {
+        activity.runOnUiThread {
+            if (activity.subWgList().contains(id)) activity.connectWg(id)
+            web.postDelayed({ web.evaluateJavascript("window.proGamingUpdate && window.proGamingUpdate()", null) }, 700)
         }
     }
 
-    renderW(true)
-    vpnRefresh = { renderW(false) }
-    vpnRender = { renderW(true) }
+    @JavascriptInterface
+    fun disconnect() {
+        activity.runOnUiThread {
+            activity.disconnectWg()
+            web.postDelayed({ web.evaluateJavascript("window.proGamingUpdate && window.proGamingUpdate()", null) }, 500)
+        }
+    }
 }
 
 // EzzGameBoost brand title: Ezz = blue, Game = orange, Boost = red, with a neon bar under it.
