@@ -693,15 +693,29 @@ internal class ProGamingWebBridge(
     private val activity: MainActivity,
     private val web: WebView
 ) {
+    companion object {
+        private val v2Res = java.util.concurrent.ConcurrentHashMap<String, String>()
+        @Volatile private var v2Testing = false
+        private const val V2P = "v2:"
+    }
+
+    private fun v2Id(item: V2Item) = V2P + item.raw.hashCode().toString()
+
+    private fun refreshWeb(delay: Long) {
+        web.postDelayed({ web.evaluateJavascript("window.proGamingUpdate && window.proGamingUpdate()", null) }, delay)
+    }
+
     @JavascriptInterface
     fun getServers(): String {
         val arr = org.json.JSONArray()
+        val busy = activity.wgBusy || v2Testing
         val meta = try { JSONObject(activity.prefs.getString("subWgMeta", "{}") ?: "{}") } catch (_: Throwable) { JSONObject() }
         for (base in activity.subWgList()) {
             val m = meta.optJSONObject(base) ?: JSONObject()
             val display = m.optString("displayName").ifBlank { base }
             val item = JSONObject()
                 .put("id", base)
+                .put("type", "wg")
                 .put("name", display)
                 .put("country", m.optString("country"))
                 .put("city", m.optString("city"))
@@ -711,18 +725,66 @@ internal class ProGamingWebBridge(
                 item.put("lng", m.optDouble("lng"))
             }
             item.put("ping", activity.wgTestRes[base] ?: "—")
+            item.put("testing", busy)
+            arr.put(item)
+        }
+        for (v in activity.subV2Items()) {
+            val id = v2Id(v)
+            val item = JSONObject()
+                .put("id", id)
+                .put("type", "v2")
+                .put("name", v.name)
+                .put("country", "")
+                .put("city", "")
+                .put("flag", "")
+                .put("ping", v2Res[id] ?: "—")
+                .put("testing", busy)
             arr.put(item)
         }
         return arr.toString()
     }
 
     @JavascriptInterface
+    fun testAllServers() {
+        activity.runOnUiThread {
+            if (activity.wgBusy || v2Testing) return@runOnUiThread
+            val v2 = activity.subV2Items()
+            val wg = activity.subWgList()
+            if (v2.isNotEmpty()) {
+                v2Testing = true
+                for (v in v2) v2Res[v2Id(v)] = "⏳"
+                activity.runBg {
+                    for (v in v2) {
+                        val id = v2Id(v)
+                        val res = if (v.proto == "hysteria2" || v.proto == "hy2" || v.proto == "tuic") {
+                            "UDP"
+                        } else {
+                            val ms = activity.tcpPing(v.host, v.port, 3000)
+                            if (ms >= 0) "✅ $ms ms" else "❌"
+                        }
+                        v2Res[id] = res
+                    }
+                    activity.ui {
+                        v2Testing = false
+                        refreshWeb(0)
+                    }
+                }
+            }
+            if (wg.isNotEmpty()) activity.testWgBatch(wg)
+            else if (v2.isEmpty()) activity.toast("کانفیگی برای تست وجود ندارد.")
+            refreshWeb(500)
+        }
+    }
+
+    @JavascriptInterface
     fun getState(): String {
-        val active = WgState.up
+        val v2up = V2VpnService.running
+        val active = WgState.up || v2up
+        val name = if (WgState.up) WgState.activeName else if (v2up) V2VpnService.activeName else ""
         return JSONObject()
             .put("up", active)
-            .put("busy", activity.wgBusy)
-            .put("name", if (active) WgState.activeName else "")
+            .put("busy", activity.wgBusy || V2VpnService.busy)
+            .put("name", if (active) name else "")
             .put("error", "")
             .toString()
     }
@@ -730,16 +792,24 @@ internal class ProGamingWebBridge(
     @JavascriptInterface
     fun connect(id: String) {
         activity.runOnUiThread {
-            if (activity.subWgList().contains(id)) activity.connectWg(id)
-            web.postDelayed({ web.evaluateJavascript("window.proGamingUpdate && window.proGamingUpdate()", null) }, 700)
+            if (id.startsWith(V2P)) {
+                val item = activity.subV2Items().firstOrNull { v2Id(it) == id }
+                if (item == null) activity.toast("کانفیگ پیدا نشد.")
+                else if (!v2Supported(item.proto)) activity.toast("این پروتکل در اپ پشتیبانی نمی‌شود.")
+                else activity.connectV2(item)
+            } else if (activity.subWgList().contains(id)) {
+                activity.connectWg(id)
+            }
+            refreshWeb(700)
         }
     }
 
     @JavascriptInterface
     fun disconnect() {
         activity.runOnUiThread {
-            activity.disconnectWg()
-            web.postDelayed({ web.evaluateJavascript("window.proGamingUpdate && window.proGamingUpdate()", null) }, 500)
+            if (V2VpnService.running) V2VpnService.requestStop(activity)
+            if (WgState.up || WgState.wanted) activity.disconnectWg()
+            refreshWeb(700)
         }
     }
 }
