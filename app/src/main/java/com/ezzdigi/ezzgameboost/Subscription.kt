@@ -685,7 +685,9 @@ internal fun MainActivity.buildSubWg() {
     web.settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
     web.webChromeClient = WebChromeClient()
     web.addJavascriptInterface(ProGamingWebBridge(this, web), "Android")
-    content.addView(web, LinearLayout.LayoutParams(MATCH, dp(720)))
+    scroll.isFillViewport = true
+    content.minimumHeight = scroll.height
+    content.addView(web, LinearLayout.LayoutParams(MATCH, MATCH))
     web.loadUrl("file:///android_asset/pro-gaming.html")
 }
 
@@ -697,7 +699,10 @@ internal class ProGamingWebBridge(
     fun getServers(): String {
         val arr = org.json.JSONArray()
         val meta = try { JSONObject(activity.prefs.getString("subWgMeta", "{}") ?: "{}") } catch (_: Throwable) { JSONObject() }
-        for (base in activity.subWgList()) {
+        // Pro Gaming shows only WireGuard configs assigned to this user's premium subscription panel.
+        // Shared GitHub configs remain available in their own tabs and must not appear here.
+        val sharedNames = activity.prefs.getStringSet("subWgGh", null) ?: emptySet<String>()
+        for (base in activity.subWgList().filterNot { sharedNames.contains(it) }) {
             val m = meta.optJSONObject(base) ?: JSONObject()
             val display = m.optString("displayName").ifBlank { base }
             val item = JSONObject()
