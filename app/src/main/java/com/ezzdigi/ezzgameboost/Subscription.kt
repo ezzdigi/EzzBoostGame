@@ -719,10 +719,11 @@ internal class ProGamingWebBridge(
                 item.put("lng", m.optDouble("lng"))
             }
             item.put("ping", activity.wgTestRes[base] ?: "—")
+                .put("testing", activity.wgBusy && (activity.wgTestRes[base] ?: "").startsWith("⏳"))
             val confText = activity.readCfg("wg", "$base.conf")
-            val endpoint = Regex("(?im)^\\s*Endpoint\\s*=\\s*([^\\s#]+)").find(confText)?.groupValues?.getOrNull(1)?.substringBeforeLast(':', missingDelimiterValue = Regex("(?im)^\\s*Endpoint\\s*=\\s*([^\\s#]+)").find(confText)?.groupValues?.getOrNull(1) ?: "") ?: ""
+            val endpointMatch = Regex("(?im)^\\s*Endpoint\\s*=\\s*([^\\s#]+)").find(confText)
+            val endpoint = endpointMatch?.groupValues?.getOrNull(1)?.substringBeforeLast(':', missingDelimiterValue = endpointMatch.groupValues[1]) ?: ""
             if (endpoint.isNotBlank()) item.put("endpoint", endpoint)
-                .put("testing", activity.wgBusy && WgState.activeName != base)
             arr.put(item)
         }
         return arr.toString()
