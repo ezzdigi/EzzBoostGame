@@ -714,6 +714,7 @@ internal class ProGamingWebBridge(
                 .put("country", m.optString("country"))
                 .put("city", m.optString("city"))
                 .put("flag", m.optString("flag"))
+                .put("countryCode", m.optString("countryCode"))
             if (m.has("lat") && m.has("lng")) {
                 item.put("lat", m.optDouble("lat"))
                 item.put("lng", m.optDouble("lng"))
@@ -745,6 +746,14 @@ internal class ProGamingWebBridge(
         activity.runOnUiThread {
             if (activity.subWgList().contains(id)) activity.connectWg(id)
             web.postDelayed({ web.evaluateJavascript("window.proGamingUpdate && window.proGamingUpdate()", null) }, 700)
+        }
+    }
+
+    @JavascriptInterface
+    fun testAllServers() {
+        activity.runOnUiThread {
+            val allowed = activity.subWgList().filterNot { (activity.prefs.getStringSet("subWgGh", null) ?: emptySet<String>()).contains(it) }
+            activity.testWgBatch(allowed)
         }
     }
 
