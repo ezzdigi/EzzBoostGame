@@ -719,6 +719,10 @@ internal class ProGamingWebBridge(
                 item.put("lng", m.optDouble("lng"))
             }
             item.put("ping", activity.wgTestRes[base] ?: "—")
+            val confText = activity.readCfg("wg", "$base.conf")
+            val endpoint = Regex("(?im)^\\s*Endpoint\\s*=\\s*([^\\s#]+)").find(confText)?.groupValues?.getOrNull(1)?.substringBeforeLast(':', missingDelimiterValue = Regex("(?im)^\\s*Endpoint\\s*=\\s*([^\\s#]+)").find(confText)?.groupValues?.getOrNull(1) ?: "") ?: ""
+            if (endpoint.isNotBlank()) item.put("endpoint", endpoint)
+                .put("testing", activity.wgBusy && WgState.activeName != base)
             arr.put(item)
         }
         return arr.toString()
@@ -740,6 +744,17 @@ internal class ProGamingWebBridge(
         activity.runOnUiThread {
             if (activity.subWgList().contains(id)) activity.connectWg(id)
             web.postDelayed({ web.evaluateJavascript("window.proGamingUpdate && window.proGamingUpdate()", null) }, 700)
+        }
+    }
+
+    @JavascriptInterface
+    fun testServer(id: String) {
+        activity.runOnUiThread {
+            val allowed = activity.subWgList().contains(id) && !(activity.prefs.getStringSet("subWgGh", null) ?: emptySet<String>()).contains(id)
+            if (allowed) {
+                activity.testWg(id, true)
+                web.postDelayed({ web.evaluateJavascript("window.proGamingUpdate && window.proGamingUpdate()", null) }, 900)
+            }
         }
     }
 
