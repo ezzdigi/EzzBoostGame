@@ -758,17 +758,6 @@ internal class ProGamingWebBridge(
     }
 
     @JavascriptInterface
-    fun testServer(id: String) {
-        activity.runOnUiThread {
-            val allowed = activity.subWgList().contains(id) && !(activity.prefs.getStringSet("subWgGh", null) ?: emptySet<String>()).contains(id)
-            if (allowed) {
-                activity.testWg(id, true)
-                web.postDelayed({ web.evaluateJavascript("window.proGamingUpdate && window.proGamingUpdate()", null) }, 900)
-            }
-        }
-    }
-
-    @JavascriptInterface
     fun disconnect() {
         activity.runOnUiThread {
             activity.disconnectWg()
