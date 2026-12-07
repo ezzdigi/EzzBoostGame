@@ -518,7 +518,7 @@ internal fun MainActivity.wgSelfCheck(text: String, fast: Boolean = false, speed
             } else if (!hsOk) {
                 "❌ سرور جواب نمی‌دهد (هندشیک نشد: Endpoint، کلید یا پورت UDP را چک کن)"
             } else if (ms >= 0) {
-                "✅ وصل است"
+                "✅ وصل است · پینگ تقریبی ${ms} ms"
             } else {
                 "⚠️ تونل برقرار شد ولی اینترنت از آن رد نمی‌شود (DNS یا فیلتر سرور)"
             }
@@ -541,6 +541,41 @@ internal fun MainActivity.wgSelfCheck(text: String, fast: Boolean = false, speed
         }
     }
     return result
+}
+
+internal fun MainActivity.testWgBatch(bases: List<String>) {
+    if (bases.isEmpty()) { toast("کانفیگ اشتراکی برای تست وجود ندارد."); return }
+    if (wgBusy || WgState.up || V2VpnService.running || V2VpnService.busy) {
+        toast("برای تست گروهی، ابتدا اتصال فعال را قطع کن.")
+        return
+    }
+    val prep = try { VpnService.prepare(this) } catch (_: Exception) { null }
+    if (prep != null) {
+        pendingWgBatch = ArrayList(bases)
+        try { startActivityForResult(prep, 4761) }
+        catch (_: Exception) { pendingWgBatch = null; toast("این دستگاه از VPN محلی پشتیبانی نمی‌کند.") }
+    } else runWgBatch(bases)
+}
+
+internal fun MainActivity.runWgBatch(bases: List<String>) {
+    if (wgBusy) return
+    wgBusy = true
+    bases.forEach { wgTestRes[it] = "⏳ در صف تست گروهی…" }
+    vpnRefresh?.invoke()
+    runBg {
+        for (base in bases) {
+            val cfg = readCfg("wg", "$base.conf")
+            val result = if (cfg.isBlank()) "❌ فایل کانفیگ پیدا نشد." else wgSelfCheck(cfg, false, false)
+            wgTestRes[base] = result
+            ui { vpnRefresh?.invoke() }
+        }
+        ui {
+            wgBusy = false
+            vpnRender?.invoke()
+            homeRefresh?.invoke()
+            toast("تست همه کانفیگ‌ها تمام شد.")
+        }
+    }
 }
 
 internal fun MainActivity.runWgTest(base: String, speed: Boolean = true) {
