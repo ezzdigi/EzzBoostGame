@@ -328,7 +328,7 @@ internal fun wgSanitize(text: String): String {
     return out.joinToString("\n")
 }
 
-private data class SubWgEntry(val name: String, val conf: String, val group: String = "", val displayName: String = "", val country: String = "", val city: String = "", val flag: String = "", val countryCode: String = "", val lat: Double? = null, val lng: Double? = null)
+private data class SubWgEntry(val name: String, val conf: String, val group: String = "", val displayName: String = "", val country: String = "", val city: String = "", val flag: String = "", val lat: Double? = null, val lng: Double? = null)
 
 private fun MainActivity.parseWgEntries(body: String): List<SubWgEntry> {
     val out = ArrayList<SubWgEntry>()
@@ -352,7 +352,7 @@ private fun MainActivity.parseWgEntries(body: String): List<SubWgEntry> {
                 } catch (_: Throwable) {
                 }
             }
-            out.add(SubWgEntry(nm, use, o.optString("group").trim(), o.optString("displayName").trim(), o.optString("country").trim(), o.optString("city").trim(), o.optString("flag").trim(), o.optString("countryCode").trim().uppercase(), if (o.has("lat")) o.optDouble("lat") else null, if (o.has("lng")) o.optDouble("lng") else null))
+            out.add(SubWgEntry(nm, use, o.optString("group").trim(), o.optString("displayName").trim(), o.optString("country").trim(), o.optString("city").trim(), o.optString("flag").trim(), if (o.has("lat")) o.optDouble("lat") else null, if (o.has("lng")) o.optDouble("lng") else null))
         }
     } catch (_: Throwable) {
     }
@@ -442,8 +442,8 @@ internal fun MainActivity.syncSubscription(manual: Boolean, onDone: ((String) ->
                                 listed.add(b)
                                 if (fromGh) ghNames.add(b)
                                 writeCfg("wg", "$b.conf", e.conf)
-                                if (e.group.isNotEmpty() || e.displayName.isNotEmpty() || e.country.isNotEmpty() || e.city.isNotEmpty() || e.flag.isNotEmpty() || e.countryCode.isNotEmpty() || (e.lat != null && e.lng != null)) {
-                                    val m = JSONObject().put("group", e.group).put("displayName", e.displayName).put("country", e.country).put("city", e.city).put("flag", e.flag).put("countryCode", e.countryCode)
+                                if (e.group.isNotEmpty() || e.displayName.isNotEmpty() || e.country.isNotEmpty() || e.city.isNotEmpty() || e.flag.isNotEmpty() || (e.lat != null && e.lng != null)) {
+                                    val m = JSONObject().put("group", e.group).put("displayName", e.displayName).put("country", e.country).put("city", e.city).put("flag", e.flag)
                                     if (e.lat != null && e.lng != null) m.put("lat", e.lat).put("lng", e.lng)
                                     meta.put(b, m)
                                 }
@@ -685,12 +685,7 @@ internal fun MainActivity.buildSubWg() {
     web.settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
     web.webChromeClient = WebChromeClient()
     web.addJavascriptInterface(ProGamingWebBridge(this, web), "Android")
-    scroll.isFillViewport = true
-    content.addView(web, LinearLayout.LayoutParams(MATCH, WRAP))
-    scroll.post {
-        val availableHeight = (scroll.height - dp(28)).coerceAtLeast(dp(280))
-        web.layoutParams = LinearLayout.LayoutParams(MATCH, availableHeight)
-    }
+    content.addView(web, LinearLayout.LayoutParams(MATCH, dp(720)))
     web.loadUrl("file:///android_asset/pro-gaming.html")
 }
 
@@ -702,10 +697,7 @@ internal class ProGamingWebBridge(
     fun getServers(): String {
         val arr = org.json.JSONArray()
         val meta = try { JSONObject(activity.prefs.getString("subWgMeta", "{}") ?: "{}") } catch (_: Throwable) { JSONObject() }
-        // Pro Gaming shows only WireGuard configs assigned to this user's premium subscription panel.
-        // Shared GitHub configs remain available in their own tabs and must not appear here.
-        val sharedNames = activity.prefs.getStringSet("subWgGh", null) ?: emptySet<String>()
-        for (base in activity.subWgList().filterNot { sharedNames.contains(it) }) {
+        for (base in activity.subWgList()) {
             val m = meta.optJSONObject(base) ?: JSONObject()
             val display = m.optString("displayName").ifBlank { base }
             val item = JSONObject()
@@ -714,17 +706,11 @@ internal class ProGamingWebBridge(
                 .put("country", m.optString("country"))
                 .put("city", m.optString("city"))
                 .put("flag", m.optString("flag"))
-                .put("countryCode", m.optString("countryCode"))
             if (m.has("lat") && m.has("lng")) {
                 item.put("lat", m.optDouble("lat"))
                 item.put("lng", m.optDouble("lng"))
             }
             item.put("ping", activity.wgTestRes[base] ?: "—")
-                .put("testing", activity.wgBusy && (activity.wgTestRes[base] ?: "").startsWith("⏳"))
-            val confText = activity.readCfg("wg", "$base.conf")
-            val endpointMatch = Regex("(?im)^\\s*Endpoint\\s*=\\s*([^\\s#]+)").find(confText)
-            val endpoint = endpointMatch?.groupValues?.getOrNull(1)?.substringBeforeLast(':', missingDelimiterValue = endpointMatch.groupValues[1]) ?: ""
-            if (endpoint.isNotBlank()) item.put("endpoint", endpoint)
             arr.put(item)
         }
         return arr.toString()
@@ -746,14 +732,6 @@ internal class ProGamingWebBridge(
         activity.runOnUiThread {
             if (activity.subWgList().contains(id)) activity.connectWg(id)
             web.postDelayed({ web.evaluateJavascript("window.proGamingUpdate && window.proGamingUpdate()", null) }, 700)
-        }
-    }
-
-    @JavascriptInterface
-    fun testAllServers() {
-        activity.runOnUiThread {
-            val allowed = activity.subWgList().filterNot { (activity.prefs.getStringSet("subWgGh", null) ?: emptySet<String>()).contains(it) }
-            activity.testWgBatch(allowed)
         }
     }
 

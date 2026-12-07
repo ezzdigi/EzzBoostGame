@@ -729,7 +729,9 @@ internal fun parseRepo(raw: String): String? {
 internal fun MainActivity.listUrls(file: String): List<String> {
     val token = prefs.getString("subCode", "") ?: ""
     val base = remoteUrls(ghRepo(), file)
-    if (file != "dns.json") return base
+    // Account-assigned V2Ray configs are served by the subscription API, just like
+    // account DNS. Keep GitHub as a fallback for public/free lists.
+    if (file != "dns.json" && file != "v2ray.json") return base
     if (token.isEmpty() || !prefs.getBoolean("subActive", false)) return base
     return listOf(SUB_API + "?a=list&f=" + file + "&t=" + android.net.Uri.encode(token)) + base
 }
