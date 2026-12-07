@@ -1,82 +1,97 @@
-<!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Pro Gaming</title>
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>EzzGameBOOST Pro Gaming</title>
 <style>
-:root{color-scheme:dark;--v:#a86bff;--c:#00eaff;--g:#57ffc0}*{box-sizing:border-box}body{margin:0;padding:0;min-height:100dvh;overflow:hidden;background:radial-gradient(ellipse at 50% 12%,#241044,#090719 58%,#05040e);color:#f6f0ff;font-family:Tahoma,Arial,sans-serif}.app{width:100%;max-width:none;height:100dvh;min-height:100dvh;margin:0;border:0;border-radius:0;padding:12px 14px;display:flex;flex-direction:column;background:linear-gradient(145deg,#17102def,#090817f5);box-shadow:0 12px 45px #000b,0 0 34px #873cff24;overflow:hidden}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:23px;font-weight:900;letter-spacing:1px}.brand span{color:#bd8cff}.sub{font-size:10px;color:#a99fc9;margin-top:4px}.live{font-size:9px;color:var(--g);border:1px solid #57ffc066;border-radius:30px;padding:7px 9px}.globe-wrap{height: min(36vh,320px);min-height:210px;flex:0 0 auto;position:relative;margin:8px -6px 0;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 52%,#25134b55,transparent 62%)}#globeViz{width:100%;height:100%}#globeViz canvas{outline:none}.country-tag{position:absolute;top:10px;right:10px;z-index:3;display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid #00eaff77;border-radius:12px;background:#08091ee8;pointer-events:none}.country-tag b{font-size:12px}.country-tag small{display:block;color:#9befff;font-size:9px;margin-top:3px}.flag{font-size:20px}.hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9px;color:#c5b9e8;background:#100b25d9;border:1px solid #9c79d866;border-radius:30px;padding:6px 10px;pointer-events:none}.route{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 12px;font-size:10px;color:#cfc4ed}.pill{border:1px solid #9873d955;background:#ffffff09;padding:7px 10px;border-radius:20px}.arrow{color:var(--c);font-size:16px}.country-list{display:flex;flex-direction:row;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;padding:7px 1px;scrollbar-width:thin;flex:0 0 auto}.country-list .server{width:auto;min-width:max-content;white-space:nowrap;padding:9px 12px}.country-list .server small{display:none}.list{display:grid;gap:8px;max-height:none;min-height:70px;overflow:auto;flex:1 1 auto;padding:2px 1px}.server{width:100%;border:1px solid #8e75dd44;background:#ffffff08;color:#eeeaff;border-radius:13px;padding:11px;display:flex;align-items:center;justify-content:space-between;text-align:right;font:inherit}.server.active{border-color:#b18aff;background:#8e5cff25;box-shadow:0 0 17px #8e5cff25}.server small{display:block;color:#a8a0cf;font-size:10px;margin-top:4px}.ping{font-size:12px;font-weight:bold;color:var(--g);direction:ltr}.actions{display:flex;gap:8px;margin-top:10px;flex:0 0 auto}.actions button{flex:1;padding:14px 10px;border:1px solid #a477ff66;background:#8c4dff20;color:#e8ddff;border-radius:13px;font-weight:bold;font-size:15px}.actions .primary{background:linear-gradient(90deg,#763cff,#b02bdf);border:0;color:white;box-shadow:0 0 22px #8b3cff66}.actions .primary.connected{background:linear-gradient(90deg,#087d68,#13b88d)}.status{text-align:center;flex:0 0 auto;color:#c9b8ff;font-size:11px;margin-top:10px;min-height:18px}.legend{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;font-size:9px;color:#aaa2cc;margin:0 0 10px}.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:4px;box-shadow:0 0 8px currentColor}.loading{position:absolute;inset:0;display:grid;place-items:center;color:#cdbbff;font-size:11px;pointer-events:none}.empty{text-align:center;padding:18px;color:#b9acd9;font-size:12px}.foot{text-align:center;flex:0 0 auto;color:#8f88b8;font-size:9px;line-height:1.8;margin-top:10px}
-@keyframes pulse{50%{box-shadow:0 0 30px #9b42ff99,0 0 55px #00dfff55}}.pulse{animation:pulse 1.8s infinite}
-@media(max-height:700px){.globe-wrap{height:29vh;min-height:165px}.foot{display:none}}
-</style></head>
-<body><main class="app">
-<header class="top"><div><div class="brand">PRO <span>GAMING</span></div><div class="sub">انتخاب لوکیشن و اتصال به سرور اختصاصی</div></div><div class="live">● LIVE SERVERS</div></header>
-<div class="globe-wrap"><div id="globeViz"><div class="loading" id="loading">در حال آماده‌سازی نقشه سه‌بعدی…</div></div><div class="country-tag"><span class="flag" id="flag">🌐</span><span><b id="country">انتخاب سرور</b><small id="city">لوکیشن سرور</small></span></div><div class="hint">لوکیشن را از فهرست انتخاب کن</div></div>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#08090f;color:#f5efff;font-family:Tahoma,Arial;overflow:hidden}
+.app{height:100dvh;display:flex;flex-direction:column;background:#08090f}
+header{height:68px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#090a10;border-bottom:1px solid #252033}
+.brand{font-size:23px;font-weight:bold;direction:ltr}.brand b{color:#ffbd45}.ver{font-size:11px;color:#ffbd45;border:1px solid #ffbd45;border-radius:20px;padding:6px;margin-left:5px}
+main{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px 20px;background:radial-gradient(ellipse at 50% 40%,#241044,#120c25 65%,#100b20);overflow:hidden}
+.head{display:flex;justify-content:space-between;align-items:center;min-height:44px}h1{font-size:24px;margin:0}small{font-size:10px;color:#aaa2bd;display:block;margin-top:5px}.live{font-size:10px;color:#83e5dc;border:1px solid #326b70;border-radius:18px;padding:9px;direction:ltr}
+.globearea{height:min(48vh,440px);min-height:270px;display:flex;align-items:center;justify-content:center}.globe-svg{width:min(100%,440px);height:100%;max-height:440px;overflow:visible;filter:drop-shadow(0 0 20px #173e8a)}#globeRotor{transform-box:view-box;transform-origin:260px 260px;transition:transform 1.15s cubic-bezier(.2,.75,.2,1)}
 
-
-<section class="country-list" id="countries" aria-label="کشورها"></section>
-<section class="list" id="servers"><div class="empty">در حال دریافت سرورهای حساب…</div></section>
-<div class="actions"><button id="testAll" onclick="testAllConfigs()">تست همه کانفیگ‌ها</button><button class="primary" id="connect" onclick="toggleConnect()">⚡ اتصال</button></div>
-<div class="status" id="status">ابتدا لوکیشن موردنظر را انتخاب کن</div>
-<div class="foot">سرورها از اشتراک کاربر دریافت می‌شوند؛ اتصال از موتور WireGuard خود برنامه انجام می‌شود.</div>
-</main>
+.countries{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:clamp(20px,4vh,42px)}.country{border:1px solid #49385f;border-radius:16px;background:#17112b;color:#f7f0ff;padding:11px 14px;font-size:14px;white-space:nowrap}.country.active{border-color:#b28aff;background:#30204f}
+.servers{border:1px solid #8f64ff;border-radius:18px;background:linear-gradient(145deg,#24183f,#1b1232);padding:10px 15px;display:flex;flex-direction:column;gap:5px;min-height:64px;max-height:23vh;overflow:auto;margin-top:clamp(22px,4vh,42px)}
+.server{display:flex;align-items:center;justify-content:space-between;padding:6px 2px;border-bottom:1px solid #ffffff18;font-size:14px}.server:last-child{border:0}.city{font-size:11px;color:#aaa2bd;margin-top:4px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:clamp(16px,3vh,30px)}button{font-family:inherit;color:white}.btn{border:1px solid #6f4a9f;border-radius:16px;padding:14px 5px;background:#21153a;font-size:15px}.primary{border:0;background:linear-gradient(100deg,#743cff,#c21be5);font-weight:bold}.status,.note{text-align:center;color:#c5bbd8;font-size:11px;margin-top:clamp(8px,1.5vh,18px)}.note{color:#817991;font-size:10px;line-height:1.5;margin-top:clamp(14px,2.5vh,28px)}
+nav{height:62px;flex:none;background:#0d0e15;border-top:1px solid #30283c;display:flex;justify-content:space-around;align-items:center;color:#928b9f;font-size:10px}nav span{text-align:center}nav b{display:block;font-size:18px;margin-bottom:3px}nav .on{color:#ffbd45}
+@media(max-height:760px){header{height:52px}main{gap:5px;padding-top:6px}.globearea{height:36vh;min-height:210px}.countries{margin-top:4px}.servers{margin-top:6px}.actions{margin-top:6px}.btn{padding:10px 4px}.note{display:none}}
+</style></head><body><div class="app">
+<header><div class="brand"><span class="ver">v2.4.627</span>EzzGame<b>BOOST</b></div><div>🎮</div></header>
+<main><div class="head"><div class="live">LIVE SERVERS ●</div><div><h1>PRO GAMING</h1><small>انتخاب لوکیشن و اتصال به سرور اختصاصی</small></div></div>
+<div class="globearea"><svg class="globe-svg" viewBox="0 0 520 520" role="img" aria-label="کره زمین با موقعیت کشورها و مسیر نئونی مبدأ تا مقصد">
+<defs>
+ <radialGradient id="ocean" cx="43%" cy="35%" r="68%"><stop offset="0" stop-color="#101c39"/><stop offset=".72" stop-color="#080f25"/><stop offset="1" stop-color="#030817"/></radialGradient>
+ <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#293967"/><stop offset="1" stop-color="#1a2850"/></linearGradient>
+ <linearGradient id="route" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#258bff"/><stop offset=".55" stop-color="#20d9d0"/><stop offset="1" stop-color="#42f59b"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="clip"><circle cx="260" cy="260" r="226"/></clipPath>
+</defs>
+<circle cx="260" cy="260" r="239" fill="#24134b" opacity=".5" filter="url(#glow)"/>
+<circle cx="260" cy="260" r="226" fill="url(#ocean)" stroke="#287da7" stroke-width="2.2"/>
+<g clip-path="url(#clip)">
+ <g id="globeRotor">
+ <g fill="none" stroke="#183657" stroke-width="1" opacity=".55"><ellipse cx="260" cy="260" rx="160" ry="226"/><ellipse cx="260" cy="260" rx="76" ry="226"/><ellipse cx="260" cy="260" rx="226" ry="76"/><ellipse cx="260" cy="260" rx="226" ry="150"/><path d="M34 260H486M260 34V486"/></g>
+ <!-- Continents: simplified geographic silhouettes, centered on Europe, Africa and western Asia -->
+ <g fill="url(#land)" stroke="#367caa" stroke-width="2" stroke-linejoin="round">
+  <path d="M49 159l24-34 40-28 43-10 34-28 48-6 28 20-8 26-35 12-15 24-37 9-22 25-42 6-20 23-28-3-18 17-28-9z"/>
+  <path d="M163 174l21-19 27 3 19 18-7 22-25 8-11 24-23-9-13-24z"/>
+  <path d="M211 191l23-21 34 3 20 18 2 28-17 16-8 31-23 27-18-15-6-34-20-19z"/>
+  <path d="M235 125l28-28 45-14 40 7 28-16 51 9 44 31 16 37-22 21-42-5-25 22-43-7-28 20-34-13-32 6-21-26-29-8z"/>
+  <path d="M350 199l32-20 42 5 31 22 17 42-19 29-34 7-22 27-28-14-12-34-27-21z"/>
+  <path d="M292 263l32-13 37 10 24 30-7 43-23 39-17 54-22-21-14-53-24-36z"/>
+  <path d="M423 342l25-9 24 15 8 25-23 19-28-13z"/>
+  <path d="M95 285l27-19 39 5 30 25 14 43-17 45-13 56-30-24-17-48-28-32z"/>
+ </g>
+ <!-- No country names or labels on the globe; only the live route is shown. -->
+ <path id="routeLine" d="M331 270 Q365 300 464 315" fill="none" stroke="url(#route)" stroke-width="3.5" stroke-linecap="round" filter="url(#glow)"/>
+ <circle id="routeStart" cx="331" cy="270" r="7" fill="#258bff" stroke="#c5e5ff" stroke-width="1.5" filter="url(#glow)"/>
+ <circle id="routeEnd" cx="464" cy="315" r="8" fill="#42f59b" stroke="#d5ffe8" stroke-width="1.5" filter="url(#glow)"/>
+ <g id="originTag" transform="translate(348 198)">
+   <text id="originFlag" x="-7" y="-17" text-anchor="end" font-size="15">🇹🇷</text>
+   <text id="originName" x="1" y="-17" text-anchor="start" fill="#eaf7ff" font-size="12" font-weight="bold" stroke="#07101e" stroke-width="3" paint-order="stroke">ترکیه</text>
+ </g>
+ <g id="destinationTag" transform="translate(398 210)">
+   <text x="10" y="20" font-size="15">🇮🇷</text>
+   <text x="29" y="20" text-anchor="start" fill="#eafff3" font-size="12" font-weight="bold" stroke="#07101e" stroke-width="3" paint-order="stroke">ایران</text>
+ </g>
+</g>
+ </g>
+<circle cx="260" cy="260" r="226" fill="none" stroke="#3a9bc1" stroke-width="2" opacity=".8"/>
+</svg></div>
+<div class="countries"><button class="country active" data-country="ترکیه">🇹🇷 ترکیه</button><button class="country" data-country="آلمان">🇩🇪 آلمان</button><button class="country" data-country="انگلستان">🇬🇧 انگلستان</button><button class="country" data-country="امارات">🇦🇪 امارات</button></div>
+<section class="servers"><div class="server"><div><div>Pro_Gaming_2</div><div class="city">استانبول</div></div><span style="color:#62d8d0">●</span></div></section>
+<div class="actions"><button class="btn primary">اتصال ⚡</button><button class="btn">تست همه کانفیگ‌ها</button></div><div class="status">آماده اتصال</div><div class="note">سرورها از اشتراک کاربر دریافت می‌شوند؛ اتصال از طریق WireGuard انجام می‌شود.</div></main>
+<nav><span>▥<br>آمار</span><span>🛠<br>سرورها</span><span class="on"><b>⚡</b>Pro Gaming</span><span>⬟<br>PRO DNS</span><span>💎<br>اشتراک</span><span>◈<br>DNS</span><span>🎮<br>بازی‌ها</span></nav></div>
 <script>
-let data=[],selected='',activeCountry='',globe=null,connected=false;
-const $=id=>document.getElementById(id);
-const coords={de:{lat:50.1109,lng:8.6821,flag:'🇩🇪',country:'آلمان',city:'فرانکفورت'},tr:{lat:41.0082,lng:28.9784,flag:'🇹🇷',country:'ترکیه',city:'استانبول'},sg:{lat:1.3521,lng:103.8198,flag:'🇸🇬',country:'سنگاپور',city:'سنگاپور'},us:{lat:40.7128,lng:-74.006,flag:'🇺🇸',country:'آمریکا',city:'نیویورک'},nl:{lat:52.3676,lng:4.9041,flag:'🇳🇱',country:'هلند',city:'آمستردام'},fr:{lat:48.8566,lng:2.3522,flag:'🇫🇷',country:'فرانسه',city:'پاریس'},gb:{lat:51.5072,lng:-.1276,flag:'🇬🇧',country:'انگلستان',city:'لندن'},fi:{lat:60.1699,lng:24.9384,flag:'🇫🇮',country:'فنلاند',city:'هلسینکی'},pl:{lat:52.2297,lng:21.0122,flag:'🇵🇱',country:'لهستان',city:'ورشو'},ru:{lat:55.7558,lng:37.6173,flag:'🇷🇺',country:'روسیه',city:'مسکو'},ae:{lat:25.2048,lng:55.2708,flag:'🇦🇪',country:'امارات',city:'دبی'},ir:{lat:35.6892,lng:51.389,flag:'🇮🇷',country:'ایران',city:'تهران'}};
-function locate(s){
- // Android bridge provides id/name plus optional country/city/flag/lat/lng metadata.
- // Search all human-readable identifiers; never invent a country when no evidence exists.
- const raw=[s.country,s.countryCode,s.city,s.name,s.displayName,s.group,s.id].filter(Boolean).join(' ').toLowerCase();
- const rules=[
-  ['de',['germany','deutschland','آلمان','frankfurt','فرانکفورت','berlin','برلین','munich','مونیخ'],['de','ger']],
-  ['tr',['turkey','türkiye','ترکیه','istanbul','استانبول','ankara','آنکارا'],['tr','tur']],
-  ['sg',['singapore','سنگاپور'],['sg','sin']],
-  ['us',['united states','united states of america','usa','america','آمریکا','new york','نیویورک','los angeles','لس آنجلس'],['us','usa']],
-  ['nl',['netherlands','holland','هلند','amsterdam','آمستردام','rotterdam','روتردام'],['nl','nld']],
-  ['fr',['france','فرانسه','paris','پاریس','marseille','مارسی'],['fr','fra']],
-  ['gb',['united kingdom','great britain','england','uk','انگلستان','بریتانیا','london','لندن'],['gb','uk']],
-  ['fi',['finland','فنلاند','helsinki','هلسینکی'],['fi','fin']],
-  ['pl',['poland','لهستان','warsaw','ورشو'],['pl','pol']],
-  ['ru',['russia','روسیه','moscow','مسکو'],['ru','rus']],
-  ['ae',['united arab emirates','uae','امارات','dubai','دبی'],['ae','uae']],
-  ['ir',['iran','ایران','tehran','تهران'],['ir','irn']],
-  ['de2',['switzerland','suisse','سوئیس','zurich','زوریخ'],['ch','che']],
-  ['at',['austria','اتریش','vienna','وین'],['at','aut']],
-  ['it',['italy','ایتالیا','rome','رم','milan','میلان'],['it','ita']],
-  ['es',['spain','اسپانیا','madrid','مادرید'],['es','esp']],
-  ['jp',['japan','ژاپن','tokyo','توکیو'],['jp','jpn']],
-  ['ca',['canada','کانادا','toronto','تورنتو'],['ca','can']],
-  ['br',['brazil','برزیل','sao paulo','سائوپائولو'],['br','bra']]
- ];
- for(const [key,words,codes] of rules){
-  if(words.some(w=>raw.includes(w)) || codes.some(c=>new RegExp('(^|[^a-z])'+c+'([^a-z]|$)','i').test(raw))){
-   const k=key==='de2'?'ch':key; return {...coords[k]||{lat:47.3769,lng:8.5417,flag:'🇨🇭',country:'سوئیس',city:'زوریخ'},key:k};
-  }
- }
- const lat=Number(s.lat),lng=Number(s.lng);
- if(Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180){
-  return {lat,lng,flag:s.flag||'🌐',country:s.country||s.name||'سرور اختصاصی',city:s.city||'لوکیشن سرور'};
- }
- return {flag:s.flag||'🌐',country:s.country||'لوکیشن نامشخص',city:s.city||'اطلاعات کشور در مشخصات سرور ثبت نشده'};
+const destination={x:398,y:210}; // موقعیت ایران روی نقشه
+const sources={
+ 'ترکیه':{x:348,y:198,flag:'🇹🇷'},
+ 'آلمان':{x:302,y:148,flag:'🇩🇪'},
+ 'انگلستان':{x:255,y:150,flag:'🇬🇧'},
+ 'امارات':{x:405,y:250,flag:'🇦🇪'}
+};
+function updateGlobe(country){
+ const source=sources[country]; if(!source)return;
+ const sx=source.x,sy=source.y,dx=destination.x,dy=destination.y;
+ const dist=Math.hypot(dx-sx,dy-sy),lift=Math.min(48,Math.max(14,dist*.22));
+ const cx=(sx+dx)/2,cy=(sy+dy)/2-lift;
+ const line=document.getElementById('routeLine');
+ line.setAttribute('d',`M ${sx} ${sy} Q ${cx} ${cy} ${dx} ${dy}`);
+ const a=document.getElementById('routeStart');a.setAttribute('cx',sx);a.setAttribute('cy',sy);
+ const b=document.getElementById('routeEnd');b.setAttribute('cx',dx);b.setAttribute('cy',dy);
+ const originTag=document.getElementById('originTag');
+ originTag.setAttribute('transform',`translate(${sx} ${sy})`);
+ document.getElementById('originFlag').textContent=source.flag;
+ document.getElementById('originName').textContent=country;
+ document.getElementById('destinationTag').setAttribute('transform',`translate(${dx} ${dy})`);
+ // چرخش نرم کره بر اساس مسیر؛ مسیر و برچسب‌ها همراه سطح کره می‌چرخند.
+ const mx=(sx+dx)/2-260,my=(sy+dy)/2-260;
+ const angle=Math.max(-8,Math.min(8,-Math.atan2(my,mx)*180/Math.PI*.18));
+ document.getElementById('globeRotor').style.transform=`rotate(${angle}deg)`;
+ document.querySelector('.status').textContent=`مبدأ: ${country} ${source.flag}  ←  مقصد: ایران 🇮🇷`;
 }
-function countryKey(s){const p=locate(s);const code=String(s.countryCode||'').trim().toLowerCase();if(code)return code;const country=String(s.country||p.country||'').trim();return country&&country!=='سرور اختصاصی'?country.toLowerCase():'unknown';}
-function render(){
- const countryBox=$('countries'),box=$('servers');countryBox.innerHTML='';box.innerHTML='';
- const groups=new Map();
- data.forEach(s=>{const key=countryKey(s);if(!groups.has(key)){const p=locate(s);groups.set(key,{key,country:s.country||p.country||'نامشخص',flag:s.flag||p.flag||'🌐',city:s.city||p.city||'',items:[]});}groups.get(key).items.push(s);});
- const countries=[...groups.values()];
- if(!countries.length){countryBox.innerHTML='<div class="empty">کشوری برای این حساب ثبت نشده است.</div>';box.innerHTML='<div class="empty">برای این حساب سروری ثبت نشده است.</div>';return;}
- countries.forEach(g=>{const b=document.createElement('button');b.className='server'+(g.key===activeCountry?' active':'');b.innerHTML=`<span>${esc(g.flag)} ${esc(g.country)}</span>`;b.onclick=()=>{activeCountry=g.key;selected='';render();};countryBox.appendChild(b);});
- if(!activeCountry)activeCountry=countries[0].key;
- const current=groups.get(activeCountry)||countries[0];
- current.items.forEach(s=>{const loc=locate(s),b=document.createElement('button');b.className='server'+(s.id===selected?' active':'');b.innerHTML=`<span>${esc(s.name||s.id)}<small>${esc(s.city||loc.city||current.country)}</small></span><b class="ping">${esc(s.ping||'—')}</b>`;b.onclick=()=>pick(s.id);box.appendChild(b);});
-}
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function pick(id){selected=id;let s=data.find(x=>x.id===id);if(!s)return;let p=locate(s);$('flag').textContent=p.flag||'🌐';$('country').textContent=s.country||p.country||'لوکیشن نامشخص';$('city').textContent=s.city||p.city||'اطلاعات لوکیشن موجود نیست';$('status').textContent=(p.country==='لوکیشن نامشخص'?'این سرور کشور مشخصی ندارد؛ برای نمایش نام کشور، country و city را در اطلاعات سرور ثبت کن.':'لوکیشن انتخاب شد؛ برای شروع اتصال بزن');render();if(globe&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)){let o={lat:51.2277,lng:6.7735};globe.arcsData([{startLat:o.lat,startLng:o.lng,endLat:p.lat,endLng:p.lng}]);globe.pointsData([{lat:o.lat,lng:o.lng},{lat:p.lat,lng:p.lng}]);globe.pointOfView({lat:(o.lat+p.lat)/2,lng:(o.lng+p.lng)/2,altitude:2.1},1200);}}
-function testAllConfigs(){if(!data.length){$('status').textContent='کانفیگی برای تست وجود ندارد';return;}if(window.Android&&typeof Android.testAllConfigs==='function'){ $('status').textContent='در حال تست همه کانفیگ‌ها…'; Android.testAllConfigs(JSON.stringify(data)); return;}if(window.Android&&typeof Android.testServers==='function'){ $('status').textContent='در حال تست همه کانفیگ‌ها…'; Android.testServers(JSON.stringify(data)); return;}$('status').textContent='دکمه تست برگشته؛ برای اجرای تست واقعی، متد تست گروهی در بخش اندروید لازم است.';}
-function toggleConnect(){if(!selected){$('status').textContent='ابتدا یک لوکیشن انتخاب کن';return;}if(connected){if(window.Android)Android.disconnect();return;}if(window.Android){$('status').textContent='در حال اتصال…';Android.connect(selected);}else $('status').textContent='اتصال فقط داخل اپ انجام می‌شود.';}
-function syncState(){if(!window.Android)return;try{let st=JSON.parse(Android.getState());connected=!!st.up;$('connect').textContent=connected?'قطع اتصال':'⚡ اتصال';$('connect').classList.toggle('connected',connected);$('connect').classList.toggle('pulse',!connected);$('status').textContent=st.busy?'در حال اتصال…':connected?'متصل به '+(st.name||'سرور انتخاب‌شده'):(st.error||'آماده اتصال');}catch(e){}}
-function init(){try{data=JSON.parse(Android.getServers());}catch(e){data=[];}activeCountry='';selected='';render();syncState();setInterval(syncState,900);loadGlobe();}
-function loadGlobe(){let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/globe.gl';s.onload=()=>{try{let el=$('globeViz');globe=Globe()(el).globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg').backgroundColor('rgba(0,0,0,0)').showAtmosphere(true).atmosphereColor('#8b50ff').atmosphereAltitude(.18).showGraticules(true).arcColor(()=>['#57ffc0','#00eaff','#b56cff']).arcDashLength(.42).arcDashGap(.16).arcDashAnimateTime(1500).arcStroke(1.2).pointColor(()=> '#00eaff').pointAltitude(.015).pointRadius(.35);globe.width(el.clientWidth).height(el.clientHeight);globe.controls().autoRotate=false;globe.controls().enableRotate=false;globe.controls().enableZoom=false;$('loading').style.display='none';if(selected)pick(selected);}catch(e){$('loading').textContent='نقشه در دسترس نیست؛ فهرست سرورها فعال است.';}};s.onerror=()=>{$('loading').textContent='نقشه سه‌بعدی بارگذاری نشد؛ فهرست سرورها فعال است.';};document.head.appendChild(s);}
-window.proGamingUpdate=function(){syncState();};window.addEventListener('load',init);
+document.querySelectorAll('.country').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.country').forEach(x=>x.classList.remove('active'));
+ button.classList.add('active');updateGlobe(button.dataset.country);
+}));
+updateGlobe('ترکیه');
 </script></body></html>
