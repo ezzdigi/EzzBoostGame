@@ -215,9 +215,14 @@ internal fun parseV2Json(json: String): List<Pair<String, String>>? {
         if (arr != null) {
             for (i in 0 until minOf(arr.length(), 100)) {
                 val c = arr.optJSONObject(i) ?: continue
-                val link = c.optString("link", "").trim()
-                if (parseV2Link(link) == null) continue
-                out.add(Pair(c.optString("name", "").trim().take(40), link))
+                var link = ""
+                for (k in arrayOf("link", "uri", "url", "config", "conf", "vless", "vmess", "trojan")) {
+                    val v = c.optString(k, "").trim()
+                    if (v.isNotEmpty() && parseV2Link(v) != null) { link = v; break }
+                }
+                if (link.isEmpty()) continue
+                val nm = c.optString("name", "").ifBlank { c.optString("displayName", "") }
+                out.add(Pair(nm.trim().take(40), link))
             }
         }
         val ls = o.optJSONArray("links")
@@ -715,4 +720,26 @@ internal fun MainActivity.buildV2Section(): (Boolean) -> Unit {
     content.addView(vCard, vlp(0, 4))
     render(true)
     return { force -> render(force) }
+}
+
+
+// V2 links that the admin panel put inside a wireguard.json-style list (fields link/uri/url/conf/config).
+internal fun v2PairsFromMixedJson(json: String): List<Pair<String, String>> {
+    val out = ArrayList<Pair<String, String>>()
+    try {
+        val arr = JSONObject(json).optJSONArray("configs") ?: return out
+        for (i in 0 until minOf(arr.length(), 200)) {
+            val c = arr.optJSONObject(i) ?: continue
+            for (k in arrayOf("link", "uri", "url", "config", "conf")) {
+                val v = c.optString(k, "").trim()
+                if (v.isNotEmpty() && !v.contains("[Interface]") && parseV2Link(v) != null) {
+                    val nm = c.optString("displayName", "").ifBlank { c.optString("name", "") }
+                    out.add(Pair(nm.trim().take(40), v))
+                    break
+                }
+            }
+        }
+    } catch (_: Exception) {
+    }
+    return out
 }
