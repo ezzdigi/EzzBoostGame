@@ -12,7 +12,7 @@
 <div class="globe-wrap"><div id="globeViz"><div class="loading" id="loading">در حال آماده‌سازی نقشه سه‌بعدی…</div></div><div class="country-tag"><span class="flag" id="flag">🌐</span><span><b id="country">انتخاب سرور</b><small id="city">لوکیشن سرور</small></span></div><div class="hint">لوکیشن را از فهرست انتخاب کن</div></div>
 
 
-<section class="list" id="countries"><div class="empty">در حال دریافت کشورها…</div></section><section class="list" id="servers"><div class="empty">ابتدا کشور را انتخاب کن.</div></section>
+<section class="list" id="servers"><div class="empty">در حال دریافت سرورهای حساب…</div></section>
 <div class="actions"><button class="primary" id="connect" onclick="toggleConnect()">⚡ اتصال</button></div>
 <div class="status" id="status">ابتدا لوکیشن موردنظر را انتخاب کن</div>
 <div class="foot">سرورها از اشتراک کاربر دریافت می‌شوند؛ اتصال از موتور WireGuard خود برنامه انجام می‌شود.</div>
@@ -59,20 +59,26 @@ function locate(s){
 }
 function countryKey(s){const p=locate(s);const code=String(s.countryCode||'').trim().toLowerCase();const country=String(s.country||p.country||'').trim();if(code)return code;if(country && country!=='سرور اختصاصی')return country.toLowerCase();return '';}
 function render(){
- const countryBox=$('countries'),box=$('servers');countryBox.innerHTML='';box.innerHTML='';
- const groups=new Map();data.forEach(s=>{const key=countryKey(s);if(!key)return;if(!groups.has(key)){const p=locate(s);groups.set(key,{key,country:s.country||p.country,flag:s.flag||p.flag||'🌐',city:s.city||p.city||'',items:[]});}groups.get(key).items.push(s);});
+ const box=$('servers');box.innerHTML='';
+ const groups=new Map();
+ data.forEach(s=>{const key=countryKey(s);if(!key)return;if(!groups.has(key)){const p=locate(s);groups.set(key,{key,country:s.country||p.country,flag:s.flag||p.flag||'🌐',city:s.city||p.city||'',items:[]});}groups.get(key).items.push(s);});
  const countries=[...groups.values()];
- if(!countries.length){countryBox.innerHTML='<div class="empty">کشوری برای این حساب ثبت نشده است.</div>';box.innerHTML='<div class="empty">برای نمایش سرورها، نام کشور و پرچم را در پنل برای کانفیگ‌ها ثبت کن.</div>';return;}
- if(!groups.has(activeCountry))activeCountry=countries[0].key;
- countries.forEach(g=>{const b=document.createElement('button');b.className='server'+(g.key===activeCountry?' active':'');b.innerHTML=`<span>${esc(g.flag)} ${esc(g.country)}<small>${g.items.length} کانفیگ${g.city?' · '+esc(g.city):''}</small></span><b class="ping">›</b>`;b.onclick=()=>{activeCountry=g.key;selected=g.items[0]?.id||'';render();if(selected)pick(selected);};countryBox.appendChild(b);});
- const current=groups.get(activeCountry);if(!current)return;
- current.items.forEach(s=>{const loc=locate(s),b=document.createElement('button');b.className='server'+(s.id===selected?' active':'');b.innerHTML=`<span>${esc(s.name||s.id)}<small>${esc(s.city||loc.city||'')}</small></span><b class="ping">${esc(s.ping||'—')}</b>`;b.onclick=()=>pick(s.id);box.appendChild(b);});
+ if(!countries.length){box.innerHTML='<div class="empty">برای این حساب سروری ثبت نشده است.</div>';return;}
+ if(!activeCountry){activeCountry='';}
+ if(!activeCountry){
+  countries.forEach(g=>{const b=document.createElement('button');b.className='server';b.innerHTML=`<span>${esc(g.flag)} ${esc(g.country)}<small>${g.items.length} کانفیگ${g.city?' · '+esc(g.city):''}</small></span><b class="ping">›</b>`;b.onclick=()=>{activeCountry=g.key;selected='';render();};box.appendChild(b);});
+  return;
+ }
+ const current=groups.get(activeCountry);
+ if(!current){activeCountry='';render();return;}
+ const back=document.createElement('button');back.className='server';back.innerHTML=`<span>← بازگشت به کشورها<small>${esc(current.flag)} ${esc(current.country)}</small></span><b class="ping">›</b>`;back.onclick=()=>{activeCountry='';selected='';render();};box.appendChild(back);
+ current.items.forEach(s=>{const loc=locate(s),b=document.createElement('button');b.className='server'+(s.id===selected?' active':'');b.innerHTML=`<span>${esc(s.name||s.id)}<small>${esc(s.city||loc.city||current.country)}</small></span><b class="ping">${esc(s.ping||'—')}</b>`;b.onclick=()=>pick(s.id);box.appendChild(b);});
 }
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function pick(id){selected=id;let s=data.find(x=>x.id===id);if(!s)return;let p=locate(s);$('flag').textContent=p.flag||'🌐';$('country').textContent=s.country||p.country||'سرور اختصاصی';$('city').textContent=s.city||p.city||'';$('destination').textContent='مقصد: '+(s.country||p.country||'سرور اختصاصی');$('status').textContent='لوکیشن انتخاب شد؛ برای شروع اتصال بزن';render();if(globe&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)){let o={lat:51.2277,lng:6.7735};globe.arcsData([{startLat:o.lat,startLng:o.lng,endLat:p.lat,endLng:p.lng}]);globe.pointsData([{lat:o.lat,lng:o.lng},{lat:p.lat,lng:p.lng}]);globe.pointOfView({lat:(o.lat+p.lat)/2,lng:(o.lng+p.lng)/2,altitude:2.1},1200);}}
+function pick(id){selected=id;let s=data.find(x=>x.id===id);if(!s)return;let p=locate(s);$('flag').textContent=p.flag||'🌐';$('country').textContent=s.country||p.country||'سرور اختصاصی';$('city').textContent=s.city||p.city||'';$('status').textContent='لوکیشن انتخاب شد؛ برای شروع اتصال بزن';render();if(globe&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)){let o={lat:51.2277,lng:6.7735};globe.arcsData([{startLat:o.lat,startLng:o.lng,endLat:p.lat,endLng:p.lng}]);globe.pointsData([{lat:o.lat,lng:o.lng},{lat:p.lat,lng:p.lng}]);globe.pointOfView({lat:(o.lat+p.lat)/2,lng:(o.lng+p.lng)/2,altitude:2.1},1200);}}
 function toggleConnect(){if(!selected){$('status').textContent='ابتدا یک لوکیشن انتخاب کن';return;}if(connected){if(window.Android)Android.disconnect();return;}if(window.Android){$('status').textContent='در حال اتصال…';Android.connect(selected);}else $('status').textContent='اتصال فقط داخل اپ انجام می‌شود.';}
 function syncState(){if(!window.Android)return;try{let st=JSON.parse(Android.getState());connected=!!st.up;$('connect').textContent=connected?'قطع اتصال':'⚡ اتصال';$('connect').classList.toggle('connected',connected);$('connect').classList.toggle('pulse',!connected);$('status').textContent=st.busy?'در حال اتصال…':connected?'متصل به '+(st.name||'سرور انتخاب‌شده'):(st.error||'آماده اتصال');}catch(e){}}
-function init(){try{data=JSON.parse(Android.getServers());}catch(e){data=[];}if(data.length){const first=data.find(x=>countryKey(x));if(first){activeCountry=countryKey(first);selected=first.id;}render();if(selected)pick(selected);}else render();syncState();setInterval(syncState,900);loadGlobe();}
+function init(){try{data=JSON.parse(Android.getServers());}catch(e){data=[];}activeCountry='';selected='';render();syncState();setInterval(syncState,900);loadGlobe();}
 function loadGlobe(){let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/globe.gl';s.onload=()=>{try{let el=$('globeViz');globe=Globe()(el).globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg').backgroundColor('rgba(0,0,0,0)').showAtmosphere(true).atmosphereColor('#8b50ff').atmosphereAltitude(.18).showGraticules(true).arcColor(()=>['#57ffc0','#00eaff','#b56cff']).arcDashLength(.42).arcDashGap(.16).arcDashAnimateTime(1500).arcStroke(1.2).pointColor(()=> '#00eaff').pointAltitude(.015).pointRadius(.35);globe.width(el.clientWidth).height(el.clientHeight);globe.controls().autoRotate=false;globe.controls().enableRotate=false;globe.controls().enableZoom=false;$('loading').style.display='none';if(selected)pick(selected);}catch(e){$('loading').textContent='نقشه در دسترس نیست؛ فهرست سرورها فعال است.';}};s.onerror=()=>{$('loading').textContent='نقشه سه‌بعدی بارگذاری نشد؛ فهرست سرورها فعال است.';};document.head.appendChild(s);}
 window.proGamingUpdate=function(){syncState();};window.addEventListener('load',init);
 </script></body></html>
