@@ -337,6 +337,10 @@ private fun MainActivity.parseWgEntries(body: String): List<SubWgEntry> {
         for (i in 0 until arr.length()) {
             val o = arr.getJSONObject(i)
             val nm = o.optString("name")
+            if (arrayOf("link", "uri", "url", "config", "conf").any {
+                    val v = o.optString(it).trim()
+                    v.isNotEmpty() && !v.contains("[Interface]") && parseV2Link(v) != null
+                }) continue
             var text = wgNormalizeEndpointConfig(o.optString("conf").replace("\\n", "\n"))
             val url = o.optString("url")
             if (text.isEmpty() && url.isNotEmpty()) text = httpGet(githubRawUrl(url), 10000, 262144) ?: ""
@@ -462,6 +466,18 @@ internal fun MainActivity.syncSubscription(manual: Boolean, onDone: ((String) ->
                     }
                 } else if (bodyWg == null && msg.isEmpty()) {
                     msg = "سرور اشتراک در دسترس نیست (" + lastHttpErr + ")"
+                }
+                // V2Ray links that the panel placed inside the Pro Gaming (wireguard.json) list
+                if (bodyWg != null && bodyWg.trimStart().startsWith("{") && subToken() == token) {
+                    val extra = v2PairsFromMixedJson(bodyWg)
+                    if (extra.isNotEmpty()) {
+                        val cur = (prefs.getString("subV2", "") ?: "").split("\n").filter { it.isNotBlank() }.toMutableList()
+                        for (e in extra) {
+                            val line = e.first.replace("\t", " ").replace("\n", " ") + "\t" + e.second
+                            if (cur.none { it.substringAfter("\t", it) == e.second }) cur.add(line)
+                        }
+                        prefs.edit().putString("subV2", cur.joinToString("\n")).apply()
+                    }
                 }
                 // DNS Pro (GitHub dns-pro.json)
                 var bodyDns: String? = null
@@ -699,6 +715,7 @@ internal fun MainActivity.buildSubWg() {
         }
     }
     web.addJavascriptInterface(ProGamingWebBridge(this, web), "Android")
+    syncSubscription(false)
     content.addView(web, LinearLayout.LayoutParams(MATCH, dp(720)))
     web.loadUrl("file:///android_asset/pro-gaming.html")
 }
