@@ -1,77 +1,1020 @@
-<!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Pro Gaming</title>
-<style>
-:root{color-scheme:dark;--v:#a86bff;--c:#00eaff;--g:#57ffc0}*{box-sizing:border-box}html,body{width:100%;height:100%;height:100dvh;min-height:0;margin:0;overflow:hidden}body{padding:7px;background:radial-gradient(ellipse at 50% 12%,#241044,#090719 58%,#05040e);color:#f6f0ff;font-family:Tahoma,Arial,sans-serif}.app{width:100%;height:100%;max-height:100%;max-width:620px;margin:0 auto;border:1px solid #986bdf66;border-radius:20px;padding:clamp(8px,1.6vh,14px);background:linear-gradient(145deg,#17102def,#090817f5);box-shadow:0 12px 45px #000b,0 0 34px #873cff24;overflow:hidden;display:flex;flex-direction:column;gap:clamp(4px,.8vh,8px)}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:23px;font-weight:900;letter-spacing:1px}.brand span{color:#bd8cff}.sub{font-size:10px;color:#a99fc9;margin-top:4px}.live{font-size:9px;color:var(--g);border:1px solid #57ffc066;border-radius:30px;padding:7px 9px}.globe-wrap{height:clamp(175px,34vh,320px);min-height:150px;flex:1 1 34vh;position:relative;margin:8px -6px 0;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 52%,#25134b55,transparent 62%)}#globeViz{width:100%;height:100%}#globeViz{position:relative;overflow:hidden}#globeViz canvas{display:block!important;position:absolute!important;inset:0;width:100%!important;height:100%!important;outline:none;background:transparent!important}.hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9px;color:#c5b9e8;background:#100b25d9;border:1px solid #9c79d866;border-radius:30px;padding:6px 10px;pointer-events:none}.country-picker{display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;padding:3px 1px 7px;flex:0 0 auto;scrollbar-width:none}.country-picker::-webkit-scrollbar{display:none}.country-option{flex:0 0 auto;min-width:100px;border:1px solid #8e75dd55;background:#ffffff09;color:#f4edff;border-radius:13px;padding:9px 11px;font:inherit;text-align:center;display:flex;align-items:center;justify-content:center;gap:7px}.country-option .flag{font-size:20px}.country-option .country-name{font-size:11px;font-weight:bold}.country-option.active{border-color:#b18aff;background:linear-gradient(135deg,#8e5cff44,#00dfff18);box-shadow:0 0 16px #8e5cff33}.country-option .count{font-size:9px;color:#a8a0cf}.route{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 12px;font-size:10px;color:#cfc4ed}.pill{border:1px solid #9873d955;background:#ffffff09;padding:7px 10px;border-radius:20px}.arrow{color:var(--c);font-size:16px}.list{display:grid;gap:6px;max-height:23vh;min-height:0;overflow-y:auto;overscroll-behavior:contain;flex:0 1 auto}.server-row{display:flex;gap:6px;align-items:stretch}.server{min-width:0;flex:1;border:1px solid #8e75dd44;background:#ffffff08;color:#eeeaff;border-radius:13px;padding:clamp(8px,1.2vh,11px);display:flex;align-items:center;justify-content:space-between;text-align:right;font:inherit}.server.active{border-color:#b18aff;background:#8e5cff25;box-shadow:0 0 17px #8e5cff25}.server small{display:block;color:#a8a0cf;font-size:10px;margin-top:4px}.ping{font-size:12px;font-weight:bold;color:var(--g);direction:ltr}.batch-test{width:100%;flex:0 0 auto;border:1px solid #00eaff88;background:linear-gradient(90deg,#063b56,#17416d);color:#d9fbff;border-radius:12px;padding:11px 10px;font:inherit;font-size:12px;font-weight:bold;box-shadow:0 0 16px #00d9ff22}.batch-test:disabled{opacity:.6}.actions{display:flex;gap:8px;margin-top:2px;flex:0 0 auto}.actions button{flex:1;padding:14px 10px;border:1px solid #a477ff66;background:#8c4dff20;color:#e8ddff;border-radius:13px;font-weight:bold;font-size:15px}.actions .primary{background:linear-gradient(90deg,#763cff,#b02bdf);border:0;color:white;box-shadow:0 0 22px #8b3cff66}.actions .primary.connected{background:linear-gradient(90deg,#087d68,#13b88d)}.status{text-align:center;color:#c9b8ff;font-size:10px;margin-top:0;min-height:14px;flex:0 0 auto}.legend{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;font-size:9px;color:#aaa2cc;margin:0 0 10px}.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:4px;box-shadow:0 0 8px currentColor}.loading{position:absolute;inset:0;display:grid;place-items:center;color:#cdbbff;font-size:11px;pointer-events:none}.empty{text-align:center;padding:18px;color:#b9acd9;font-size:12px}.foot{display:none}
-@keyframes pulse{50%{box-shadow:0 0 30px #9b42ff99,0 0 55px #00dfff55}}.pulse{animation:pulse 1.8s infinite}
-</style></head>
-<body><main class="app">
-<header class="top"><div><div class="brand">PRO <span>GAMING</span></div><div class="sub">انتخاب لوکیشن و اتصال به سرور اختصاصی</div></div><div class="live">● LIVE SERVERS</div></header>
-<div class="globe-wrap"><div id="globeViz"><div class="loading" id="loading">در حال آماده‌سازی نقشه سه‌بعدی…</div></div><div class="hint">لوکیشن را از فهرست انتخاب کن</div></div>
+package com.ezzdigi.ezzgameboost
 
+import android.net.Uri
+import android.text.InputType
+import android.view.View
+import android.view.ViewGroup
+import android.webkit.JavascriptInterface
+import android.webkit.WebChromeClient
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.widget.LinearLayout
+import com.wireguard.config.Config
+import java.io.ByteArrayInputStream
+import org.json.JSONObject
 
-<section class="country-picker" id="countries" aria-label="انتخاب کشور"><div class="empty">در حال دریافت لوکیشن‌ها…</div></section>\n<section class="list" id="servers"><div class="empty">در حال دریافت سرورهای حساب…</div></section>
-<button class="batch-test" id="batchTest" onclick="testAll()">🧪 تست همه کانفیگ‌ها و نمایش پینگ</button>
-<div class="actions"><button class="primary" id="connect" onclick="toggleConnect()">⚡ اتصال</button></div>
-<div class="status" id="status">ابتدا لوکیشن موردنظر را انتخاب کن</div>
-<div class="foot">سرورها از اشتراک کاربر دریافت می‌شوند؛ اتصال از موتور WireGuard خود برنامه انجام می‌شود.</div>
-</main>
-<script>
-let data=[],selected='',selectedCountry='',globe=null,connected=false;
-const $=id=>document.getElementById(id);
-const coords={de:{lat:50.1109,lng:8.6821,flag:'🇩🇪',country:'آلمان',city:'فرانکفورت'},tr:{lat:41.0082,lng:28.9784,flag:'🇹🇷',country:'ترکیه',city:'استانبول'},sg:{lat:1.3521,lng:103.8198,flag:'🇸🇬',country:'سنگاپور',city:'سنگاپور'},us:{lat:40.7128,lng:-74.006,flag:'🇺🇸',country:'آمریکا',city:'نیویورک'},nl:{lat:52.3676,lng:4.9041,flag:'🇳🇱',country:'هلند',city:'آمستردام'},fr:{lat:48.8566,lng:2.3522,flag:'🇫🇷',country:'فرانسه',city:'پاریس'},gb:{lat:51.5072,lng:-.1276,flag:'🇬🇧',country:'انگلستان',city:'لندن'},fi:{lat:60.1699,lng:24.9384,flag:'🇫🇮',country:'فنلاند',city:'هلسینکی'},pl:{lat:52.2297,lng:21.0122,flag:'🇵🇱',country:'لهستان',city:'ورشو'},ru:{lat:55.7558,lng:37.6173,flag:'🇷🇺',country:'روسیه',city:'مسکو'},ae:{lat:25.2048,lng:55.2708,flag:'🇦🇪',country:'امارات',city:'دبی'},ir:{lat:35.6892,lng:51.389,flag:'🇮🇷',country:'ایران',city:'تهران'}};
-function locate(s){
- // Android bridge provides id/name plus optional country/city/flag/lat/lng metadata.
- // Search all human-readable identifiers; never invent a country when no evidence exists.
- const raw=[s.country,s.city,s.name,s.displayName,s.group].filter(Boolean).join(' ').toLowerCase();
- const rules=[
-  ['de',['germany','deutschland','آلمان','frankfurt','فرانکفورت','berlin','برلین','munich','مونیخ'],['de','ger']],
-  ['tr',['turkey','türkiye','ترکیه','istanbul','استانبول','ankara','آنکارا'],['tr','tur']],
-  ['sg',['singapore','سنگاپور'],['sg','sin']],
-  ['us',['united states','united states of america','usa','america','آمریکا','new york','نیویورک','los angeles','لس آنجلس'],['us','usa']],
-  ['nl',['netherlands','holland','هلند','amsterdam','آمستردام','rotterdam','روتردام'],['nl','nld']],
-  ['fr',['france','فرانسه','paris','پاریس','marseille','مارسی'],['fr','fra']],
-  ['gb',['united kingdom','great britain','england','uk','انگلستان','بریتانیا','london','لندن'],['gb','uk']],
-  ['fi',['finland','فنلاند','helsinki','هلسینکی'],['fi','fin']],
-  ['pl',['poland','لهستان','warsaw','ورشو'],['pl','pol']],
-  ['ru',['russia','روسیه','moscow','مسکو'],['ru','rus']],
-  ['ae',['united arab emirates','uae','امارات','dubai','دبی'],['ae','uae']],
-  ['ir',['iran','ایران','tehran','تهران'],[]],
-  ['de2',['switzerland','suisse','سوئیس','zurich','زوریخ'],['ch','che']],
-  ['at',['austria','اتریش','vienna','وین'],['at','aut']],
-  ['it',['italy','ایتالیا','rome','رم','milan','میلان'],['it','ita']],
-  ['es',['spain','اسپانیا','madrid','مادرید'],['es','esp']],
-  ['jp',['japan','ژاپن','tokyo','توکیو'],['jp','jpn']],
-  ['ca',['canada','کانادا','toronto','تورنتو'],['ca','can']],
-  ['br',['brazil','برزیل','sao paulo','سائوپائولو'],['br','bra']]
- ];
- const cc=String(s.countryCode||'').trim().toLowerCase();
- const codeMap={de:'de',ger:'de',germany:'de',tr:'tr',tur:'tr',sg:'sg',sin:'sg',us:'us',usa:'us',nl:'nl',nld:'nl',fr:'fr',fra:'fr',gb:'gb',uk:'gb',fi:'fi',fin:'fi',pl:'pl',pol:'pl',ru:'ru',rus:'ru',ae:'ae',uae:'ae',ir:'ir',ch:'ch',che:'ch',at:'at',aut:'at',it:'it',ita:'it',es:'es',esp:'es',jp:'jp',jpn:'jp',ca:'ca',can:'ca',br:'br',bra:'br'};
- const byCode=codeMap[cc];
- if(byCode){const extra={ch:{lat:47.3769,lng:8.5417,flag:'🇨🇭',country:'سوئیس',city:'زوریخ'},at:{lat:48.2082,lng:16.3738,flag:'🇦🇹',country:'اتریش',city:'وین'},it:{lat:41.9028,lng:12.4964,flag:'🇮🇹',country:'ایتالیا',city:'رم'},es:{lat:40.4168,lng:-3.7038,flag:'🇪🇸',country:'اسپانیا',city:'مادرید'},jp:{lat:35.6762,lng:139.6503,flag:'🇯🇵',country:'ژاپن',city:'توکیو'},ca:{lat:43.6532,lng:-79.3832,flag:'🇨🇦',country:'کانادا',city:'تورنتو'},br:{lat:-23.5505,lng:-46.6333,flag:'🇧🇷',country:'برزیل',city:'سائوپائولو'}};return {...(coords[byCode]||extra[byCode]||{}),key:byCode,flag:s.flag||coords[byCode]?.flag||extra[byCode]?.flag||'🌐',country:s.country||coords[byCode]?.country||extra[byCode]?.country||s.name||'لوکیشن سرور',city:s.city||coords[byCode]?.city||extra[byCode]?.city||''};}
- for(const [key,words,codes] of rules){
-  if(words.some(w=>raw.includes(w)) || codes.includes(cc) || (key==='de2' && cc==='ch')){
-   const k=key==='de2'?'ch':key; const extra={ch:{lat:47.3769,lng:8.5417,flag:'🇨🇭',country:'سوئیس',city:'زوریخ'}};
-   return {...coords[k]||extra[k]||{flag:'🌐',country:s.country||'لوکیشن سرور',city:s.city||''},key:k,flag:s.flag||coords[k]?.flag||extra[k]?.flag||'🌐',country:s.country||coords[k]?.country||extra[k]?.country||'لوکیشن سرور',city:s.city||coords[k]?.city||extra[k]?.city||''};
-  }
- }
- const lat=Number(s.lat),lng=Number(s.lng);
- if(Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180){
-  return {lat,lng,flag:s.flag||'🌐',country:s.country||s.name||'سرور اختصاصی',city:s.city||'لوکیشن سرور'};
- }
- return {flag:s.flag||'🌐',country:s.country||'لوکیشن نامشخص',city:s.city||'اطلاعات کشور در مشخصات سرور ثبت نشده'};
+private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
+private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
+
+// Telegram support link for the buy / renew buttons (kept here so this file builds on its own).
+private const val SUPPORT_TG_URL = "https://t.me/ezzgameTM"
+
+// ----- Premium subscription (per-user account) --------------------------------
+//
+// The account lives on the subscription server (SUB_API). After a login the app keeps
+// a token and downloads that account's servers:
+//   - V2Gaming links   -> prefs "subV2"  (lines "name<TAB>link")
+//   - WireGuard configs (from the subscription server / panel) -> the normal "wg" config folder, names remembered in "subWgNames"
+// Both are shown only in the "اشتراک ویژه" tab and are removed on logout / expiry.
+
+class SubStatus(
+    val active: Boolean,
+    val expires: String,
+    val days: Int,
+    val err: String,
+    val definite: Boolean
+)
+
+@Volatile
+private var subSyncBusy = false
+
+private const val SESSION_LOST = "با این حساب در دستگاه دیگری وارد شده‌اند؛ دوباره وارد شو."
+
+internal fun jsonDays(o: JSONObject): Int {
+    for (k in arrayOf("days_left", "daysLeft", "remaining_days", "days_remaining", "days")) {
+        if (o.has(k)) {
+            val v = o.optInt(k, -1)
+            if (v >= 0) return v
+        }
+    }
+    return -1
 }
-function countryKey(s){const p=locate(s);return String(s.countryCode||p.key||p.country||'unknown').toLowerCase();}
-function countryGroups(){const m=new Map();for(const s of data){const p=locate(s),key=countryKey(s);if(!m.has(key))m.set(key,{key,flag:s.flag||p.flag||'🌐',name:s.country||p.country||'لوکیشن نامشخص',items:[]});m.get(key).items.push(s);}return [...m.values()];}
-function chooseCountry(key){selectedCountry=key;const group=countryGroups().find(x=>x.key===key);if(group&&group.items.length){pick(group.items[0].id);}else render();}
-function render(){const countryBox=$('countries'),groups=countryGroups();countryBox.innerHTML='';if(!data.length){countryBox.innerHTML='<div class="empty">برای این حساب لوکیشنی ثبت نشده است.</div>';$('servers').innerHTML='';return;}if(!groups.some(g=>g.key===selectedCountry))selectedCountry=groups[0].key;groups.forEach(g=>{const b=document.createElement('button');b.className='country-option'+(g.key===selectedCountry?' active':'');b.innerHTML=`<span class="flag">${esc(g.flag)}</span><span><span class="country-name">${esc(g.name)}</span><span class="count">${g.items.length} کانفیگ</span></span>`;b.onclick=()=>chooseCountry(g.key);countryBox.appendChild(b);});const box=$('servers');box.innerHTML='';const group=groups.find(g=>g.key===selectedCountry);if(!group||!group.items.length){box.innerHTML='<div class="empty">برای این لوکیشن کانفیگی ثبت نشده است.</div>';return;}group.items.forEach(s=>{let loc=locate(s),b=document.createElement('button');b.className='server'+(s.id===selected?' active':'');b.innerHTML=`<span>${esc(s.name||s.displayName||s.id)}<small>${esc(s.city||loc.city||group.name)}</small></span><b class="ping">${esc(s.ping||'—')}</b>`;b.onclick=()=>pick(s.id);box.appendChild(b);});}
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function pick(id){selected=id;let s=data.find(x=>x.id===id);if(!s)return;selectedCountry=countryKey(s);let p=locate(s);$('status').textContent=(p.country==='لوکیشن نامشخص'?'این سرور کشور مشخصی ندارد؛ برای نمایش نام کشور، country و city را در اطلاعات سرور ثبت کن.':'لوکیشن انتخاب شد؛ برای شروع اتصال بزن');render();if(globe&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)){let o={lat:51.2277,lng:6.7735};globe.arcsData([{startLat:o.lat,startLng:o.lng,endLat:p.lat,endLng:p.lng}]);globe.pointsData([{lat:o.lat,lng:o.lng},{lat:p.lat,lng:p.lng}]);globe.pointOfView({lat:(o.lat+p.lat)/2,lng:(o.lng+p.lng)/2,altitude:2.1},1200);}}
-function toggleConnect(){if(!selected){$('status').textContent='ابتدا یک لوکیشن انتخاب کن';return;}if(connected){if(window.Android)Android.disconnect();return;}if(window.Android){$('status').textContent='در حال اتصال…';Android.connect(selected);}else $('status').textContent='اتصال فقط داخل اپ انجام می‌شود.';}
-function syncState(){if(!window.Android)return;try{let st=JSON.parse(Android.getState());connected=!!st.up;$('connect').textContent=connected?'قطع اتصال':'⚡ اتصال';$('connect').classList.toggle('connected',connected);$('connect').classList.toggle('pulse',!connected);$('status').textContent=st.busy?'در حال اتصال…':connected?'متصل به '+(st.name||'سرور انتخاب‌شده'):(st.error||'آماده اتصال');}catch(e){}}
-function refreshServers(){if(!window.Android)return;try{const next=JSON.parse(Android.getServers());data=next;if(!selected&&data.length)selected=data[0].id;if(!selectedCountry&&data.length)selectedCountry=countryKey(data[0]);render();const b=$('batchTest');if(b){const busy=data.some(x=>x.testing);b.disabled=busy;b.textContent=busy?'⏳ تست گروهی در حال اجرا…':'🧪 تست همه کانفیگ‌ها و نمایش پینگ';}}catch(e){}}function testAll(){if(!data.length)return;$('batchTest').disabled=true;$('batchTest').textContent='⏳ در حال تست همه کانفیگ‌ها…';$('status').textContent='تست واقعی کانفیگ‌ها به‌ترتیب انجام می‌شود؛ اتصال فعلی باید قطع باشد.';if(window.Android)Android.testAllServers();else $('status').textContent='تست فقط داخل اپ انجام می‌شود.';}function init(){refreshServers();if(data.length){if(!selected)selected=data[0].id;pick(selected);}else render();syncState();setInterval(()=>{syncState();refreshServers();},1400);loadGlobe();}
-function loadGlobe(){let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/globe.gl';s.onload=()=>{try{let el=$('globeViz');globe=Globe()(el).globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg').backgroundColor('rgba(0,0,0,0)').showAtmosphere(true).atmosphereColor('#8b50ff').atmosphereAltitude(.18).showGraticules(true).arcColor(()=>['#57ffc0','#00eaff','#b56cff']).arcDashLength(.42).arcDashGap(.16).arcDashAnimateTime(1500).arcStroke(1.2).pointColor(()=> '#00eaff').pointAltitude(.015).pointRadius(.35);globe.width(el.clientWidth).height(el.clientHeight);globe.controls().autoRotate=false;globe.controls().enableRotate=false;globe.controls().enableZoom=false;$('loading').style.display='none';if(selected)pick(selected);}catch(e){$('loading').textContent='نقشه در دسترس نیست؛ فهرست سرورها فعال است.';}};s.onerror=()=>{$('loading').textContent='نقشه سه‌بعدی بارگذاری نشد؛ فهرست سرورها فعال است.';};document.head.appendChild(s);}
-window.proGamingUpdate=function(){syncState();refreshServers();const b=$('batchTest');if(b){const busy=data.some(x=>x.testing);b.disabled=busy;b.textContent=busy?'⏳ تست گروهی در حال اجرا…':'🧪 تست همه کانفیگ‌ها و نمایش پینگ';}};window.addEventListener('load',init);
-</script></body></html>
+
+private fun normDigits(s: String): String {
+    val sb = StringBuilder()
+    for (ch in s) {
+        sb.append(
+            when (ch) {
+                in '۰'..'۹' -> '0' + (ch - '۰')
+                in '٠'..'٩' -> '0' + (ch - '٠')
+                else -> ch
+            }
+        )
+    }
+    return sb.toString()
+}
+
+private fun jalaliToGregorian(jy: Int, jm: Int, jd: Int): IntArray {
+    val jy2 = jy + 1595
+    var days = -355668 + (365 * jy2) + ((jy2 / 33) * 8) + (((jy2 % 33) + 3) / 4) + jd +
+        (if (jm < 7) (jm - 1) * 31 else ((jm - 7) * 30) + 186)
+    var gy = 400 * (days / 146097)
+    days %= 146097
+    if (days > 36524) {
+        days--
+        gy += 100 * (days / 36524)
+        days %= 36524
+        if (days >= 365) days++
+    }
+    gy += 4 * (days / 1461)
+    days %= 1461
+    if (days > 365) {
+        gy += (days - 1) / 365
+        days = (days - 1) % 365
+    }
+    var gd = days + 1
+    val leap = (gy % 4 == 0 && gy % 100 != 0) || gy % 400 == 0
+    val sal = intArrayOf(0, 31, if (leap) 29 else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
+    var gm = 0
+    while (gm < 13 && gd > sal[gm]) {
+        gd -= sal[gm]
+        gm++
+    }
+    return intArrayOf(gy, gm, gd)
+}
+
+// Accepts 2026-12-31, 2026/12/31, 20261231, a Jalali date (1405/10/09), or a unix timestamp.
+// Returns the end of that day (local time) in milliseconds.
+internal fun parseExpiryMillis(raw: String): Long? {
+    val s = normDigits(raw).trim()
+    if (s.isEmpty()) return null
+    var y: Int
+    var mo: Int
+    var d: Int
+    if (s.all { it.isDigit() }) {
+        if (s.length == 8) {
+            y = s.substring(0, 4).toInt()
+            mo = s.substring(4, 6).toInt()
+            d = s.substring(6, 8).toInt()
+        } else {
+            val n = s.toLongOrNull() ?: return null
+            return when {
+                s.length >= 12 -> n
+                s.length >= 9 -> n * 1000L
+                else -> null
+            }
+        }
+    } else {
+        val m = Regex("(\\d{4})\\D(\\d{1,2})\\D(\\d{1,2})").find(s) ?: return null
+        y = m.groupValues[1].toInt()
+        mo = m.groupValues[2].toInt()
+        d = m.groupValues[3].toInt()
+    }
+    if (mo !in 1..12 || d !in 1..31) return null
+    if (y < 1700) {
+        val g = jalaliToGregorian(y, mo, d)
+        y = g[0]
+        mo = g[1]
+        d = g[2]
+    }
+    val c = java.util.Calendar.getInstance()
+    c.clear()
+    c.set(y, mo - 1, d, 23, 59, 59)
+    return c.timeInMillis
+}
+
+// Whole days left (0 = expired); null when the server gave nothing we can read.
+internal fun MainActivity.subDaysLeft(): Int? {
+    val end = parseExpiryMillis(prefs.getString("subExp", "") ?: "")
+    if (end != null) {
+        val diff = end - System.currentTimeMillis()
+        return if (diff <= 0L) 0 else ((diff + 86399999L) / 86400000L).toInt()
+    }
+    val d = prefs.getInt("subDays", -1)
+    return if (d >= 0) d else null
+}
+
+internal fun MainActivity.subToken(): String = prefs.getString("subCode", "") ?: ""
+
+internal fun MainActivity.subV2Items(): List<V2Item> {
+    val out = ArrayList<V2Item>()
+    val raw = prefs.getString("subV2", "") ?: ""
+    for (line in raw.split("\n")) {
+        if (line.isBlank()) continue
+        val p = line.split("\t", limit = 2)
+        val name = if (p.size == 2) p[0].trim() else ""
+        val link = if (p.size == 2) p[1] else p[0]
+        val it0 = parseV2Link(link, name) ?: continue
+        out.add(V2Item(it0.name, it0.proto, it0.host, it0.port, it0.raw, true))
+    }
+    return out
+}
+
+// DNS Pro list (GitHub dns-pro.json, same format as dns.json), stored as "name<TAB>ip<TAB>ip" lines.
+private fun MainActivity.parseDnsLines(json: String): List<String>? {
+    return try {
+        val arr = JSONObject(json).optJSONArray("providers") ?: return null
+        val lines = ArrayList<String>()
+        for (i in 0 until minOf(arr.length(), 60)) {
+            val o = arr.optJSONObject(i) ?: continue
+            val name = o.optString("name", "").replace("\t", " ").replace("\n", " ").trim().take(40)
+            if (name.isEmpty()) continue
+            val sv = o.optJSONArray("servers") ?: continue
+            val ips = ArrayList<String>()
+            for (k in 0 until minOf(sv.length(), 4)) {
+                val ip = sv.optString(k, "").trim()
+                if (isIpv4(ip) || isIpv6(ip)) ips.add(ip)
+            }
+            if (ips.isEmpty()) continue
+            lines.add(name + "\t" + ips.joinToString("\t"))
+        }
+        lines
+    } catch (_: Throwable) {
+        null
+    }
+}
+
+internal fun MainActivity.subDnsList(): List<DnsProvider> {
+    val out = ArrayList<DnsProvider>()
+    val raw = prefs.getString("subDns", "") ?: ""
+    for (line in raw.split("\n")) {
+        if (line.isBlank()) continue
+        val p = line.split("\t")
+        val ips = ArrayList<String>()
+        for (i in 1 until p.size) if (p[i].isNotBlank()) ips.add(p[i].trim())
+        if (p[0].isBlank() || ips.isEmpty()) continue
+        out.add(DnsProvider(p[0].trim(), ips[0], ips.getOrElse(1) { "" }, ips.getOrElse(2) { "" }, ips.getOrElse(3) { "" }))
+    }
+    return out
+}
+
+// Replaces (or adds) the DNS line of the [Interface] section.
+internal fun wgApplyDns(text: String, ips: List<String>): String {
+    if (ips.isEmpty()) return text
+    val out = ArrayList<String>()
+    var inIface = false
+    for (ln in text.split("\n")) {
+        val t = ln.trim()
+        if (t.startsWith("[")) {
+            inIface = t.equals("[Interface]", ignoreCase = true)
+            out.add(ln)
+            if (inIface) out.add("DNS = " + ips.joinToString(", "))
+            continue
+        }
+        if (inIface && t.lowercase().replace(" ", "").startsWith("dns=")) continue
+        out.add(ln)
+    }
+    return out.joinToString("\n")
+}
+
+internal fun MainActivity.subWgNameSet(): Set<String> =
+    prefs.getStringSet("subWgNames", null) ?: emptySet<String>()
+
+internal fun MainActivity.subWgList(): List<String> {
+    val set = subWgNameSet()
+    val out = ArrayList<String>()
+    for (f in listCfg("wg")) {
+        val base = f.removeSuffix(".conf")
+        if (set.contains(base)) out.add(base)
+    }
+    return out
+}
+
+// Deletes the account's WireGuard servers (and V2Gaming links) from the phone.
+internal fun MainActivity.removeSubConfig() {
+    try {
+        for (n in subWgNameSet()) deleteCfg("wg", "$n.conf")
+        prefs.edit().remove("subWgNames").remove("subWgGh").remove("subWgMeta").remove("subV2").remove("subDns").remove("xproSel").remove("xproIps").apply()
+    } catch (_: Throwable) {
+    }
+}
+
+// Same, but a tunnel that is currently up through one of the account's servers is stopped first.
+internal fun MainActivity.removeSubItems() {
+    try {
+        if (WgState.up && subWgNameSet().contains(WgState.activeName)) disconnectWg()
+        val ids = subV2Items().map { it.raw.hashCode().toString() }
+        if (V2VpnService.running && ids.contains(V2VpnService.activeId)) V2VpnService.requestStop(this)
+        if (DnsVpnService.running && subDnsList().any { it.name == DnsVpnService.activeName }) DnsVpnService.requestStop(this)
+    } catch (_: Throwable) {
+    }
+    removeSubConfig()
+}
+
+// Stable per-device id (hashed); the server locks an account to the first device that logs in.
+internal fun MainActivity.deviceId(): String {
+    var seed = try {
+        android.provider.Settings.Secure.getString(contentResolver, android.provider.Settings.Secure.ANDROID_ID) ?: ""
+    } catch (_: Throwable) {
+        ""
+    }
+    if (seed.isEmpty()) {
+        seed = prefs.getString("devFallback", "") ?: ""
+        if (seed.isEmpty()) {
+            seed = java.util.UUID.randomUUID().toString()
+            prefs.edit().putString("devFallback", seed).apply()
+        }
+    }
+    val md = java.security.MessageDigest.getInstance("SHA-256").digest(("ezzgb|" + seed).toByteArray())
+    return md.joinToString("") { "%02x".format(it) }
+}
+
+internal fun MainActivity.fetchSubStatus(token: String): SubStatus {
+    val body = httpGet(SUB_API + "?a=status&t=" + Uri.encode(token))
+    if (body == null) {
+        val http4 = lastHttpErr.startsWith("HTTP 4")
+        val msg = when {
+            lastHttpErr == "HTTP 401" -> SESSION_LOST
+            http4 -> "حساب نامعتبر یا منقضی است."
+            else -> "سرور اشتراک در دسترس نیست (" + lastHttpErr + ")"
+        }
+        return SubStatus(false, "", -1, msg, http4)
+    }
+    return try {
+        val o = JSONObject(body)
+        val ok = o.optBoolean("active", false)
+        SubStatus(ok, o.optString("expires", ""), jsonDays(o), if (ok) "" else "حساب نامعتبر یا منقضی است.", true)
+    } catch (_: Throwable) {
+        SubStatus(false, "", -1, "پاسخ سرور معتبر نیست.", false)
+    }
+}
+
+// Drops comments, blank lines and keys the WireGuard library does not know; fixes spacing around "=".
+internal fun wgSanitize(text: String): String {
+    val known = setOf(
+        "privatekey", "publickey", "presharedkey", "address", "dns", "mtu", "listenport",
+        "endpoint", "allowedips", "persistentkeepalive",
+        // AmneziaWG obfuscation keys: must survive cleaning, or the server never answers
+        "jc", "jmin", "jmax", "s1", "s2", "s3", "s4", "h1", "h2", "h3", "h4",
+        "i1", "i2", "i3", "i4", "i5", "j1", "j2", "j3", "itime"
+    )
+    val out = ArrayList<String>()
+    var first = true
+    text.replace("\r", "").split("\n").forEach { rawLine ->
+        val t = rawLine.trim()
+        if (t.isNotEmpty() && !t.startsWith("#") && !t.startsWith(";")) {
+            if (t.startsWith("[")) {
+                val h = t.trim('[', ']', ' ').lowercase()
+                if (h == "interface" || h == "peer") {
+                    if (!first) out.add("")
+                    first = false
+                    out.add(if (h == "interface") "[Interface]" else "[Peer]")
+                }
+            } else {
+                val i = t.indexOf('=')
+                if (i > 0) {
+                    val k = t.substring(0, i).trim()
+                    var v = t.substring(i + 1).trim()
+                    if (v.isNotEmpty() && known.contains(k.lowercase())) {
+                        if (k.lowercase() == "dns" || k.lowercase() == "address" || k.lowercase() == "allowedips") {
+                            v = v.split(",").joinToString(",") { it.trim() }
+                        }
+                        out.add(k + " = " + v)
+                    }
+                }
+            }
+        }
+    }
+    return out.joinToString("\n")
+}
+
+private data class SubWgEntry(val name: String, val conf: String, val group: String = "", val displayName: String = "", val country: String = "", val city: String = "", val flag: String = "", val lat: Double? = null, val lng: Double? = null)
+
+private fun MainActivity.parseWgEntries(body: String): List<SubWgEntry> {
+    val out = ArrayList<SubWgEntry>()
+    try {
+        val arr = JSONObject(body).getJSONArray("configs")
+        for (i in 0 until arr.length()) {
+            val o = arr.getJSONObject(i)
+            val nm = o.optString("name")
+            var text = wgNormalizeEndpointConfig(o.optString("conf").replace("\\n", "\n"))
+            val url = o.optString("url")
+            if (text.isEmpty() && url.isNotEmpty()) text = httpGet(githubRawUrl(url), 10000, 262144) ?: ""
+            if (text.isBlank()) continue
+            var use = text
+            try {
+                wgParseCheck(text)
+            } catch (_: Throwable) {
+                val cleaned = wgSanitize(text)
+                try {
+                    wgParseCheck(cleaned)
+                    use = cleaned
+                } catch (_: Throwable) {
+                }
+            }
+            out.add(SubWgEntry(nm, use, o.optString("group").trim(), o.optString("displayName").trim(), o.optString("country").trim(), o.optString("city").trim(), o.optString("flag").trim(), if (o.has("lat")) o.optDouble("lat") else null, if (o.has("lng")) o.optDouble("lng") else null))
+        }
+    } catch (_: Throwable) {
+    }
+    return out
+}
+
+// Downloads the account's status and its two server lists. onDone gets "" on success or a message.
+internal fun MainActivity.syncSubscription(manual: Boolean, onDone: ((String) -> Unit)? = null) {
+    val token = subToken()
+    if (token.isEmpty() || subSyncBusy) {
+        if (manual && onDone != null) onDone("")
+        return
+    }
+    subSyncBusy = true
+    runBg {
+        var msg = ""
+        var expired = false
+        var sessionLost = false
+        try {
+            val st = fetchSubStatus(token)
+            if (!st.definite) {
+                msg = st.err
+            } else if (!st.active) {
+                if (st.err == SESSION_LOST) {
+                    sessionLost = true
+                } else {
+                    prefs.edit().putBoolean("subActive", false).putString("subExp", st.expires)
+                        .putInt("subDays", st.days).apply()
+                    expired = true
+                }
+                msg = st.err
+            } else {
+                prefs.edit().putBoolean("subActive", true).putString("subExp", st.expires)
+                    .putInt("subDays", st.days).apply()
+
+                // V2Gaming
+                val bodyV2 = httpGet(SUB_API + "?a=list&f=v2ray.json&t=" + Uri.encode(token), 8000, 1500000)
+                if (bodyV2 != null && bodyV2.trimStart().startsWith("{")) {
+                    val pairs = parseV2Json(bodyV2)
+                    if (pairs != null && subToken() == token) {
+                        val lines = pairs.joinToString("\n") {
+                            it.first.replace("\t", " ").replace("\n", " ") + "\t" + it.second
+                        }
+                        prefs.edit().putString("subV2", lines).apply()
+                    }
+                } else if (bodyV2 == null) {
+                    msg = "سرور اشتراک در دسترس نیست (" + lastHttpErr + ")"
+                }
+
+                // WireGuard Gaming
+                // Two sources: the subscription server (admin panel, per account) and GitHub
+                // wireguard-pro.json (same format as wireguard.json, shared by every account).
+                // If one source is unreachable, its last synced configs stay.
+                val bodyWg: String? = httpGet(SUB_API + "?a=list&f=wireguard.json&t=" + Uri.encode(token), 10000, 1500000)
+                val panelEntries: List<SubWgEntry>? =
+                    if (bodyWg != null && bodyWg.trimStart().startsWith("{")) parseWgEntries(bodyWg) else null
+                var ghEntries: List<SubWgEntry>? = null
+                for (u in remoteUrls(ghRepo(), "wireguard-pro.json")) {
+                    val b = httpGet(u, 8000, 1500000)
+                    if (b != null && b.trimStart().startsWith("{")) {
+                        ghEntries = parseWgEntries(b)
+                        break
+                    }
+                }
+                if (panelEntries != null || ghEntries != null) {
+                    if (subToken() == token) {
+                        val oldSet = subWgNameSet()
+                        val oldGh: Set<String> = prefs.getStringSet("subWgGh", null) ?: emptySet<String>()
+                        val listed = ArrayList<String>()
+                        val ghNames = ArrayList<String>()
+                        // a source that failed keeps its previous names
+                        if (panelEntries == null) for (n in oldSet) if (!oldGh.contains(n)) listed.add(n)
+                        if (ghEntries == null) for (n in oldGh) if (oldSet.contains(n) && !listed.contains(n)) {
+                            listed.add(n)
+                            ghNames.add(n)
+                        }
+                        val meta = try { JSONObject(prefs.getString("subWgMeta", "{}") ?: "{}") } catch (_: Throwable) { JSONObject() }
+                        fun addAll(list: List<SubWgEntry>, fromGh: Boolean) {
+                            for (e in list) {
+                                val base0 = cleanName(e.name, "wg")
+                                var b = base0
+                                var i = 2
+                                while (listed.contains(b)) {
+                                    b = base0.take(12) + "_" + i
+                                    i++
+                                }
+                                listed.add(b)
+                                if (fromGh) ghNames.add(b)
+                                writeCfg("wg", "$b.conf", e.conf)
+                                if (e.group.isNotEmpty() || e.displayName.isNotEmpty() || e.country.isNotEmpty() || e.city.isNotEmpty() || e.flag.isNotEmpty() || (e.lat != null && e.lng != null)) {
+                                    val m = JSONObject().put("group", e.group).put("displayName", e.displayName).put("country", e.country).put("city", e.city).put("flag", e.flag)
+                                    if (e.lat != null && e.lng != null) m.put("lat", e.lat).put("lng", e.lng)
+                                    meta.put(b, m)
+                                }
+                            }
+                        }
+                        if (panelEntries != null) addAll(panelEntries, false)
+                        if (ghEntries != null) addAll(ghEntries, true)
+                        val keepMeta = JSONObject()
+                        for (n in listed) if (meta.has(n)) keepMeta.put(n, meta.optJSONObject(n) ?: JSONObject())
+                        prefs.edit().putString("subWgMeta", keepMeta.toString()).apply()
+                        for (n in oldSet) {
+                            if (!listed.contains(n)) deleteCfg("wg", "$n.conf")
+                        }
+                        prefs.edit().putStringSet("subWgNames", HashSet<String>(listed))
+                            .putStringSet("subWgGh", HashSet<String>(ghNames)).apply()
+                    }
+                } else if (bodyWg == null && msg.isEmpty()) {
+                    msg = "سرور اشتراک در دسترس نیست (" + lastHttpErr + ")"
+                }
+                // DNS Pro (GitHub dns-pro.json)
+                var bodyDns: String? = null
+                for (u in remoteUrls(ghRepo(), "dns-pro.json")) {
+                    val b = httpGet(u, 8000, 600000)
+                    if (b != null && b.trimStart().startsWith("{")) {
+                        bodyDns = b
+                        break
+                    }
+                }
+                if (bodyDns != null && subToken() == token) {
+                    val dl = parseDnsLines(bodyDns)
+                    if (dl != null) prefs.edit().putString("subDns", dl.joinToString("\n")).apply()
+                }
+                if (msg.isEmpty()) prefs.edit().putLong("subSyncTs", System.currentTimeMillis()).apply()
+            }
+        } catch (_: Throwable) {
+            if (msg.isEmpty()) msg = "همگام‌سازی ناموفق بود."
+        } finally {
+            subSyncBusy = false
+        }
+        ui {
+            if (expired && subToken() == token) removeSubItems()
+            if (sessionLost && subToken() == token) {
+                logoutSub()
+                toast(msg)
+                if (tab == 4 || tab == 6 || tab == 7 || tab == 8) showTab(tab)
+            }
+            vpnRender?.invoke()
+            if (manual && onDone != null) onDone(msg)
+        }
+    }
+}
+
+internal fun MainActivity.loginSub(user: String, pass: String, onDone: () -> Unit) {
+    val u = user.trim()
+    if (u.isEmpty() || pass.isEmpty()) {
+        toast("نام کاربری و رمز را وارد کن.")
+        return
+    }
+    toast("در حال ورود…")
+    runBg {
+        val r = httpPost(
+            SUB_API + "?a=login",
+            "u=" + Uri.encode(u) + "&p=" + Uri.encode(pass) + "&d=" + deviceId()
+        )
+        var ok = false
+        var token = ""
+        var exp = ""
+        var days = -1
+        var err = ""
+        if (r == null) {
+            err = "سرور اشتراک در دسترس نیست (" + lastHttpErr + ")"
+        } else {
+            try {
+                val o = JSONObject(r.second)
+                ok = o.optBoolean("ok", false)
+                token = o.optString("token", "")
+                exp = o.optString("expires", "")
+                days = jsonDays(o)
+                if (!ok) err = o.optString("error", "ورود ناموفق بود.")
+            } catch (_: Throwable) {
+                err = "پاسخ سرور معتبر نیست."
+            }
+            if (ok && token.isEmpty()) {
+                ok = false
+                err = "پاسخ سرور معتبر نیست."
+            }
+        }
+        ui {
+            if (ok) {
+                // a different account must not see the previous account's servers
+                if (subToken().isNotEmpty() && subToken() != token) removeSubItems()
+                prefs.edit().putString("subCode", token).putString("subUser", u)
+                    .putBoolean("subActive", true).putString("subExp", exp)
+                    .putInt("subDays", days).putLong("subSyncTs", 0L).apply()
+                toast("وارد شدی ✅")
+                onDone()
+                refreshRemoteDns(true, null)
+                syncSubscription(false)
+            } else {
+                toast(err)
+            }
+        }
+    }
+}
+
+internal fun MainActivity.logoutSub() {
+    removeSubItems()
+    prefs.edit().remove("subCode").remove("subUser").remove("subExp").remove("subDays")
+        .remove("subSyncTs").putBoolean("subActive", false).apply()
+    // back to the free DNS list right away (premium DNS entries disappear too)
+    refreshRemoteDns(true, null)
+}
+
+// ----- "اشتراک ویژه" tab ---------------------------------------------------------
+
+internal fun MainActivity.buildSubscription() {
+    if (subToken().isEmpty()) {
+        buildSubLogin()
+        return
+    }
+
+    section("اشتراک ویژه")
+    val hCard = subGlass(16)
+    val userLbl = label(prefs.getString("subUser", "") ?: "", 15f, white, true, false)
+    hCard.addView(userLbl)
+    val daysLbl = label("", 26f, good, true, false)
+    hCard.addView(daysLbl, vlp(7, 0))
+    val expLbl = label("", 12f, muted, false, false)
+    hCard.addView(expLbl, vlp(2, 6))
+
+    fun paintHead() {
+        val act = prefs.getBoolean("subActive", false)
+        val d = subDaysLeft()
+        val exp = prefs.getString("subExp", "") ?: ""
+        if (!act || (d != null && d <= 0)) {
+            daysLbl.text = Tr.t("❌ اشتراک منقضی شده")
+            daysLbl.setTextColor(bad)
+        } else if (d == null) {
+            daysLbl.text = Tr.t("✅ اشتراک فعال")
+            daysLbl.setTextColor(good)
+        } else {
+            daysLbl.text = if (Tr.en) "$d days left" else "$d روز باقی‌مانده"
+            daysLbl.setTextColor(if (d <= 3) bad else if (d <= 7) warn else good)
+        }
+        expLbl.visibility = if (exp.isEmpty()) View.GONE else View.VISIBLE
+        if (exp.isNotEmpty()) expLbl.text = Tr.t("تاریخ پایان:") + " " + exp
+    }
+
+    val aRow = LinearLayout(this)
+    aRow.orientation = LinearLayout.HORIZONTAL
+    val bRefresh = button("به‌روزرسانی", false) {
+        toast("در حال به‌روزرسانی…")
+        syncSubscription(true) { m ->
+            toast(if (m.isEmpty()) "به‌روز شد ✅" else m)
+            paintHead()
+        }
+    }
+    val bOut = button("خروج از حساب", false) {
+        logoutSub()
+        showTab(4)
+    }
+    val a1 = LinearLayout.LayoutParams(0, WRAP, 1f).apply { marginEnd = dp(4) }
+    val a2 = LinearLayout.LayoutParams(0, WRAP, 1f).apply { marginStart = dp(4) }
+    aRow.addView(bRefresh, a1)
+    aRow.addView(bOut, a2)
+    hCard.addView(aRow, vlp(8, 6))
+    hCard.addView(button("تمدید / دریافت اکانت", true) { openUrl(SUPPORT_TG_URL) }, vlp(0, 0))
+    content.addView(hCard, vlp(0, 8))
+    subGamesBanner()
+
+    vpnRefresh = { paintHead() }
+    vpnRender = { paintHead() }
+    paintHead()
+}
+
+// Shown in the EzzGaming / Pro Gaming tabs while nobody is logged in.
+internal fun MainActivity.subNeedLogin(title: String) {
+    section(title)
+    val c = card()
+    c.addView(label("برای دیدن سرورها اول وارد «اشتراک ویژه» شو.", 13f, muted, true), vlp(0, 6))
+    c.addView(button("رفتن به اشتراک ویژه", true) { showTab(4) }, vlp(0, 0))
+    content.addView(c, vlp(0, 4))
+}
+
+// ----- "EzzGaming" tab (V2Ray servers of the account) -------------------------------
+
+internal fun MainActivity.buildSubV2() {
+    if (subToken().isEmpty()) {
+        subNeedLogin("EzzGaming")
+        return
+    }
+    section("EzzGaming")
+    val vCard = card()
+    val vStatus = label("", 11.5f, accent, false, false)
+    vCard.addView(vStatus, vlp(0, 8))
+    val vList = LinearLayout(this)
+    vList.orientation = LinearLayout.VERTICAL
+    vCard.addView(vList)
+    content.addView(vCard, vlp(0, 4))
+
+
+    var vKey = ""
+    fun renderV(force: Boolean) {
+        val items = subV2Items()
+        val st = v2Status()
+        vStatus.text = if (st.isEmpty()) "" else Tr.t(st)
+        vStatus.visibility = if (st.isEmpty()) View.GONE else View.VISIBLE
+        val k = items.joinToString("|") { it.raw.hashCode().toString() } + "|" + V2VpnService.running + "|" +
+            V2VpnService.busy + "|" + V2VpnService.activeId + "|" + V2VpnService.lastError + "|" + V2VpnService.probe
+        if (!force && k == vKey) return
+        vKey = k
+        vList.removeAllViews()
+        if (items.isEmpty()) {
+            vList.addView(label("هنوز کانفیگی نیست.", 12.5f, muted))
+            return
+        }
+        for (item in items) vList.addView(subV2Row(item), vlp(0, 6))
+    }
+
+    vpnRefresh = { renderV(false) }
+    vpnRender = { renderV(true) }
+    renderV(true)
+}
+
+// ----- "Pro Gaming" tab (WireGuard servers of the account) --------------------------
+
+internal fun MainActivity.buildSubWg() {
+    if (subToken().isEmpty()) {
+        subNeedLogin("Pro Gaming")
+        return
+    }
+    if (prefs.contains("xproSel") || prefs.contains("xproIps")) prefs.edit().remove("xproSel").remove("xproIps").apply()
+    val web = WebView(this)
+    web.setBackgroundColor(android.graphics.Color.TRANSPARENT)
+    web.settings.javaScriptEnabled = true
+    web.settings.domStorageEnabled = true
+    web.settings.cacheMode = WebSettings.LOAD_DEFAULT
+    web.settings.loadsImagesAutomatically = true
+    web.settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+    web.webChromeClient = WebChromeClient()
+    web.addJavascriptInterface(ProGamingWebBridge(this, web), "Android")
+    content.addView(web, LinearLayout.LayoutParams(MATCH, dp(720)))
+    web.loadUrl("file:///android_asset/pro-gaming.html")
+}
+
+internal class ProGamingWebBridge(
+    private val activity: MainActivity,
+    private val web: WebView
+) {
+    companion object {
+        private val v2Res = java.util.concurrent.ConcurrentHashMap<String, String>()
+        @Volatile private var v2Testing = false
+        private const val V2P = "v2:"
+    }
+
+    private fun v2Id(item: V2Item) = V2P + item.raw.hashCode().toString()
+
+    private fun refreshWeb(delay: Long) {
+        web.postDelayed({ web.evaluateJavascript("window.proGamingUpdate && window.proGamingUpdate()", null) }, delay)
+    }
+
+    @JavascriptInterface
+    fun getServers(): String {
+        val arr = org.json.JSONArray()
+        val busy = activity.wgBusy || v2Testing
+        val meta = try { JSONObject(activity.prefs.getString("subWgMeta", "{}") ?: "{}") } catch (_: Throwable) { JSONObject() }
+        for (base in activity.subWgList()) {
+            val m = meta.optJSONObject(base) ?: JSONObject()
+            val display = m.optString("displayName").ifBlank { base }
+            val item = JSONObject()
+                .put("id", base)
+                .put("type", "wg")
+                .put("name", display)
+                .put("country", m.optString("country"))
+                .put("city", m.optString("city"))
+                .put("flag", m.optString("flag"))
+            if (m.has("lat") && m.has("lng")) {
+                item.put("lat", m.optDouble("lat"))
+                item.put("lng", m.optDouble("lng"))
+            }
+            item.put("ping", activity.wgTestRes[base] ?: "—")
+            item.put("testing", busy)
+            arr.put(item)
+        }
+        for (v in activity.subV2Items()) {
+            val id = v2Id(v)
+            val item = JSONObject()
+                .put("id", id)
+                .put("type", "v2")
+                .put("name", v.name)
+                .put("country", "")
+                .put("city", "")
+                .put("flag", "")
+                .put("ping", v2Res[id] ?: "—")
+                .put("testing", busy)
+            arr.put(item)
+        }
+        return arr.toString()
+    }
+
+    @JavascriptInterface
+    fun testAllServers() {
+        activity.runOnUiThread {
+            if (activity.wgBusy || v2Testing) return@runOnUiThread
+            val v2 = activity.subV2Items()
+            val wg = activity.subWgList()
+            if (v2.isNotEmpty()) {
+                v2Testing = true
+                for (v in v2) v2Res[v2Id(v)] = "⏳"
+                activity.runBg {
+                    for (v in v2) {
+                        val id = v2Id(v)
+                        val res = if (v.proto == "hysteria2" || v.proto == "hy2" || v.proto == "tuic") {
+                            "UDP"
+                        } else {
+                            val ms = activity.tcpPing(v.host, v.port, 3000)
+                            if (ms >= 0) "✅ $ms ms" else "❌"
+                        }
+                        v2Res[id] = res
+                    }
+                    activity.ui {
+                        v2Testing = false
+                        refreshWeb(0)
+                    }
+                }
+            }
+            if (wg.isNotEmpty()) activity.testWgBatch(wg)
+            else if (v2.isEmpty()) activity.toast("کانفیگی برای تست وجود ندارد.")
+            refreshWeb(500)
+        }
+    }
+
+    @JavascriptInterface
+    fun getState(): String {
+        val v2up = V2VpnService.running
+        val active = WgState.up || v2up
+        val name = if (WgState.up) WgState.activeName else if (v2up) V2VpnService.activeName else ""
+        return JSONObject()
+            .put("up", active)
+            .put("busy", activity.wgBusy || V2VpnService.busy)
+            .put("name", if (active) name else "")
+            .put("error", "")
+            .toString()
+    }
+
+    @JavascriptInterface
+    fun connect(id: String) {
+        activity.runOnUiThread {
+            if (id.startsWith(V2P)) {
+                val item = activity.subV2Items().firstOrNull { v2Id(it) == id }
+                if (item == null) activity.toast("کانفیگ پیدا نشد.")
+                else if (!v2Supported(item.proto)) activity.toast("این پروتکل در اپ پشتیبانی نمی‌شود.")
+                else activity.connectV2(item)
+            } else if (activity.subWgList().contains(id)) {
+                activity.connectWg(id)
+            }
+            refreshWeb(700)
+        }
+    }
+
+    @JavascriptInterface
+    fun disconnect() {
+        activity.runOnUiThread {
+            if (V2VpnService.running) V2VpnService.requestStop(activity)
+            if (WgState.up || WgState.wanted) activity.disconnectWg()
+            refreshWeb(700)
+        }
+    }
+}
+
+// EzzGameBoost brand title: Ezz = blue, Game = orange, Boost = red, with a neon bar under it.
+private fun MainActivity.subBrandHeader(): LinearLayout {
+    val blue = android.graphics.Color.rgb(47, 123, 255)
+    val orange = android.graphics.Color.rgb(255, 138, 31)
+    val red = android.graphics.Color.rgb(255, 59, 59)
+    val sp = android.text.SpannableString("EzzGameBoost")
+    sp.setSpan(android.text.style.ForegroundColorSpan(blue), 0, 3, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    sp.setSpan(android.text.style.ForegroundColorSpan(orange), 3, 7, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    sp.setSpan(android.text.style.ForegroundColorSpan(red), 7, 12, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    val box = LinearLayout(this)
+    box.orientation = LinearLayout.VERTICAL
+    box.gravity = android.view.Gravity.CENTER_HORIZONTAL
+    val t = android.widget.TextView(this)
+    t.text = sp
+    t.textSize = 36f
+    t.gravity = android.view.Gravity.CENTER
+    t.typeface = android.graphics.Typeface.create("sans-serif-black", android.graphics.Typeface.NORMAL)
+    t.letterSpacing = 0.05f
+    t.setShadowLayer(dp(6).toFloat(), 0f, dp(3).toFloat(), android.graphics.Color.argb(170, 0, 0, 0))
+    box.addView(t, LinearLayout.LayoutParams(WRAP, WRAP))
+    val bar = View(this)
+    val g = android.graphics.drawable.GradientDrawable(
+        android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT,
+        intArrayOf(blue, orange, red)
+    )
+    g.cornerRadius = dp(3).toFloat()
+    bar.background = g
+    box.addView(bar, LinearLayout.LayoutParams(dp(210), dp(4)))
+    return box
+}
+
+internal fun MainActivity.subGlass(pad: Int = 14): LinearLayout {
+    val c = card(pad)
+    val d = if (uiLight) rounded(android.graphics.Color.argb(215, 255, 255, 255), 18, stroke)
+    else android.graphics.drawable.GradientDrawable(
+        android.graphics.drawable.GradientDrawable.Orientation.TL_BR,
+        intArrayOf(android.graphics.Color.argb(52, 255, 255, 255), android.graphics.Color.argb(14, 255, 255, 255))
+    ).also {
+        it.cornerRadius = dp(18).toFloat()
+        it.setStroke(dp(1), android.graphics.Color.argb(60, 255, 255, 255))
+    }
+    c.background = d
+    c.elevation = dp(8).toFloat()
+    return c
+}
+
+private fun MainActivity.subPlanRow(name: String, days: String, tag: String): LinearLayout {
+    val r = LinearLayout(this)
+    r.orientation = LinearLayout.HORIZONTAL
+    r.gravity = android.view.Gravity.CENTER_VERTICAL
+    r.setPadding(dp(14), dp(11), dp(14), dp(11))
+    r.background = rounded(accentAlpha(28), 14, accentAlpha(90))
+    r.elevation = dp(4).toFloat()
+    val l = LinearLayout(this)
+    l.orientation = LinearLayout.VERTICAL
+    l.addView(label(name, 14f, white, true))
+    l.addView(label(days, 12f, muted))
+    r.addView(l, LinearLayout.LayoutParams(0, WRAP, 1f))
+    r.addView(label(tag, 13f, good, true))
+    return r
+}
+
+private fun MainActivity.buildSubLogin() {
+    content.addView(subBrandHeader(), vlp(16, 6))
+    val hi = label("سلام 👋🏻 با نام کاربری و رمزی که از پشتیبانی گرفتی وارد شو.", 13f, muted, false)
+    hi.gravity = android.view.Gravity.CENTER
+    content.addView(hi, vlp(0, 12))
+    subGamesBanner()
+
+    val sCard = subGlass()
+    sCard.addView(label("وارد حساب نشده‌ای", 13f, muted, true), vlp(0, 6))
+    val uIn = input("نام کاربری")
+    uIn.textDirection = View.TEXT_DIRECTION_LTR
+    sCard.addView(uIn, vlp(0, 8))
+    val pIn = input("رمز عبور")
+    pIn.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+    pIn.transformationMethod = android.text.method.PasswordTransformationMethod.getInstance()
+    pIn.textDirection = View.TEXT_DIRECTION_LTR
+    sCard.addView(pIn, vlp(0, 8))
+    sCard.addView(
+        button("ورود به حساب", true) {
+            loginSub(uIn.text.toString(), pIn.text.toString()) {
+                pIn.setText("")
+                if (tab == 4) showTab(4)
+            }
+        },
+        vlp(0, 0)
+    )
+    content.addView(sCard, vlp(0, 12))
+
+    // ---- Plans + rules + support
+    section("اشتراک ویژه")
+    val pCard = subGlass()
+    pCard.addView(label("پینگ پایین‌تر و اتصال پایدار برای بازی‌ها", 13f, muted), vlp(0, 8))
+    for (line in arrayOf(
+        "✓ سرور اختصاصی با حجم نامحدود",
+        "✓ کانفیگ اختصاصی و خصوصی برای هر کاربر",
+        "✓ مخصوص بازی: بازی را از داخل برنامه انتخاب کن",
+        "✓ کاهش لگ و پینگ پایدار",
+        "✓ پشتیبانی سریع در تلگرام"
+    )) pCard.addView(label(line, 13f, white), vlp(0, 2))
+    pCard.addView(subPlanRow("اشتراک ۱ ماهه", "۳۰ روز", "✓ موجود"), vlp(12, 8))
+    pCard.addView(subPlanRow("اشتراک ۲ ماهه", "۶۰ روز", "✓ موجود"), vlp(0, 12))
+    val rule = LinearLayout(this)
+    rule.orientation = LinearLayout.VERTICAL
+    rule.setPadding(dp(12), dp(10), dp(12), dp(10))
+    rule.background = rounded(panel2, 12, stroke)
+    rule.addView(
+        label("سرویس گیمینگ رایگان و اختصاصی فقط مخصوص بازی است و به هیچ عنوان برای وب‌گردی، اینستاگرام، تلگرام، یوتیوب و موارد دیگر قابل استفاده نیست.", 12f, muted),
+        vlp(0, 6)
+    )
+    rule.addView(label("برای تهیه اشتراک اختصاصی به آیدی تلگرام پیام بدین.", 12.5f, white, true), vlp(0, 2))
+    val tgId = label("@" + SUPPORT_TG_URL.substringAfterLast("/"), 14f, accent, true, false)
+    tgId.gravity = android.view.Gravity.CENTER
+    rule.addView(tgId, vlp(0, 0))
+    pCard.addView(rule, vlp(0, 12))
+    pCard.addView(button("پیام به آیدی تلگرام", true) { openUrl(SUPPORT_TG_URL) }, vlp(0, 0))
+    content.addView(pCard, vlp(0, 4))
+}
+
+private fun MainActivity.subV2Row(item: V2Item): LinearLayout {
+    val myId = item.raw.hashCode().toString()
+    val isActive = V2VpnService.running && V2VpnService.activeId == myId
+    val box = LinearLayout(this)
+    box.orientation = LinearLayout.VERTICAL
+    box.setPadding(dp(12), dp(10), dp(12), dp(10))
+    box.background = rounded(if (isActive) accentAlpha(35) else panel2, 12, if (isActive) accent else stroke)
+    box.addView(label(if (isActive) item.name + "  ✓" else item.name, 13.5f, white, true, false))
+    val resLbl = label("", 12f, white, false, false)
+    box.addView(resLbl)
+    val br = LinearLayout(this)
+    br.orientation = LinearLayout.HORIZONTAL
+    val b1 = smallBtn("🧪 تست", false) {
+        if (item.proto == "hysteria2" || item.proto == "hy2" || item.proto == "tuic") {
+            resLbl.text = Tr.t("این پروتکل UDP است؛ تست TCP معنی ندارد.")
+        } else {
+            resLbl.text = Tr.t("در حال تست…")
+            runBg {
+                val ms = tcpPing(item.host, item.port, 3000)
+                ui {
+                    resLbl.text = if (ms >= 0) "✅ " + Tr.t("وصل است") else "❌ " + Tr.t("وصل نیست")
+                }
+            }
+        }
+    }
+    val b2 = if (!v2Supported(item.proto)) {
+        smallBtn("پشتیبانی نمی‌شود", false) { toast("این پروتکل در اپ پشتیبانی نمی‌شود.") }
+    } else if (isActive) {
+        smallBtn("قطع اتصال", false) {
+            V2VpnService.requestStop(this)
+            handler.postDelayed({ vpnRender?.invoke() }, 700)
+        }
+    } else {
+        smallBtn("اتصال", true) { connectV2(item) }
+    }
+    val m1 = LinearLayout.LayoutParams(WRAP, WRAP)
+    m1.marginEnd = dp(6)
+    br.addView(b1, m1)
+    br.addView(b2)
+    box.addView(br, vlp(8, 0))
+    return box
+}
+
+// Games and favorites always go through the tunnels. Some games are not flagged as games by the system,
+// so the user can add any other app here; it is then included in WireGuard and V2Gaming tunnels.
+
+private fun MainActivity.subWgDisplayName(base: String): String {
+    return try { JSONObject(prefs.getString("subWgMeta", "{}") ?: "{}").optJSONObject(base)?.optString("displayName", "") ?: "" } catch (_: Throwable) { "" }
+}
+
+private fun MainActivity.subWgGroup(base: String): String {
+    return try {
+        val raw = JSONObject(prefs.getString("subWgMeta", "{}") ?: "{}")
+            .optJSONObject(base)?.optString("group", "") ?: ""
+        if (raw.equals("ProGaming", true)) "Gaming" else raw
+    } catch (_: Throwable) { "" }
+}
+
+private fun MainActivity.subWgRow(base: String, displayName: String = ""): LinearLayout {
+    val isActive = WgState.up && WgState.activeName == base
+    val row = LinearLayout(this)
+    row.orientation = LinearLayout.HORIZONTAL
+    row.gravity = android.view.Gravity.CENTER_VERTICAL
+    row.setPadding(dp(12), dp(10), dp(12), dp(10))
+    row.background = rounded(if (isActive) accentAlpha(35) else panel2, 12, if (isActive) accent else stroke)
+    val col = LinearLayout(this)
+    col.orientation = LinearLayout.VERTICAL
+    val title = displayName.ifBlank { base }
+    col.addView(label((if (isActive) "$title  ✓" else title), 13.5f, white, true, false))
+    val gi = if (isActive) ((wgAppsInfo[base] ?: "") + wgHealthInfo()) else ""
+    if (gi.isNotEmpty()) col.addView(label("🎮 " + gi, 11.5f, muted, false, false))
+    val tr = wgTestRes[base] ?: ""
+    if (tr.isNotEmpty()) col.addView(label(tr, 11.5f, white, false, false), vlp(2, 2))
+    row.addView(col, LinearLayout.LayoutParams(0, WRAP, 1f))
+    val tlp = LinearLayout.LayoutParams(WRAP, WRAP)
+    tlp.marginEnd = dp(6)
+    row.addView(smallBtn("🧪 تست", false) { testWg(base, true) }, tlp)
+    row.addView(
+        smallBtn(if (isActive) "قطع اتصال" else "اتصال", !isActive) {
+            if (isActive) disconnectWg() else connectWg(base)
+        }
+    )
+    return row
+}
