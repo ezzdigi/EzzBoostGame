@@ -686,8 +686,11 @@ internal fun MainActivity.buildSubWg() {
     web.webChromeClient = WebChromeClient()
     web.addJavascriptInterface(ProGamingWebBridge(this, web), "Android")
     scroll.isFillViewport = true
-    content.minimumHeight = scroll.height
-    content.addView(web, LinearLayout.LayoutParams(MATCH, MATCH))
+    content.addView(web, LinearLayout.LayoutParams(MATCH, WRAP))
+    scroll.post {
+        val availableHeight = (scroll.height - dp(28)).coerceAtLeast(dp(280))
+        web.layoutParams = LinearLayout.LayoutParams(MATCH, availableHeight)
+    }
     web.loadUrl("file:///android_asset/pro-gaming.html")
 }
 
