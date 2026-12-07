@@ -683,7 +683,21 @@ internal fun MainActivity.buildSubWg() {
     web.settings.cacheMode = WebSettings.LOAD_DEFAULT
     web.settings.loadsImagesAutomatically = true
     web.settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+    web.settings.allowFileAccess = true
     web.webChromeClient = WebChromeClient()
+    web.webViewClient = object : android.webkit.WebViewClient() {
+        override fun onReceivedError(
+            view: WebView, request: android.webkit.WebResourceRequest, error: android.webkit.WebResourceError
+        ) {
+            if (request.isForMainFrame) {
+                view.loadDataWithBaseURL(
+                    null,
+                    "<html><body style='background:#090719;color:#f6f0ff;font-family:sans-serif;text-align:center;padding:40px'>صفحه Pro Gaming بارگذاری نشد؛ تب را دوباره باز کن.</body></html>",
+                    "text/html", "utf-8", null
+                )
+            }
+        }
+    }
     web.addJavascriptInterface(ProGamingWebBridge(this, web), "Android")
     content.addView(web, LinearLayout.LayoutParams(MATCH, dp(720)))
     web.loadUrl("file:///android_asset/pro-gaming.html")
@@ -706,7 +720,9 @@ internal class ProGamingWebBridge(
     }
 
     @JavascriptInterface
-    fun getServers(): String {
+    fun getServers(): String = try { buildServers() } catch (_: Throwable) { "[]" }
+
+    private fun buildServers(): String {
         val arr = org.json.JSONArray()
         val busy = activity.wgBusy || v2Testing
         val meta = try { JSONObject(activity.prefs.getString("subWgMeta", "{}") ?: "{}") } catch (_: Throwable) { JSONObject() }
@@ -777,7 +793,9 @@ internal class ProGamingWebBridge(
     }
 
     @JavascriptInterface
-    fun getState(): String {
+    fun getState(): String = try { buildState() } catch (_: Throwable) { "{\"up\":false,\"busy\":false,\"name\":\"\",\"error\":\"\"}" }
+
+    private fun buildState(): String {
         val v2up = V2VpnService.running
         val active = WgState.up || v2up
         val name = if (WgState.up) WgState.activeName else if (v2up) V2VpnService.activeName else ""
