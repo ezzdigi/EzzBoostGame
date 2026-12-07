@@ -1,97 +1,91 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>EzzGameBOOST Pro Gaming</title>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EzzGameBoost Pro Gaming</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#08090f;color:#f5efff;font-family:Tahoma,Arial;overflow:hidden}
-.app{height:100dvh;display:flex;flex-direction:column;background:#08090f}
-header{height:68px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#090a10;border-bottom:1px solid #252033}
-.brand{font-size:23px;font-weight:bold;direction:ltr}.brand b{color:#ffbd45}.ver{font-size:11px;color:#ffbd45;border:1px solid #ffbd45;border-radius:20px;padding:6px;margin-left:5px}
-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px 20px;background:radial-gradient(ellipse at 50% 40%,#241044,#120c25 65%,#100b20);overflow:hidden}
-.head{display:flex;justify-content:space-between;align-items:center;min-height:44px}h1{font-size:24px;margin:0}small{font-size:10px;color:#aaa2bd;display:block;margin-top:5px}.live{font-size:10px;color:#83e5dc;border:1px solid #326b70;border-radius:18px;padding:9px;direction:ltr}
-.globearea{height:min(48vh,440px);min-height:270px;display:flex;align-items:center;justify-content:center}.globe-svg{width:min(100%,440px);height:100%;max-height:440px;overflow:visible;filter:drop-shadow(0 0 20px #173e8a)}#globeRotor{transform-box:view-box;transform-origin:260px 260px;transition:transform 1.15s cubic-bezier(.2,.75,.2,1)}
-
-.countries{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:clamp(20px,4vh,42px)}.country{border:1px solid #49385f;border-radius:16px;background:#17112b;color:#f7f0ff;padding:11px 14px;font-size:14px;white-space:nowrap}.country.active{border-color:#b28aff;background:#30204f}
-.servers{border:1px solid #8f64ff;border-radius:18px;background:linear-gradient(145deg,#24183f,#1b1232);padding:10px 15px;display:flex;flex-direction:column;gap:5px;min-height:64px;max-height:23vh;overflow:auto;margin-top:clamp(22px,4vh,42px)}
-.server{display:flex;align-items:center;justify-content:space-between;padding:6px 2px;border-bottom:1px solid #ffffff18;font-size:14px}.server:last-child{border:0}.city{font-size:11px;color:#aaa2bd;margin-top:4px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:clamp(16px,3vh,30px)}button{font-family:inherit;color:white}.btn{border:1px solid #6f4a9f;border-radius:16px;padding:14px 5px;background:#21153a;font-size:15px}.primary{border:0;background:linear-gradient(100deg,#743cff,#c21be5);font-weight:bold}.status,.note{text-align:center;color:#c5bbd8;font-size:11px;margin-top:clamp(8px,1.5vh,18px)}.note{color:#817991;font-size:10px;line-height:1.5;margin-top:clamp(14px,2.5vh,28px)}
-nav{height:62px;flex:none;background:#0d0e15;border-top:1px solid #30283c;display:flex;justify-content:space-around;align-items:center;color:#928b9f;font-size:10px}nav span{text-align:center}nav b{display:block;font-size:18px;margin-bottom:3px}nav .on{color:#ffbd45}
-@media(max-height:760px){header{height:52px}main{gap:5px;padding-top:6px}.globearea{height:36vh;min-height:210px}.countries{margin-top:4px}.servers{margin-top:6px}.actions{margin-top:6px}.btn{padding:10px 4px}.note{display:none}}
-</style></head><body><div class="app">
-<header><div class="brand"><span class="ver">v2.4.627</span>EzzGame<b>BOOST</b></div><div>🎮</div></header>
-<main><div class="head"><div class="live">LIVE SERVERS ●</div><div><h1>PRO GAMING</h1><small>انتخاب لوکیشن و اتصال به سرور اختصاصی</small></div></div>
-<div class="globearea"><svg class="globe-svg" viewBox="0 0 520 520" role="img" aria-label="کره زمین با موقعیت کشورها و مسیر نئونی مبدأ تا مقصد">
-<defs>
- <radialGradient id="ocean" cx="43%" cy="35%" r="68%"><stop offset="0" stop-color="#101c39"/><stop offset=".72" stop-color="#080f25"/><stop offset="1" stop-color="#030817"/></radialGradient>
- <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#293967"/><stop offset="1" stop-color="#1a2850"/></linearGradient>
- <linearGradient id="route" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#258bff"/><stop offset=".55" stop-color="#20d9d0"/><stop offset="1" stop-color="#42f59b"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <clipPath id="clip"><circle cx="260" cy="260" r="226"/></clipPath>
-</defs>
-<circle cx="260" cy="260" r="239" fill="#24134b" opacity=".5" filter="url(#glow)"/>
-<circle cx="260" cy="260" r="226" fill="url(#ocean)" stroke="#287da7" stroke-width="2.2"/>
-<g clip-path="url(#clip)">
- <g id="globeRotor">
- <g fill="none" stroke="#183657" stroke-width="1" opacity=".55"><ellipse cx="260" cy="260" rx="160" ry="226"/><ellipse cx="260" cy="260" rx="76" ry="226"/><ellipse cx="260" cy="260" rx="226" ry="76"/><ellipse cx="260" cy="260" rx="226" ry="150"/><path d="M34 260H486M260 34V486"/></g>
- <!-- Continents: simplified geographic silhouettes, centered on Europe, Africa and western Asia -->
- <g fill="url(#land)" stroke="#367caa" stroke-width="2" stroke-linejoin="round">
-  <path d="M49 159l24-34 40-28 43-10 34-28 48-6 28 20-8 26-35 12-15 24-37 9-22 25-42 6-20 23-28-3-18 17-28-9z"/>
-  <path d="M163 174l21-19 27 3 19 18-7 22-25 8-11 24-23-9-13-24z"/>
-  <path d="M211 191l23-21 34 3 20 18 2 28-17 16-8 31-23 27-18-15-6-34-20-19z"/>
-  <path d="M235 125l28-28 45-14 40 7 28-16 51 9 44 31 16 37-22 21-42-5-25 22-43-7-28 20-34-13-32 6-21-26-29-8z"/>
-  <path d="M350 199l32-20 42 5 31 22 17 42-19 29-34 7-22 27-28-14-12-34-27-21z"/>
-  <path d="M292 263l32-13 37 10 24 30-7 43-23 39-17 54-22-21-14-53-24-36z"/>
-  <path d="M423 342l25-9 24 15 8 25-23 19-28-13z"/>
-  <path d="M95 285l27-19 39 5 30 25 14 43-17 45-13 56-30-24-17-48-28-32z"/>
- </g>
- <!-- No country names or labels on the globe; only the live route is shown. -->
- <path id="routeLine" d="M331 270 Q365 300 464 315" fill="none" stroke="url(#route)" stroke-width="3.5" stroke-linecap="round" filter="url(#glow)"/>
- <circle id="routeStart" cx="331" cy="270" r="7" fill="#258bff" stroke="#c5e5ff" stroke-width="1.5" filter="url(#glow)"/>
- <circle id="routeEnd" cx="464" cy="315" r="8" fill="#42f59b" stroke="#d5ffe8" stroke-width="1.5" filter="url(#glow)"/>
- <g id="originTag" transform="translate(348 198)">
-   <text id="originFlag" x="-7" y="-17" text-anchor="end" font-size="15">🇹🇷</text>
-   <text id="originName" x="1" y="-17" text-anchor="start" fill="#eaf7ff" font-size="12" font-weight="bold" stroke="#07101e" stroke-width="3" paint-order="stroke">ترکیه</text>
- </g>
- <g id="destinationTag" transform="translate(398 210)">
-   <text x="10" y="20" font-size="15">🇮🇷</text>
-   <text x="29" y="20" text-anchor="start" fill="#eafff3" font-size="12" font-weight="bold" stroke="#07101e" stroke-width="3" paint-order="stroke">ایران</text>
- </g>
-</g>
- </g>
-<circle cx="260" cy="260" r="226" fill="none" stroke="#3a9bc1" stroke-width="2" opacity=".8"/>
-</svg></div>
-<div class="countries"><button class="country active" data-country="ترکیه">🇹🇷 ترکیه</button><button class="country" data-country="آلمان">🇩🇪 آلمان</button><button class="country" data-country="انگلستان">🇬🇧 انگلستان</button><button class="country" data-country="امارات">🇦🇪 امارات</button></div>
-<section class="servers"><div class="server"><div><div>Pro_Gaming_2</div><div class="city">استانبول</div></div><span style="color:#62d8d0">●</span></div></section>
-<div class="actions"><button class="btn primary">اتصال ⚡</button><button class="btn">تست همه کانفیگ‌ها</button></div><div class="status">آماده اتصال</div><div class="note">سرورها از اشتراک کاربر دریافت می‌شوند؛ اتصال از طریق WireGuard انجام می‌شود.</div></main>
-<nav><span>▥<br>آمار</span><span>🛠<br>سرورها</span><span class="on"><b>⚡</b>Pro Gaming</span><span>⬟<br>PRO DNS</span><span>💎<br>اشتراک</span><span>◈<br>DNS</span><span>🎮<br>بازی‌ها</span></nav></div>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#08090f;color:#f5efff;font-family:Tahoma,Arial}
+.app{min-height:100dvh;display:flex;flex-direction:column;background:#08090f}
+header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#090a10;border-bottom:1px solid #252033;flex:none}
+.brand{font-size:21px;font-weight:900;direction:ltr}.brand b{color:#ffbd45}
+.live{font-size:10px;color:#83e5dc;border:1px solid #326b70;border-radius:20px;padding:8px 10px}
+main{flex:1;padding:16px;background:radial-gradient(ellipse at 50% 10%,#241044,#120c25 65%,#100b20)}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+h1{font-size:23px;margin:0} .sub{font-size:11px;color:#aaa2bd;margin-top:6px}
+.globe{height:128px;border:1px solid #68449a66;border-radius:18px;margin-bottom:14px;display:grid;place-items:center;background:radial-gradient(circle at center,#25204d,#101020 70%);overflow:hidden}
+.globe .earth{font-size:62px;filter:drop-shadow(0 0 20px #7c42ff)}
+.globe p{font-size:10px;color:#b9a8df;margin:4px 0 0}
+.list{display:grid;gap:10px}
+.empty{padding:24px 12px;text-align:center;border:1px dashed #66518a;border-radius:16px;color:#c5b7df;font-size:13px;line-height:2}
+.server{border:1px solid #624b8b88;border-radius:15px;padding:12px;background:#ffffff09}
+.server.active{border-color:#35d6a5;background:#0eaa7a1a;box-shadow:0 0 18px #25d99a22}
+.info{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.name{font-size:14px;font-weight:bold}.location{font-size:10px;color:#aaa2bd;margin-top:5px}
+.ping{font-size:10px;color:#72e6c1;direction:ltr;text-align:left;white-space:pre-line}
+.actions{display:flex;gap:8px;margin-top:11px}
+button{flex:1;border:1px solid #8e65ca88;border-radius:11px;padding:11px 8px;background:#ffffff0b;color:#f4eaff;font-weight:bold;font-size:12px}
+button.connect{background:linear-gradient(90deg,#763cff,#a52bd5);border:0}
+button.disconnect{background:linear-gradient(90deg,#087d68,#13a982);border:0}
+button:disabled{opacity:.55}
+.status{min-height:22px;text-align:center;color:#cbbaff;font-size:11px;margin-top:14px;line-height:1.8}
+.foot{text-align:center;color:#82799e;font-size:9px;line-height:1.9;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">EzzGame<b>BOOST</b></div><div class="live">● LIVE SERVERS</div></header>
+<main>
+ <div class="heading"><div><h1>PRO GAMING</h1><div class="sub">لوکیشن‌ها و کانفیگ‌های ثبت‌شده در پنل مدیریت</div></div><div>⚡</div></div>
+ <div class="globe"><div style="text-align:center"><div class="earth">🌐</div><p>اتصال اختصاصی هر لوکیشن</p></div></div>
+ <section class="list" id="servers"><div class="empty">در حال دریافت لوکیشن‌های پنل…</div></section>
+ <div class="status" id="status">برای شروع، یکی از لوکیشن‌های پنل را انتخاب کن</div>
+ <div class="foot">هر لوکیشن از کانفیگ اختصاصی خودش استفاده می‌کند. اتصال و تست از موتور WireGuard برنامه انجام می‌شود.</div>
+</main>
+</div>
 <script>
-const destination={x:398,y:210}; // موقعیت ایران روی نقشه
-const sources={
- 'ترکیه':{x:348,y:198,flag:'🇹🇷'},
- 'آلمان':{x:302,y:148,flag:'🇩🇪'},
- 'انگلستان':{x:255,y:150,flag:'🇬🇧'},
- 'امارات':{x:405,y:250,flag:'🇦🇪'}
-};
-function updateGlobe(country){
- const source=sources[country]; if(!source)return;
- const sx=source.x,sy=source.y,dx=destination.x,dy=destination.y;
- const dist=Math.hypot(dx-sx,dy-sy),lift=Math.min(48,Math.max(14,dist*.22));
- const cx=(sx+dx)/2,cy=(sy+dy)/2-lift;
- const line=document.getElementById('routeLine');
- line.setAttribute('d',`M ${sx} ${sy} Q ${cx} ${cy} ${dx} ${dy}`);
- const a=document.getElementById('routeStart');a.setAttribute('cx',sx);a.setAttribute('cy',sy);
- const b=document.getElementById('routeEnd');b.setAttribute('cx',dx);b.setAttribute('cy',dy);
- const originTag=document.getElementById('originTag');
- originTag.setAttribute('transform',`translate(${sx} ${sy})`);
- document.getElementById('originFlag').textContent=source.flag;
- document.getElementById('originName').textContent=country;
- document.getElementById('destinationTag').setAttribute('transform',`translate(${dx} ${dy})`);
- // چرخش نرم کره بر اساس مسیر؛ مسیر و برچسب‌ها همراه سطح کره می‌چرخند.
- const mx=(sx+dx)/2-260,my=(sy+dy)/2-260;
- const angle=Math.max(-8,Math.min(8,-Math.atan2(my,mx)*180/Math.PI*.18));
- document.getElementById('globeRotor').style.transform=`rotate(${angle}deg)`;
- document.querySelector('.status').textContent=`مبدأ: ${country} ${source.flag}  ←  مقصد: ایران 🇮🇷`;
+let servers=[],states={};
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function stateFor(id){try{return JSON.parse(Android.getState(id));}catch(e){return {up:false,busy:false,testResult:''};}}
+function render(){
+ const box=$('servers');box.innerHTML='';
+ if(!servers.length){box.innerHTML='<div class="empty">هنوز هیچ لوکیشنی در پنل مدیریت برای این حساب اضافه نشده است.<br>بعد از افزودن کانفیگ در پنل، فهرست را همگام‌سازی کن.</div>';return;}
+ servers.forEach(s=>{
+  const st=stateFor(s.id),active=st.up&&st.name===s.name;
+  const loc=[s.country,s.city].filter(Boolean).join(' · ')||'لوکیشن اختصاصی';
+  const result=s.ping&&s.ping!=='—'?s.ping:(st.testResult||'');
+  const card=document.createElement('article');
+  card.className='server'+(active?' active':'');
+  card.innerHTML=`<div class="info"><div><div class="name">${esc(s.flag||'🌐')} ${esc(s.displayName||s.name||s.id)}</div><div class="location">${esc(loc)}</div></div><div class="ping">${esc(result||'آماده تست')}</div></div>
+   <div class="actions">
+    <button class="connect ${active?'disconnect':''}" data-action="connect">${active?'قطع اتصال':'اتصال ⚡'}</button>
+    <button data-action="test">🧪 تست همین کانفیگ</button>
+   </div>
+   <div class="location test-result">${esc(st.testResult||'')}</div>`;
+  card.querySelector('[data-action="connect"]').onclick=()=>{
+   if(st.up&&st.name===s.name){Android.disconnect();}
+   else {Android.connect(s.id);}
+   $('status').textContent='درخواست اتصال برای '+(s.displayName||s.name||s.id)+' ارسال شد…';
+   setTimeout(refresh,500);
+  };
+  card.querySelector('[data-action="test"]').onclick=()=>{
+   $('status').textContent='در حال تست کانفیگ '+(s.displayName||s.name||s.id)+'…';
+   Android.test(s.id);
+   setTimeout(refresh,500);
+  };
+  box.appendChild(card);
+ });
 }
-document.querySelectorAll('.country').forEach(button=>button.addEventListener('click',()=>{
- document.querySelectorAll('.country').forEach(x=>x.classList.remove('active'));
- button.classList.add('active');updateGlobe(button.dataset.country);
-}));
-updateGlobe('ترکیه');
-</script></body></html>
+function refresh(){
+ if(!window.Android)return;
+ try{servers=JSON.parse(Android.getServers()||'[]');render();
+  const running=servers.find(s=>{const st=stateFor(s.id);return st.up&&st.name===s.name;});
+  if(running)$('status').textContent='متصل به '+(running.displayName||running.name||running.id);
+ }catch(e){$('status').textContent='خطا در دریافت اطلاعات لوکیشن‌ها';}
+}
+window.proGamingUpdate=refresh;
+window.addEventListener('load',()=>{refresh();setInterval(refresh,1200);});
+</script>
+</body></html>
