@@ -234,7 +234,7 @@ internal fun MainActivity.subWgList(): List<String> {
 internal fun MainActivity.removeSubConfig() {
     try {
         for (n in subWgNameSet()) deleteCfg("wg", "$n.conf")
-        prefs.edit().remove("subWgNames").remove("subWgGh").remove("subWgMeta").remove("subV2").remove("subDns").remove("xproSel").remove("xproIps").apply()
+        prefs.edit().remove("subWgNames").remove("subWgGh").remove("subWgMeta").remove("subV2").remove("subV2Meta").remove("subDns").remove("xproSel").remove("xproIps").apply()
     } catch (_: Throwable) {
     }
 }
@@ -477,6 +477,17 @@ internal fun MainActivity.syncSubscription(manual: Boolean, onDone: ((String) ->
                             if (cur.none { it.substringAfter("\t", it) == e.second }) cur.add(line)
                         }
                         prefs.edit().putString("subV2", cur.joinToString("\n")).apply()
+                    }
+                }
+                // Location metadata of V2 configs (country/city/flag/lat/lng), same fields as WireGuard
+                run {
+                    val metaNew = HashMap<String, JSONObject>()
+                    if (bodyV2 != null && bodyV2.trimStart().startsWith("{")) metaNew.putAll(v2MetaFromJson(bodyV2))
+                    if (bodyWg != null && bodyWg.trimStart().startsWith("{")) metaNew.putAll(v2MetaFromJson(bodyWg))
+                    if (metaNew.isNotEmpty() && subToken() == token) {
+                        val all = try { JSONObject(prefs.getString("subV2Meta", "{}") ?: "{}") } catch (_: Throwable) { JSONObject() }
+                        for ((k, v) in metaNew) all.put(k, v)
+                        prefs.edit().putString("subV2Meta", all.toString()).apply()
                     }
                 }
                 // DNS Pro (GitHub dns-pro.json)
@@ -761,17 +772,25 @@ internal class ProGamingWebBridge(
             item.put("testing", busy)
             arr.put(item)
         }
+        val v2meta = try { JSONObject(activity.prefs.getString("subV2Meta", "{}") ?: "{}") } catch (_: Throwable) { JSONObject() }
         for (v in activity.subV2Items()) {
             val id = v2Id(v)
+            val m = v2meta.optJSONObject(v.raw.hashCode().toString()) ?: JSONObject()
             val item = JSONObject()
                 .put("id", id)
                 .put("type", "v2")
-                .put("name", v.name)
-                .put("country", "")
-                .put("city", "")
-                .put("flag", "")
+                .put("name", m.optString("displayName").ifBlank { v.name })
+                .put("country", m.optString("country"))
+                .put("countryCode", m.optString("countryCode"))
+                .put("group", m.optString("group"))
+                .put("city", m.optString("city"))
+                .put("flag", m.optString("flag"))
                 .put("ping", v2Res[id] ?: "—")
                 .put("testing", busy)
+            if (m.has("lat") && m.has("lng")) {
+                item.put("lat", m.optDouble("lat"))
+                item.put("lng", m.optDouble("lng"))
+            }
             arr.put(item)
         }
         return arr.toString()
