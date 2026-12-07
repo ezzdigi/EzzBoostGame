@@ -328,7 +328,7 @@ internal fun wgSanitize(text: String): String {
     return out.joinToString("\n")
 }
 
-private data class SubWgEntry(val name: String, val conf: String, val group: String = "", val displayName: String = "", val country: String = "", val city: String = "", val flag: String = "", val lat: Double? = null, val lng: Double? = null)
+private data class SubWgEntry(val name: String, val conf: String, val group: String = "", val displayName: String = "", val country: String = "", val city: String = "", val flag: String = "", val countryCode: String = "", val lat: Double? = null, val lng: Double? = null)
 
 private fun MainActivity.parseWgEntries(body: String): List<SubWgEntry> {
     val out = ArrayList<SubWgEntry>()
@@ -352,7 +352,7 @@ private fun MainActivity.parseWgEntries(body: String): List<SubWgEntry> {
                 } catch (_: Throwable) {
                 }
             }
-            out.add(SubWgEntry(nm, use, o.optString("group").trim(), o.optString("displayName").trim(), o.optString("country").trim(), o.optString("city").trim(), o.optString("flag").trim(), if (o.has("lat")) o.optDouble("lat") else null, if (o.has("lng")) o.optDouble("lng") else null))
+            out.add(SubWgEntry(nm, use, o.optString("group").trim(), o.optString("displayName").trim(), o.optString("country").trim(), o.optString("city").trim(), o.optString("flag").trim(), o.optString("countryCode").trim().uppercase(), if (o.has("lat")) o.optDouble("lat") else null, if (o.has("lng")) o.optDouble("lng") else null))
         }
     } catch (_: Throwable) {
     }
@@ -442,8 +442,8 @@ internal fun MainActivity.syncSubscription(manual: Boolean, onDone: ((String) ->
                                 listed.add(b)
                                 if (fromGh) ghNames.add(b)
                                 writeCfg("wg", "$b.conf", e.conf)
-                                if (e.group.isNotEmpty() || e.displayName.isNotEmpty() || e.country.isNotEmpty() || e.city.isNotEmpty() || e.flag.isNotEmpty() || (e.lat != null && e.lng != null)) {
-                                    val m = JSONObject().put("group", e.group).put("displayName", e.displayName).put("country", e.country).put("city", e.city).put("flag", e.flag)
+                                if (e.group.isNotEmpty() || e.displayName.isNotEmpty() || e.country.isNotEmpty() || e.city.isNotEmpty() || e.flag.isNotEmpty() || e.countryCode.isNotEmpty() || (e.lat != null && e.lng != null)) {
+                                    val m = JSONObject().put("group", e.group).put("displayName", e.displayName).put("country", e.country).put("city", e.city).put("flag", e.flag).put("countryCode", e.countryCode)
                                     if (e.lat != null && e.lng != null) m.put("lat", e.lat).put("lng", e.lng)
                                     meta.put(b, m)
                                 }
