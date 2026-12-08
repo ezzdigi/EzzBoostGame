@@ -15,7 +15,7 @@ h1{margin:0;font-size:16px;text-align:center}
 .sub{font-size:11px;color:var(--mu);margin-top:4px;line-height:1.8}
 
 /* gaming frame */
-.frame{width:min(100%,calc(100vh - 232px));margin:0 auto;position:relative;border:1px solid #986bdf88;border-radius:20px;padding:12px;background:linear-gradient(145deg,#1d1238ef,#0b0920f5);box-shadow:0 0 30px #873cff2e,inset 0 0 22px #8e5cff14}
+.frame{width:min(100%,calc(100vh - 268px));margin:0 auto;position:relative;border:1px solid #986bdf88;border-radius:20px;padding:12px;background:linear-gradient(145deg,#1d1238ef,#0b0920f5);box-shadow:0 0 30px #873cff2e,inset 0 0 22px #8e5cff14}
 .frame::before,.frame::after{content:"";position:absolute;width:26px;height:26px;border-color:var(--c);border-style:solid;pointer-events:none}
 .frame::before{top:-1px;right:-1px;border-width:3px 3px 0 0;border-radius:0 20px 0 0}
 .frame::after{bottom:-1px;left:-1px;border-width:0 0 3px 3px;border-radius:0 0 0 20px}
@@ -46,6 +46,7 @@ h1{margin:0;font-size:16px;text-align:center}
 .note{font-size:10px;color:var(--mu);text-align:center;line-height:1.9}
 .btn{-webkit-tap-highlight-color:transparent;outline:none;-webkit-appearance:none;appearance:none;border-radius:50%;overflow:hidden;user-select:none;-webkit-user-select:none}
 .btn:focus,.btn:focus-visible,.btn:active{outline:none;box-shadow:inherit}
+.pg{visibility:hidden;display:flex;min-height:30px;align-items:center;gap:6px;direction:ltr;font-weight:700;font-size:15px;padding:4px 14px;border-radius:14px;border:1px solid #57ffc066;background:#57ffc014;color:var(--g);font-variant-numeric:tabular-nums}.pg.show{visibility:visible}.pg small{font-size:10px;font-weight:400;color:var(--mu)}.pg.mid{color:#ffd05a;border-color:#ffd05a66;background:#ffd05a14}.pg.bad{color:var(--r);border-color:#ff5d7a66;background:#ff5d7a14}
 </style>
 </head>
 <body>
@@ -55,6 +56,7 @@ h1{margin:0;font-size:16px;text-align:center}
   <section class="stage">
     <button class="btn idle" id="btn"><i>⚡</i><span id="bl">اتصال</span></button>
     <div class="st" id="st">یک بازی انتخاب کن</div>
+    <div class="pg" id="pg"></div>
     <div class="bar"><div id="bar"></div></div>
   </section>
 </main>
@@ -99,13 +101,16 @@ function sync(){
   let s; try{ s=JSON.parse(Android.getState()); }catch(e){ return; }
   state=s.state;
   $('bar').className=state==='busy'?'run':'';
+  if(state!=='on') $('pg').className='pg';
   if(state==='busy'){
     showMsg=true;
     setBtn('busy','لغو','⟳');
     $('st').textContent='در حال اتصال…';
   }else if(state==='on'){
     setBtn('on','قطع','✓');
-    $('st').textContent='متصل شد · '+(s.game||'')+(s.ping?' · پینگ '+fa(s.ping)+'ms':'');
+    $('st').textContent='متصل شد · '+(s.game||'');
+    const pg=$('pg'); pg.className='pg show'+(s.ping>200?' bad':(s.ping>110?' mid':''));
+    pg.innerHTML='<small>PING</small><span>'+(s.ping>0?s.ping+' ms':'…')+'</span>';
   }else{
     setBtn('idle','اتصال','⚡');
     $('st').textContent=(showMsg&&s.msg)?s.msg:(sel<0?'یک بازی انتخاب کن':'آماده اتصال برای '+G[sel][0]);
