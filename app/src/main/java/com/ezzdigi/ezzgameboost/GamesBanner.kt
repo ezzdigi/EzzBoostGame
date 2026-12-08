@@ -89,6 +89,7 @@ private val BANNER_GAMES = listOf(
     "PUBG MOBILE",
     "CALL OF DUTY MOBILE",
     "FREE FIRE",
+    "DELTA FORCE",
     "MOBILE LEGENDS",
     "BRAWL STARS",
     "CLASH ROYALE",
@@ -96,6 +97,7 @@ private val BANNER_GAMES = listOf(
     "GENSHIN IMPACT",
     "WILD RIFT",
     "EA FC MOBILE",
+    "EFOOTBALL",
     "ROBLOX",
     "ARENA BREAKOUT"
 )

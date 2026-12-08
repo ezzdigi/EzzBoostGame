@@ -448,7 +448,7 @@ class V2VpnService : VpnService() {
             stopI.action = ACTION_STOP
             val stopPi = PendingIntent.getService(this, 2, stopI, PendingIntent.FLAG_IMMUTABLE)
             val n = Notification.Builder(this, "ezz_v2")
-                .setContentTitle("EzzGameBOOST V2Ray")
+                .setContentTitle(if (OtherGamesState.busy) "EzzGameBOOST" else "EzzGameBOOST V2Ray")
                 .setContentText("متصل: $name")
                 .setSmallIcon(android.R.drawable.ic_lock_lock)
                 .setContentIntent(pi)

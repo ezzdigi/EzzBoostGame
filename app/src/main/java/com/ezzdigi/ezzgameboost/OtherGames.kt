@@ -144,15 +144,17 @@ private fun MainActivity.ogFetch(): List<V2Item> {
 }
 
 // 0 = this candidate failed (try next), 1 = connected and verified, 2 = stop everything
-private fun MainActivity.ogTry(c: V2Item): Int {
+private fun MainActivity.ogTry(c: V2Item, tcpMs: Int): Int {
     val st = OtherGamesState
+    // The tunnel carries the game name, so no "V2Ray" wording shows up in the notification.
+    val item = V2Item(st.game, c.proto, c.host, c.port, c.raw, c.remote)
     if (V2VpnService.running || V2VpnService.busy) {
         V2VpnService.requestStop(this)
         Thread.sleep(700)
     }
     V2VpnService.lastError = ""
     V2VpnService.probe = ""
-    runOnUiThread { connectV2(c) }
+    runOnUiThread { connectV2(item) }
 
     var waited = 0
     var started = false
@@ -177,8 +179,9 @@ private fun MainActivity.ogTry(c: V2Item): Int {
         val pr = V2VpnService.probe
         if (pr.startsWith("✅")) {
             st.connectedId = V2VpnService.activeId
-            st.ping = Regex("(\\d+)\\s*ms").find(pr)?.groupValues?.get(1)?.toIntOrNull() ?: 0
+            st.ping = Regex("(\\d+)\\s*ms").find(pr)?.groupValues?.get(1)?.toIntOrNull() ?: tcpMs
             st.msg = ""
+            ogMonitor(st.connectedId)
             return 1
         }
         if (pr.startsWith("⚠️") || !V2VpnService.running) return ogFail()
@@ -218,9 +221,9 @@ private fun MainActivity.ogRun() {
             val healthy = done.mapNotNull { f ->
                 try { if (f.isCancelled) null else f.get() } catch (_: Throwable) { null }
             }.filter { it.second >= 0 }.sortedBy { it.second }
-            for ((c, _) in healthy.take(5)) {
+            for ((c, ms) in healthy.take(5)) {
                 if (st.cancel) return
-                val r = ogTry(c)
+                val r = ogTry(c, ms)
                 if (r == 1 || r == 2) return
             }
         }
@@ -228,4 +231,38 @@ private fun MainActivity.ogRun() {
         pool.shutdownNow()
     }
     if (!st.cancel) st.msg = "کانفیگ سالمی پیدا نشد؛ دوباره امتحان کن"
+}
+
+// Measures the latency through the tunnel every few seconds while connected (SOCKS CONNECT round trip).
+private fun ogTunnelPing(port: Int): Int {
+    if (port <= 0) return -1
+    var best = Int.MAX_VALUE
+    for (k in 0 until 2) {
+        try {
+            val proxy = java.net.Proxy(java.net.Proxy.Type.SOCKS, java.net.InetSocketAddress("127.0.0.1", port))
+            val t0 = System.nanoTime()
+            java.net.Socket(proxy).use {
+                it.connect(java.net.InetSocketAddress.createUnresolved("1.1.1.1", 443), 4000)
+            }
+            val ms = ((System.nanoTime() - t0) / 1000000L).toInt()
+            if (ms in 1 until best) best = ms
+        } catch (_: Exception) {
+        }
+    }
+    return if (best == Int.MAX_VALUE) -1 else best
+}
+
+private fun ogMonitor(id: String) {
+    val port = V2VpnService.lastProbePort
+    Thread {
+        try {
+            Thread.sleep(1500)
+            while (OtherGamesState.connectedId == id && V2VpnService.running && V2VpnService.activeId == id) {
+                val ms = ogTunnelPing(port)
+                if (ms > 0) OtherGamesState.ping = ms
+                Thread.sleep(3000)
+            }
+        } catch (_: Throwable) {
+        }
+    }.start()
 }
