@@ -10,12 +10,12 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;touch-action:manipulation}
 body{background:radial-gradient(ellipse at 50% 0,#2a1352,var(--bg) 60%);color:var(--tx);font-family:Tahoma,Arial,sans-serif;height:100vh;padding:8px 12px}
-.app{max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.app{max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:flex-start;gap:10px}
 h1{margin:0;font-size:16px;text-align:center}
 .sub{font-size:11px;color:var(--mu);margin-top:4px;line-height:1.8}
 
 /* gaming frame */
-.frame{width:min(100%,calc(100vh - 268px));margin:0 auto;position:relative;border:1px solid #986bdf88;border-radius:20px;padding:12px;background:linear-gradient(145deg,#1d1238ef,#0b0920f5);box-shadow:0 0 30px #873cff2e,inset 0 0 22px #8e5cff14}
+.frame{width:min(100%,320px);margin:0 auto;position:relative;border:1px solid #986bdf88;border-radius:20px;padding:12px;background:linear-gradient(145deg,#1d1238ef,#0b0920f5);box-shadow:0 0 30px #873cff2e,inset 0 0 22px #8e5cff14}
 .frame::before,.frame::after{content:"";position:absolute;width:26px;height:26px;border-color:var(--c);border-style:solid;pointer-events:none}
 .frame::before{top:-1px;right:-1px;border-width:3px 3px 0 0;border-radius:0 20px 0 0}
 .frame::after{bottom:-1px;left:-1px;border-width:0 0 3px 3px;border-radius:0 0 0 20px}
@@ -30,7 +30,7 @@ h1{margin:0;font-size:16px;text-align:center}
 
 /* round connect button */
 .stage{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0}
-.btn{width:112px;height:112px;border-radius:50%;border:0;color:#fff;font-size:15px;font-weight:700;font-family:inherit;background:radial-gradient(circle at 35% 30%,#b36cff,#6a2bd8 60%,#3d1494);box-shadow:0 0 0 6px #8e5cff22,0 0 30px #8b3cffaa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;cursor:pointer}
+.btn{width:104px;height:104px;border-radius:50%;border:0;color:#fff;font-size:15px;font-weight:700;font-family:inherit;background:radial-gradient(circle at 35% 30%,#b36cff,#6a2bd8 60%,#3d1494);box-shadow:0 0 0 6px #8e5cff22,0 0 30px #8b3cffaa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;cursor:pointer}
 .btn i{font-style:normal;font-size:34px;line-height:1}
 .btn.idle{animation:pulse 2s infinite}
 .btn.busy{background:radial-gradient(circle at 35% 30%,#2fd4ff,#0a6db8 60%,#073b6b);box-shadow:0 0 0 6px #00eaff22,0 0 30px #00eaff88}
@@ -46,17 +46,17 @@ h1{margin:0;font-size:16px;text-align:center}
 .note{font-size:10px;color:var(--mu);text-align:center;line-height:1.9}
 .btn{-webkit-tap-highlight-color:transparent;outline:none;-webkit-appearance:none;appearance:none;border-radius:50%;overflow:hidden;user-select:none;-webkit-user-select:none}
 .btn:focus,.btn:focus-visible,.btn:active{outline:none;box-shadow:inherit}
-.pg{visibility:hidden;display:flex;min-height:30px;align-items:center;gap:6px;direction:ltr;font-weight:700;font-size:15px;padding:4px 14px;border-radius:14px;border:1px solid #57ffc066;background:#57ffc014;color:var(--g);font-variant-numeric:tabular-nums}.pg.show{visibility:visible}.pg small{font-size:10px;font-weight:400;color:var(--mu)}.pg.mid{color:#ffd05a;border-color:#ffd05a66;background:#ffd05a14}.pg.bad{color:var(--r);border-color:#ff5d7a66;background:#ff5d7a14}
+.pg{visibility:hidden;display:flex;min-height:34px;align-items:center;gap:6px;direction:ltr;font-weight:700;font-size:18px;padding:3px 18px;border-radius:16px;border:1px solid #57ffc066;background:#57ffc014;color:var(--g);font-variant-numeric:tabular-nums}.pg.show{visibility:visible}.pg small{font-size:10px;font-weight:400;color:var(--mu)}.pg.mid{color:#ffd05a;border-color:#ffd05a66;background:#ffd05a14}.pg.bad{color:var(--r);border-color:#ff5d7a66;background:#ff5d7a14}
 </style>
 </head>
 <body>
 <main class="app">
-  <h1>سرور گیمینگ سایر بازی‌ها</h1>
-  <section class="frame"><div class="grid" id="grid"></div></section>
-  <section class="stage">
+  <h1 id="h1">سرور گیمینگ سایر بازی‌ها</h1>
+  <section class="frame" id="frame"><div class="grid" id="grid"></div></section>
+  <section class="stage" id="stage">
     <button class="btn idle" id="btn"><i>⚡</i><span id="bl">اتصال</span></button>
-    <div class="st" id="st">یک بازی انتخاب کن</div>
     <div class="pg" id="pg"></div>
+    <div class="st" id="st">یک بازی انتخاب کن</div>
     <div class="bar"><div id="bar"></div></div>
   </section>
 </main>
@@ -124,6 +124,15 @@ $('btn').onclick=()=>{
   Android.connect(G[sel][0]);
 };
 setInterval(sync,600); sync();
+function fit(){
+  const H=window.innerHeight, W=window.innerWidth;
+  const avail=H-$('h1').offsetHeight-$('stage').offsetHeight-32-20;
+  const w=Math.max(150,Math.min(W-24,avail,360));
+  $('frame').style.width=w+'px';
+}
+window.addEventListener('resize',fit);
+fit(); setTimeout(fit,150); setTimeout(fit,600);
+
 </script>
 </body>
 </html>
