@@ -179,12 +179,17 @@ class MainActivity : Activity() {
     internal var accent = accents[0]
 
     internal val tabIcons = arrayOf("🏠", "🎮", "📡", "🔐", "💎", "📊", "🛡️", "⚡", "🛠️", "🕹️")
-    internal val tabNames = arrayOf("خانه", "بازی‌ها", "سرور رایگان", "سرور گیمینگ", "اشتراک ویژه", "آمار", "PRO DNS", "Pro Gaming", "سرور گیمینگ", "سرور گیمبنگ سایر بازی‌ها")
+    internal val tabNames = arrayOf("خانه", "بازی‌ها", "سرور گیمینگ کالاف دیوتی", "سرور گیمینگ", "اشتراک ویژه", "آمار", "PRO DNS", "Pro Gaming", "سرور گیمینگ", "سرور گیمینگ سایر بازی‌ها")
+    internal val tabIconRes = intArrayOf(
+        R.drawable.ic_tab_home, R.drawable.ic_tab_games, R.drawable.ic_tab_cod, R.drawable.ic_tab_games,
+        R.drawable.ic_tab_premium, R.drawable.ic_tab_stats, R.drawable.ic_tab_shield, R.drawable.ic_tab_bolt,
+        R.drawable.ic_tab_bolt, R.drawable.ic_tab_joystick
+    )
     // The Home (0) and Gaming server (3) tabs are removed from the app. Indices stay the same so the
     // other tabs keep working; those two are neither shown nor built.
     // "ساخت کانفیگ" (8) is a Pro-subscription tab: it appears only while an account is logged in.
     internal val visibleTabs: IntArray
-        get() = if (subToken().isNotEmpty()) intArrayOf(1, 2, 9, 4, 6, 7, 8, 5) else intArrayOf(1, 2, 9, 4, 6, 7, 5)
+        get() = intArrayOf(1, 2, 9, 4, 6, 7, 5)
 
     internal var dnsCache: List<DnsProvider>? = null
     internal val dnsProviders: List<DnsProvider>
@@ -209,6 +214,7 @@ class MainActivity : Activity() {
     internal lateinit var content: LinearLayout
     internal lateinit var scroll: ScrollView
     internal lateinit var tabBar: LinearLayout
+    internal lateinit var tabScroll: HorizontalScrollView
     internal var homeRefresh: (() -> Unit)? = null
     internal var netRefresh: (() -> Unit)? = null
     internal var lastAutoRefresh = 0L
@@ -456,36 +462,61 @@ class MainActivity : Activity() {
         rootView.addView(glow, LinearLayout.LayoutParams(MATCH, dp(2)))
         rootView.addView(scroll, LinearLayout.LayoutParams(MATCH, 0, 1f))
         rootView.addView(divider, LinearLayout.LayoutParams(MATCH, 1))
-        rootView.addView(tabBar, LinearLayout.LayoutParams(MATCH, WRAP))
+        tabScroll = HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            overScrollMode = View.OVER_SCROLL_NEVER
+            isFillViewport = true
+            setBackgroundColor(panel)
+            addView(tabBar, ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        }
+        rootView.addView(tabScroll, LinearLayout.LayoutParams(MATCH, WRAP))
         setContentView(rootView)
     }
 
     internal fun refreshTabBar() {
         tabBar.removeAllViews()
+        val itemW = maxOf(dp(78), resources.displayMetrics.widthPixels / visibleTabs.size)
+        var selectedItem: View? = null
         for (i in visibleTabs) {
             val selected = i == tab
             val item = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER
-                setPadding(0, dp(9), 0, dp(9))
+                setPadding(dp(2), dp(7), dp(2), dp(7))
             }
-            val ic = TextView(this).apply {
-                text = tabIcons[i]
-                textSize = 19f
+            val pill = LinearLayout(this).apply {
                 gravity = Gravity.CENTER
-                alpha = if (selected) 1f else 0.45f
+                if (selected) {
+                    background = GradientDrawable().apply {
+                        cornerRadius = dp(14).toFloat()
+                        setColor(Color.argb(48, Color.red(accent), Color.green(accent), Color.blue(accent)))
+                        setStroke(dp(1), Color.argb(170, Color.red(accent), Color.green(accent), Color.blue(accent)))
+                    }
+                }
             }
+            val ic = ImageView(this).apply {
+                setImageResource(tabIconRes[i])
+                setColorFilter(if (selected) accent else muted)
+                scaleType = ImageView.ScaleType.FIT_CENTER
+            }
+            pill.addView(ic, LinearLayout.LayoutParams(dp(23), dp(23)))
+            item.addView(pill, LinearLayout.LayoutParams(dp(48), dp(30)))
             val tx = TextView(this).apply {
                 text = Tr.t(tabNames[i])
-                textSize = 10.5f
+                textSize = 9.5f
+                maxLines = 2
                 gravity = Gravity.CENTER
+                setLineSpacing(0f, 0.95f)
                 setTextColor(if (selected) accent else muted)
                 if (selected) typeface = Typeface.DEFAULT_BOLD
             }
-            item.addView(ic)
-            item.addView(tx)
+            item.addView(tx, LinearLayout.LayoutParams(MATCH, WRAP).apply { topMargin = dp(3) })
             item.setOnClickListener { if (tab != i) showTab(i) }
-            tabBar.addView(item, LinearLayout.LayoutParams(0, WRAP, 1f))
+            tabBar.addView(item, LinearLayout.LayoutParams(itemW, WRAP))
+            if (selected) selectedItem = item
+        }
+        selectedItem?.let { v ->
+            tabScroll.post { tabScroll.smoothScrollTo(v.left - (tabScroll.width - v.width) / 2, 0) }
         }
     }
 
