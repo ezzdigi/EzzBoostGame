@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 7,
   "updated": "2026-12-17",
   "note": "Location labels are editable metadata; actual server country has not been verified.",
   "locations": [
@@ -9,8 +9,7 @@
         "سرور 1",
         "سرور 2",
         "سرور 3",
-        "سرور 4",
-        "سرور 5"
+        "سرور 4"
       ]
     },
     {
@@ -46,46 +45,7 @@
         "سرور 1",
         "سرور 2",
         "سرور 3",
-        "سرور 4",
-        "سرور 5"
-      ]
-    },
-    {
-      "name": "China",
-      "providers": [
-        "AliDNS",
-        "DNSPod / Tencent",
-        "114DNS"
-      ]
-    },
-    {
-      "name": "Taiwan",
-      "providers": [
-        "Quad101"
-      ]
-    },
-    {
-      "name": "South Korea",
-      "providers": [
-        "KT DNS"
-      ]
-    },
-    {
-      "name": "Saudi Arabia",
-      "providers": [
-        "Mobily"
-      ]
-    },
-    {
-      "name": "Qatar",
-      "providers": [
-        "Ooredoo"
-      ]
-    },
-    {
-      "name": "Jordan",
-      "providers": [
-        "Jordan Public DNS"
+        "سرور 4"
       ]
     }
   ],
@@ -219,87 +179,7 @@
       ]
     },
     {
-      "name": "China - AliDNS",
-      "location": "China",
-      "servers": [
-        "223.5.5.5",
-        "223.6.6.6"
-      ]
-    },
-    {
-      "name": "China - DNSPod / Tencent",
-      "location": "China",
-      "servers": [
-        "119.29.29.29",
-        "182.254.116.116"
-      ]
-    },
-    {
-      "name": "China - 114DNS",
-      "location": "China",
-      "servers": [
-        "114.114.114.114",
-        "114.114.115.115"
-      ]
-    },
-    {
-      "name": "Taiwan - Quad101",
-      "location": "Taiwan",
-      "servers": [
-        "101.101.101.101",
-        "101.102.103.104"
-      ]
-    },
-    {
-      "name": "South Korea - KT DNS",
-      "location": "South Korea",
-      "servers": [
-        "168.126.63.1",
-        "168.126.63.2"
-      ]
-    },
-    {
-      "name": "Turkey - سرور 5",
-      "location": "Turkey",
-      "servers": [
-        "195.175.39.39",
-        "195.175.39.40"
-      ]
-    },
-    {
-      "name": "Saudi Arabia - Mobily",
-      "location": "Saudi Arabia",
-      "servers": [
-        "85.194.70.173",
-        "85.194.70.174"
-      ]
-    },
-    {
-      "name": "UAE - سرور 5",
-      "location": "UAE",
-      "servers": [
-        "217.164.255.36",
-        "217.164.255.35"
-      ]
-    },
-    {
-      "name": "Qatar - Ooredoo",
-      "location": "Qatar",
-      "servers": [
-        "89.211.33.55",
-        "89.211.33.51"
-      ]
-    },
-    {
-      "name": "Jordan - Jordan Public DNS",
-      "location": "Jordan",
-      "servers": [
-        "87.236.233.117",
-        "87.236.233.70"
-      ]
-    },
-    {
-      "name": "Iran - Radar Game",
+      "name": "Radar Game",
       "location": "Iran",
       "servers": [
         "10.202.10.10",
@@ -307,7 +187,7 @@
       ]
     },
     {
-      "name": "Iran - Electro",
+      "name": "Electro",
       "location": "Iran",
       "servers": [
         "78.157.42.100",
@@ -315,7 +195,7 @@
       ]
     },
     {
-      "name": "Iran - Shelter",
+      "name": "Shelter",
       "location": "Iran",
       "servers": [
         "94.103.125.157",
@@ -323,7 +203,7 @@
       ]
     },
     {
-      "name": "Iran - LagZero",
+      "name": "LagZero",
       "location": "Iran",
       "servers": [
         "95.38.132.153",
@@ -331,7 +211,7 @@
       ]
     },
     {
-      "name": "Iran - LagSlayer",
+      "name": "LagSlayer",
       "location": "Iran",
       "servers": [
         "5.160.132.221",
@@ -339,7 +219,7 @@
       ]
     },
     {
-      "name": "Iran - Shatel Gaming",
+      "name": "Shatel Gaming",
       "location": "Iran",
       "servers": [
         "85.15.1.14",
@@ -347,7 +227,7 @@
       ]
     },
     {
-      "name": "Iran - Shecan",
+      "name": "Shecan",
       "location": "Iran",
       "servers": [
         "178.22.122.100",
@@ -355,7 +235,7 @@
       ]
     },
     {
-      "name": "Iran - 403.online",
+      "name": "403.online",
       "location": "Iran",
       "servers": [
         "10.202.10.202",
@@ -363,7 +243,7 @@
       ]
     },
     {
-      "name": "Iran - Begzar",
+      "name": "Begzar",
       "location": "Iran",
       "servers": [
         "185.55.226.26",
