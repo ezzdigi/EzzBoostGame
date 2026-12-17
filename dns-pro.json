@@ -1,6 +1,6 @@
 {
-  "version": 6,
-  "updated": "2026-11-09",
+  "version": 8,
+  "updated": "2026-12-17",
   "note": "Location labels are editable metadata; actual server country has not been verified.",
   "locations": [
     {
@@ -9,7 +9,8 @@
         "سرور 1",
         "سرور 2",
         "سرور 3",
-        "سرور 4"
+        "سرور 4",
+        "سرور 5"
       ]
     },
     {
@@ -18,7 +19,16 @@
         "سرور 1",
         "سرور 2",
         "سرور 3",
-        "سرور 4"
+        "سرور 4",
+        "Radar Game",
+        "Electro",
+        "Shelter",
+        "LagZero",
+        "LagSlayer",
+        "Shatel Gaming",
+        "Shecan",
+        "403.online",
+        "Begzar"
       ]
     },
     {
@@ -36,7 +46,46 @@
         "سرور 1",
         "سرور 2",
         "سرور 3",
-        "سرور 4"
+        "سرور 4",
+        "سرور 5"
+      ]
+    },
+    {
+      "name": "China",
+      "providers": [
+        "AliDNS",
+        "DNSPod / Tencent",
+        "114DNS"
+      ]
+    },
+    {
+      "name": "Taiwan",
+      "providers": [
+        "Quad101"
+      ]
+    },
+    {
+      "name": "South Korea",
+      "providers": [
+        "KT DNS"
+      ]
+    },
+    {
+      "name": "Saudi Arabia",
+      "providers": [
+        "Mobily"
+      ]
+    },
+    {
+      "name": "Qatar",
+      "providers": [
+        "Ooredoo"
+      ]
+    },
+    {
+      "name": "Jordan",
+      "providers": [
+        "Jordan Public DNS"
       ]
     }
   ],
@@ -167,6 +216,158 @@
       "servers": [
         "46.40.227.57",
         "85.154.37.161"
+      ]
+    },
+    {
+      "name": "China - AliDNS",
+      "location": "China",
+      "servers": [
+        "223.5.5.5",
+        "223.6.6.6"
+      ]
+    },
+    {
+      "name": "China - DNSPod / Tencent",
+      "location": "China",
+      "servers": [
+        "119.29.29.29",
+        "182.254.116.116"
+      ]
+    },
+    {
+      "name": "China - 114DNS",
+      "location": "China",
+      "servers": [
+        "114.114.114.114",
+        "114.114.115.115"
+      ]
+    },
+    {
+      "name": "Taiwan - Quad101",
+      "location": "Taiwan",
+      "servers": [
+        "101.101.101.101",
+        "101.102.103.104"
+      ]
+    },
+    {
+      "name": "South Korea - KT DNS",
+      "location": "South Korea",
+      "servers": [
+        "168.126.63.1",
+        "168.126.63.2"
+      ]
+    },
+    {
+      "name": "Turkey - سرور 5",
+      "location": "Turkey",
+      "servers": [
+        "195.175.39.39",
+        "195.175.39.40"
+      ]
+    },
+    {
+      "name": "Saudi Arabia - Mobily",
+      "location": "Saudi Arabia",
+      "servers": [
+        "85.194.70.173",
+        "85.194.70.174"
+      ]
+    },
+    {
+      "name": "UAE - سرور 5",
+      "location": "UAE",
+      "servers": [
+        "217.164.255.36",
+        "217.164.255.35"
+      ]
+    },
+    {
+      "name": "Qatar - Ooredoo",
+      "location": "Qatar",
+      "servers": [
+        "89.211.33.55",
+        "89.211.33.51"
+      ]
+    },
+    {
+      "name": "Jordan - Jordan Public DNS",
+      "location": "Jordan",
+      "servers": [
+        "87.236.233.117",
+        "87.236.233.70"
+      ]
+    },
+    {
+      "name": "Iran - Radar Game",
+      "location": "Iran",
+      "servers": [
+        "10.202.10.10",
+        "10.202.10.11"
+      ]
+    },
+    {
+      "name": "Iran - Electro",
+      "location": "Iran",
+      "servers": [
+        "78.157.42.100",
+        "78.157.42.101"
+      ]
+    },
+    {
+      "name": "Iran - Shelter",
+      "location": "Iran",
+      "servers": [
+        "94.103.125.157",
+        "94.103.125.158"
+      ]
+    },
+    {
+      "name": "Iran - LagZero",
+      "location": "Iran",
+      "servers": [
+        "95.38.132.153",
+        "95.38.132.152"
+      ]
+    },
+    {
+      "name": "Iran - LagSlayer",
+      "location": "Iran",
+      "servers": [
+        "5.160.132.221",
+        "5.160.132.222"
+      ]
+    },
+    {
+      "name": "Iran - Shatel Gaming",
+      "location": "Iran",
+      "servers": [
+        "85.15.1.14",
+        "85.15.1.15"
+      ]
+    },
+    {
+      "name": "Iran - Shecan",
+      "location": "Iran",
+      "servers": [
+        "178.22.122.100",
+        "185.51.200.2"
+      ]
+    },
+    {
+      "name": "Iran - 403.online",
+      "location": "Iran",
+      "servers": [
+        "10.202.10.202",
+        "10.202.10.102"
+      ]
+    },
+    {
+      "name": "Iran - Begzar",
+      "location": "Iran",
+      "servers": [
+        "185.55.226.26",
+        "185.55.225.25"
       ]
     }
   ]
