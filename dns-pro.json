@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "updated": "2026-12-24",
   "note": "Only the 10 requested DNS providers are included. Location labels are editable metadata; actual server country has not been verified.",
   "locations": [
@@ -15,7 +15,12 @@
         "Arvan",
         "OpenDNS",
         "Quad9",
-        "Verisign"
+        "Verisign",
+        "DNS 11",
+        "OpenDNS - Alternate",
+        "Quad9 - Alternate",
+        "DNS 14",
+        "DNS 15"
       ]
     }
   ],
@@ -98,6 +103,44 @@
       "servers": [
         "64.6.64.6",
         "64.6.65.6"
+      ]
+    },
+    {
+      "name": "DNS 11",
+      "location": "Iran",
+      "servers": [
+        "91.217.166.60",
+        "92.217.166.61"
+      ]
+    },
+    {
+      "name": "OpenDNS - Alternate",
+      "location": "Iran",
+      "servers": [
+        "208.67.220.220",
+        "208.67.220.222"
+      ]
+    },
+    {
+      "name": "Quad9 - Alternate",
+      "location": "Iran",
+      "servers": [
+        "149.112.112.10",
+        "9.9.9.10"
+      ]
+    },
+    {
+      "name": "DNS 14",
+      "location": "Iran",
+      "servers": [
+        "80.244.11.244"
+      ]
+    },
+    {
+      "name": "DNS 15",
+      "location": "Iran",
+      "servers": [
+        "37.32.10.120"
       ]
     }
   ]
