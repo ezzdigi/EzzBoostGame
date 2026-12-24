@@ -1,146 +1,67 @@
 {
   "version": 9,
-  "updated": "2026-12-24",
-  "note": "Only the 10 requested DNS providers are included. Location labels are editable metadata; actual server country has not been verified.",
+  "updated": "2026-12-25",
+  "note": "Only the six requested GAMING DNS pairs are included; each pair is a separate entry.",
   "locations": [
     {
       "name": "Iran",
       "providers": [
-        "Cloudflare",
-        "Google",
-        "Shecan",
-        "Electro",
-        "Begzar",
-        "RadarGame",
-        "Arvan",
-        "OpenDNS",
-        "Quad9",
-        "Verisign",
-        "DNS 11",
-        "OpenDNS - Alternate",
-        "Quad9 - Alternate",
-        "DNS 14",
-        "DNS 15"
+        "GAMING 1",
+        "GAMING 2",
+        "GAMING 3",
+        "GAMING 4",
+        "GAMING 5",
+        "GAMING 6"
       ]
     }
   ],
   "providers": [
     {
-      "name": "Cloudflare",
+      "name": "GAMING 1",
       "location": "Iran",
       "servers": [
-        "1.1.1.1",
-        "1.0.0.1"
+        "52.95.228.35",
+        "178.22.122.100"
       ]
     },
     {
-      "name": "Google",
-      "location": "Iran",
-      "servers": [
-        "8.8.8.8",
-        "8.8.4.4"
-      ]
-    },
-    {
-      "name": "Shecan",
-      "location": "Iran",
-      "servers": [
-        "178.22.122.100",
-        "185.51.200.2"
-      ]
-    },
-    {
-      "name": "Electro",
-      "location": "Iran",
-      "servers": [
-        "37.152.182.112",
-        "37.152.182.113"
-      ]
-    },
-    {
-      "name": "Begzar",
-      "location": "Iran",
-      "servers": [
-        "185.55.226.26",
-        "185.55.225.25"
-      ]
-    },
-    {
-      "name": "RadarGame",
-      "location": "Iran",
-      "servers": [
-        "10.202.10.10",
-        "10.202.10.11"
-      ]
-    },
-    {
-      "name": "Arvan",
-      "location": "Iran",
-      "servers": [
-        "185.231.182.126",
-        "185.97.117.187"
-      ]
-    },
-    {
-      "name": "OpenDNS",
+      "name": "GAMING 2",
       "location": "Iran",
       "servers": [
         "208.67.222.222",
-        "208.67.220.220"
+        "5.101.119.55"
       ]
     },
     {
-      "name": "Quad9",
+      "name": "GAMING 3",
       "location": "Iran",
       "servers": [
-        "9.9.9.9",
-        "149.112.112.112"
+        "78.157.42.101",
+        "188.23.1.1"
       ]
     },
     {
-      "name": "Verisign",
+      "name": "GAMING 4",
       "location": "Iran",
       "servers": [
-        "64.6.64.6",
-        "64.6.65.6"
+        "8.20.247.20",
+        "78.157.42.101"
       ]
     },
     {
-      "name": "DNS 11",
+      "name": "GAMING 5",
       "location": "Iran",
       "servers": [
-        "91.217.166.60",
-        "92.217.166.61"
+        "52.95.228.35",
+        "178.22.122.100"
       ]
     },
     {
-      "name": "OpenDNS - Alternate",
+      "name": "GAMING 6",
       "location": "Iran",
       "servers": [
-        "208.67.220.220",
-        "208.67.220.222"
-      ]
-    },
-    {
-      "name": "Quad9 - Alternate",
-      "location": "Iran",
-      "servers": [
-        "149.112.112.10",
-        "9.9.9.10"
-      ]
-    },
-    {
-      "name": "DNS 14",
-      "location": "Iran",
-      "servers": [
-        "80.244.11.244"
-      ]
-    },
-    {
-      "name": "DNS 15",
-      "location": "Iran",
-      "servers": [
-        "37.32.10.120"
+        "80.67.169.12",
+        "78.157.42.101"
       ]
     }
   ]
