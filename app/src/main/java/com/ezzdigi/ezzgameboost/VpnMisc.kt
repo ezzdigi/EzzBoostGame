@@ -522,8 +522,18 @@ internal fun MainActivity.wgSelfCheck(text: String, fast: Boolean = false, speed
             } else {
                 "⚠️ تونل برقرار شد ولی اینترنت از آن رد نمی‌شود (DNS یا فیلتر سرور)"
             }
-            // Pro screen: while the tunnel is still up, also report packet loss and speed.
-            if (speed && !dnsOnly && hsOk && ms >= 0) result += "\n" + wgSpeedReport()
+            // Pro Gaming server tests also measure stability, not just a single handshake ping.
+            // This lets the user compare jitter and packet loss before choosing a server.
+            if (!dnsOnly && hsOk && ms >= 0) {
+                if (speed) {
+                    result += "\n" + wgSpeedReport()
+                } else {
+                    val (loss, avg, jitter) = wgMeasureLoss(12)
+                    result += "\n📊 Ping: " + (if (avg >= 0) "$avg ms" else "—") +
+                        " • Jitter: " + (if (jitter >= 0) "$jitter ms" else "—") +
+                        " • Loss: $loss%"
+                }
+            }
         }
     } catch (e: Throwable) {
         result = "❌ " + hideAddr((e.message ?: e.javaClass.simpleName).take(120))
