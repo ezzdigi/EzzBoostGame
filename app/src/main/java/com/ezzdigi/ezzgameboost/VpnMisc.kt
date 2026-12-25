@@ -502,12 +502,14 @@ internal fun MainActivity.wgSelfCheck(text: String, fast: Boolean = false, speed
             // First tell apart "server never answered" from "tunnel is up but carries nothing".
             // A DNS-only config has no server: it passes as soon as the tunnel is up.
             val dnsOnly = wgIsDnsOnly(scoped)
-            val hsOk = dnsOnly || (waitHs?.invoke(if (isAwgConfig(scoped)) 12000L else 9000L) ?: false)
+            val hsOk = dnsOnly || (waitHs?.invoke(if (fast) { if (isAwgConfig(scoped)) 6500L else 5000L } else { if (isAwgConfig(scoped)) 12000L else 9000L }) ?: false)
             var ms = -1L
-            val urls = listOf("https://1.1.1.1/cdn-cgi/trace", "https://api.ipify.org")
+            // Fast Gaming Pro batch: one endpoint and a short timeout; manual checks keep the fallback.
+            val urls = if (fast) listOf("https://1.1.1.1/cdn-cgi/trace") else listOf("https://1.1.1.1/cdn-cgi/trace", "https://api.ipify.org")
             for (u in (if (dnsOnly) emptyList() else urls)) {
                 val t0 = System.currentTimeMillis()
-                val b = httpGet(u, if (fast) 4000 else 6000, 4000)
+                val timeout = if (fast) 2500 else 4000
+                val b = httpGet(u, if (fast) timeout else 6000, timeout)
                 if (b != null) {
                     ms = System.currentTimeMillis() - t0
                     break
@@ -539,9 +541,9 @@ internal fun MainActivity.wgSelfCheck(text: String, fast: Boolean = false, speed
             st()
         } catch (_: Throwable) {
         }
-        // give the VPN service time to shut down so it cannot tear down the next tunnel
+        // Keep sequential batch checks safe while avoiding a long idle delay after each fast probe.
         try {
-            Thread.sleep(2000)
+            Thread.sleep(if (fast) 500 else 2000)
         } catch (_: Throwable) {
         }
     }
