@@ -529,7 +529,7 @@ private fun proToProvider(p: ProPick): DnsProvider = DnsProvider(
 // Android cannot reliably infer the Wi-Fi ISP name from local network capabilities.
 private fun MainActivity.proOperatorLabel(): String {
     val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-    val caps = cm.getNetworkCapabilities(cm.activeNetwork)
+    val caps = cm.getNetworkCapabilities(proPhysicalNetwork())
     val transport = when {
         caps?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true -> "دیتای موبایل"
         caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true -> "Wi-Fi"
@@ -537,7 +537,8 @@ private fun MainActivity.proOperatorLabel(): String {
     }
     val carrier = try {
         if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED) {
-            (getSystemService(Context.TELEPHONY_SERVICE) as android.telephony.TelephonyManager).networkOperatorName.trim()
+            val tm = getSystemService(Context.TELEPHONY_SERVICE) as android.telephony.TelephonyManager
+            tm.networkOperatorName.trim().ifBlank { tm.simOperatorName.trim() }
         } else ""
     } catch (_: Throwable) { "" }
     return when {
