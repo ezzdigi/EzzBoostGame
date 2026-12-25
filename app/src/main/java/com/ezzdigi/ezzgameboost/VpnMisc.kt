@@ -447,7 +447,7 @@ internal fun MainActivity.wgScopeToPackages(text: String, pkgs: List<String>): S
 }
 
 internal fun MainActivity.testWg(base: String, speed: Boolean = true) {
-    if (wgBusy) return
+    if (wgBusy || dnsBenchRunning) return
     if (WgState.up || V2VpnService.running || V2VpnService.busy || DnsVpnService.running) {
         wgTestRes[base] = "⚠️ اول اتصال فعلی (وایرگارد یا V2Ray) را قطع کن، بعد تست کن."
         vpnRender?.invoke()
