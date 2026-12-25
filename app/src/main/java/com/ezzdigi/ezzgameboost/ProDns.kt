@@ -1,6 +1,5 @@
 package com.ezzdigi.ezzgameboost
 
-import android.Manifest
 import android.provider.OpenableColumns
 import android.system.ErrnoException
 import android.system.Os
@@ -23,7 +22,6 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
-import android.content.pm.PackageManager
 import android.net.VpnService
 import android.os.ParcelFileDescriptor
 import java.io.ByteArrayOutputStream
@@ -344,24 +342,24 @@ private fun MainActivity.proProbeJobs(jobs: List<Pair<ProDnsItem, String>>, prob
     }
 }
 
-// Tests EVERY address of EVERY DNS (IPv4 and IPv6) from this phone's own connection.
-// A short list is tested carefully at once (3 probes per address). A long list (hundreds of addresses) is tested in
-// two steps: one quick probe of every address, then the careful test of the 12 fastest DNS.
+// Gaming-oriented two-stage DNS selection: a fast sweep of every address, then
+// three samples only for the eight most promising providers to compare latency, loss and jitter.
 private fun MainActivity.proProbeAll(items: List<ProDnsItem>): List<ProProbe> {
     val all = ArrayList<Pair<ProDnsItem, String>>()
     for (p in items) for (a in p.servers) all.add(Pair(p, a))
-    if (all.size <= 48) return proProbeJobs(all, 3, 1000, 24)
-    val quick = proProbeJobs(all, 1, 600, 60)
+    if (all.isEmpty()) return emptyList()
+    val quick = proProbeJobs(all, 1, 500, 64)
     val bestMs = HashMap<ProDnsItem, Int>()
     for (q in quick) {
         if (q.ms < 0) continue
         val cur = bestMs[q.item]
         if (cur == null || q.ms < cur) bestMs[q.item] = q.ms
     }
-    val top = bestMs.entries.sortedBy { it.value }.take(12).map { it.key }
+    val top = bestMs.entries.sortedBy { it.value }.take(8).map { it.key }
+    if (top.isEmpty()) return quick
     val jobs = ArrayList<Pair<ProDnsItem, String>>()
-    for (p in top) for (a in p.servers) jobs.add(Pair(p, a))
-    return proProbeJobs(jobs, 3, 1000, 24)
+    for (item in top) for (addr in item.servers) jobs.add(Pair(item, addr))
+    return proProbeJobs(jobs, 3, 800, 24)
 }
 
 // Best DNS first. A lost probe costs 250 ms of score, so a fast but flaky address does not win.
@@ -525,28 +523,15 @@ private fun proToProvider(p: ProPick): DnsProvider = DnsProvider(
     p.addrs.getOrElse(3) { "" }
 )
 
-// Returns the carrier attached to the active SIM. Wi-Fi is identified separately because
-// Android cannot reliably infer the Wi-Fi ISP name from local network capabilities.
+// Detect the active physical transport without requesting phone-state permission.
+// Carrier/ISP names are not exposed by Android's network capabilities API.
 private fun MainActivity.proOperatorLabel(): String {
     val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
     val caps = cm.getNetworkCapabilities(proPhysicalNetwork())
-    val transport = when {
-        caps?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true -> "دیتای موبایل"
-        caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true -> "Wi-Fi"
-        else -> "شبکه نامشخص"
-    }
-    val carrier = try {
-        if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED) {
-            val tm = getSystemService(Context.TELEPHONY_SERVICE) as android.telephony.TelephonyManager
-            tm.networkOperatorName.trim().ifBlank { tm.simOperatorName.trim() }
-        } else ""
-    } catch (_: Throwable) { "" }
     return when {
-        carrier.isNotEmpty() && transport == "دیتای موبایل" -> "📶 اپراتور: $carrier · دیتای موبایل"
-        carrier.isNotEmpty() && transport == "Wi-Fi" -> "📶 اتصال: Wi-Fi · اپراتور سیم‌کارت: $carrier"
-        transport == "دیتای موبایل" -> "📶 دیتای موبایل · برای نمایش نام اپراتور، اجازه تلفن را فعال کن"
-        transport == "Wi-Fi" -> "📶 اتصال: Wi-Fi · نام اپراتور اینترنت از داخل گوشی قابل تشخیص نیست"
-        else -> "📶 نوع اتصال: $transport"
+        caps?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true -> "📶 اتصال: دیتای موبایل"
+        caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true -> "📶 اتصال: Wi-Fi"
+        else -> "📶 نوع اتصال: شبکه نامشخص"
     }
 }
 
@@ -557,9 +542,6 @@ internal fun MainActivity.buildProDnsTab() {
     if (subToken().isEmpty()) {
         subNeedLogin("PRO DNS")
         return
-    }
-    if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED) {
-        try { requestPermissions(arrayOf(Manifest.permission.READ_PHONE_STATE), 4772) } catch (_: Throwable) { }
     }
     val render = buildProDnsCard()
     buildProTestCard()
