@@ -375,6 +375,7 @@ class MainActivity : Activity() {
         super.onResume()
         handler.removeCallbacks(ticker)
         handler.post(ticker)
+        if (tab == 6) vpnRefresh?.invoke()
         // Coming back after a long time in the background: refresh the lists again.
         if (lastAutoRefresh != 0L && System.currentTimeMillis() - lastAutoRefresh > 1800000L) autoRefreshOnLaunch()
     }
