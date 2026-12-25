@@ -802,28 +802,47 @@ internal class ProGamingWebBridge(
             if (activity.wgBusy || v2Testing) return@runOnUiThread
             val v2 = activity.subV2Items()
             val wg = activity.subWgList()
+            if (activity.wgBusy || v2Testing || activity.dnsBenchRunning || WgState.up || V2VpnService.running || V2VpnService.busy || DnsVpnService.running) {
+                activity.toast("برای تست، ابتدا اتصال فعال و تست‌های دیگر را متوقف کن.")
+                return@runOnUiThread
+            }
             if (v2.isNotEmpty()) {
                 v2Testing = true
                 for (v in v2) v2Res[v2Id(v)] = "⏳"
+                refreshWeb(0)
                 activity.runBg {
                     for (v in v2) {
                         val id = v2Id(v)
                         val res = if (v.proto == "hysteria2" || v.proto == "hy2" || v.proto == "tuic") {
-                            "UDP"
+                            "UDP · پینگ TCP قابل اندازه‌گیری نیست"
                         } else {
-                            val ms = activity.tcpPing(v.host, v.port, 3000)
-                            if (ms >= 0) "✅ $ms ms" else "❌"
+                            val samples = ArrayList<Int>()
+                            repeat(7) {
+                                val ms = activity.tcpPing(v.host, v.port, 1800)
+                                if (ms >= 0) samples.add(ms)
+                                try { Thread.sleep(100) } catch (_: Throwable) { }
+                            }
+                            val avg = if (samples.isNotEmpty()) samples.average().toInt() else -1
+                            val deltas = samples.zipWithNext { a, b -> kotlin.math.abs(b - a) }
+                            val jitter = if (deltas.isNotEmpty()) deltas.average().toInt() else -1
+                            val loss = (7 - samples.size) * 100 / 7
+                            if (avg >= 0) "📊 Ping: " + avg + " ms • Jitter: " + (if (jitter >= 0) "$jitter ms" else "—") + " • Loss: " + loss + "%" else "❌ بدون پاسخ"
                         }
                         v2Res[id] = res
+                        activity.ui { refreshWeb(0) }
                     }
                     activity.ui {
                         v2Testing = false
                         refreshWeb(0)
+                        if (wg.isNotEmpty()) activity.testWgBatch(wg)
+                        else activity.toast("تست پایداری سرورها تمام شد.")
                     }
                 }
+            } else if (wg.isNotEmpty()) {
+                activity.testWgBatch(wg)
+            } else {
+                activity.toast("کانفیگی برای تست وجود ندارد.")
             }
-            if (wg.isNotEmpty()) activity.testWgBatch(wg)
-            else if (v2.isEmpty()) activity.toast("کانفیگی برای تست وجود ندارد.")
             refreshWeb(500)
         }
     }
