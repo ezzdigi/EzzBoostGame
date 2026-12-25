@@ -69,10 +69,10 @@ jobs:
           TAG: ${{ github.event.release.tag_name }}
           RUN: ${{ github.run_number }}
         run: |
-          # The version shown in the app changes on every build: the release tag for releases,
-          # otherwise 2.4.<run number>. versionCode always grows so Android accepts the APK as an update.
-          CODE=$((1000 + RUN))
-          if [ -n "$TAG" ]; then VER="${TAG#v}"; else VER="2.4.${RUN}"; fi
+          # Keep the visible app version fixed at 2.4.0 for this update.
+          # Bump versionCode so Android recognizes this APK as a newer installable build.
+          CODE=1001
+          VER="2.4.0"
           gradle --no-daemon assembleDebug assembleRelease -PappVersion="$VER" -PappVersionCode="$CODE"
 
       - name: Upload debug APK
