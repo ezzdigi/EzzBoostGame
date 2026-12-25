@@ -133,5 +133,6 @@ internal fun MainActivity.wgSpeedReport(): String {
     fun f(v: Double) = if (v < 0) "—" else String.format(Locale.US, "%.1f Mbps", v)
     val icon = if (loss == 0) "🟢" else if (loss <= 5) "🟡" else "🔴"
     return icon + " Packet Loss: " + loss + "%" + (if (avg >= 0) "  •  Ping: $avg ms" else "") +
+        "  •  Jitter: " + (if (jitter >= 0) "$jitter ms" else "—") +
         "\n⬇️ Download: " + f(down) + "\n⬆️ Upload: " + f(up)
 }
