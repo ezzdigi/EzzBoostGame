@@ -522,17 +522,12 @@ internal fun MainActivity.wgSelfCheck(text: String, fast: Boolean = false, speed
             } else {
                 "⚠️ تونل برقرار شد ولی اینترنت از آن رد نمی‌شود (DNS یا فیلتر سرور)"
             }
-            // Pro Gaming server tests also measure stability, not just a single handshake ping.
-            // This lets the user compare jitter and packet loss before choosing a server.
-            if (!dnsOnly && hsOk && ms >= 0) {
-                if (speed) {
-                    result += "\n" + wgSpeedReport()
-                } else {
-                    val (loss, avg, jitter) = wgMeasureLoss(12)
-                    result += "\n📊 Ping: " + (if (avg >= 0) "$avg ms" else "—") +
-                        " • Jitter: " + (if (jitter >= 0) "$jitter ms" else "—") +
-                        " • Loss: $loss%"
-                }
+            // Quick Gaming Pro check: reuse the single successful probe above; do not run
+            // a second batch of ping/loss samples for every server.
+            if (!dnsOnly && hsOk && ms >= 0 && !speed) {
+                result += "\n📊 Ping: $ms ms"
+            } else if (!dnsOnly && hsOk && ms >= 0 && speed) {
+                result += "\n" + wgSpeedReport()
             }
         }
     } catch (e: Throwable) {
@@ -578,7 +573,7 @@ internal fun MainActivity.runWgBatch(bases: List<String>) {
     runBg {
         for (base in bases) {
             val cfg = readCfg("wg", "$base.conf")
-            val result = if (cfg.isBlank()) "❌ فایل کانفیگ پیدا نشد." else wgSelfCheck(cfg, false, false)
+            val result = if (cfg.isBlank()) "❌ فایل کانفیگ پیدا نشد." else wgSelfCheck(cfg, true, false)
             wgTestRes[base] = result
             ui { vpnRefresh?.invoke() }
         }
