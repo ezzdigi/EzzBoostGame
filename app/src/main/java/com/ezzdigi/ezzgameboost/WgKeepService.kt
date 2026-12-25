@@ -165,7 +165,7 @@ class WgKeepService : Service() {
                 this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
             )
             val n = Notification.Builder(this, "ezz_wg")
-                .setContentTitle(if (WgState.awg) "EzzGameBOOST AmneziaWG" else "EzzGameBOOST WireGuard")
+                .setContentTitle("EzzGameBOOST")
                 .setContentText("متصل: $name")
                 .setSmallIcon(android.R.drawable.ic_lock_lock)
                 .setContentIntent(pi)

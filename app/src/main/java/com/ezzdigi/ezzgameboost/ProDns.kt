@@ -272,7 +272,7 @@ internal object ProNetWatch {
 
 // One address of one DNS with its measured speed: ms = average of the answered probes (-1 = none answered),
 // fails = how many of the 3 probes got no answer.
-private class ProProbe(val item: ProDnsItem, val addr: String, val ms: Int, val fails: Int)
+private class ProProbe(val item: ProDnsItem, val addr: String, val ms: Int, val fails: Int, val jitter: Int)
 
 // The DNS that was chosen: its answering addresses (IPv4 and IPv6), fastest first, and the score of the fastest.
 private class ProPick(val item: ProDnsItem, val addrs: List<String>, val score: Int)
@@ -318,16 +318,15 @@ private fun MainActivity.proProbeJobs(jobs: List<Pair<ProDnsItem, String>>, prob
         val futures = ArrayList<java.util.concurrent.Future<ProProbe>>()
         for (job in jobs) {
             futures.add(pool.submit(java.util.concurrent.Callable {
-                var sum = 0
-                var ok = 0
+                val samples = ArrayList<Int>()
                 for (n in 0 until probes) {
                     val ms = dnsPingMs(job.second, timeoutMs)
-                    if (ms >= 0) {
-                        sum += ms
-                        ok++
-                    }
+                    if (ms >= 0) samples.add(ms)
                 }
-                ProProbe(job.first, job.second, if (ok > 0) sum / ok else -1, probes - ok)
+                val avg = if (samples.isNotEmpty()) samples.average().toInt() else -1
+                val deltas = samples.zipWithNext { a, b -> kotlin.math.abs(b - a) }
+                val jitter = if (deltas.isNotEmpty()) deltas.average().toInt() else 0
+                ProProbe(job.first, job.second, avg, probes - samples.size, jitter)
             }))
         }
         val out = ArrayList<ProProbe>()
@@ -369,9 +368,9 @@ private fun MainActivity.proProbeAll(items: List<ProDnsItem>): List<ProProbe> {
 private fun proChoose(probes: List<ProProbe>): List<ProPick> {
     val picks = ArrayList<ProPick>()
     for (item in probes.map { it.item }.distinct()) {
-        val ok = probes.filter { it.item === item && it.ms >= 0 }.sortedBy { it.ms + it.fails * 250 }
+        val ok = probes.filter { it.item === item && it.ms >= 0 }.sortedBy { it.ms + it.fails * 250 + it.jitter * 2 }
         if (ok.isEmpty()) continue
-        picks.add(ProPick(item, ok.map { it.addr }.take(4), ok[0].ms + ok[0].fails * 250))
+        picks.add(ProPick(item, ok.map { it.addr }.take(4), ok[0].ms + ok[0].fails * 250 + ok[0].jitter * 2))
     }
     return picks.sortedBy { it.score }
 }

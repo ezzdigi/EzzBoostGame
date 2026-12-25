@@ -447,8 +447,8 @@ internal fun MainActivity.wgScopeToPackages(text: String, pkgs: List<String>): S
 }
 
 internal fun MainActivity.testWg(base: String, speed: Boolean = true) {
-    if (wgBusy) return
-    if (WgState.up || V2VpnService.running || V2VpnService.busy) {
+    if (wgBusy || dnsBenchRunning) return
+    if (WgState.up || V2VpnService.running || V2VpnService.busy || DnsVpnService.running) {
         wgTestRes[base] = "⚠️ اول اتصال فعلی (وایرگارد یا V2Ray) را قطع کن، بعد تست کن."
         vpnRender?.invoke()
         return
@@ -545,7 +545,7 @@ internal fun MainActivity.wgSelfCheck(text: String, fast: Boolean = false, speed
 
 internal fun MainActivity.testWgBatch(bases: List<String>) {
     if (bases.isEmpty()) { toast("کانفیگ اشتراکی برای تست وجود ندارد."); return }
-    if (wgBusy || WgState.up || V2VpnService.running || V2VpnService.busy) {
+    if (wgBusy || WgState.up || V2VpnService.running || V2VpnService.busy || DnsVpnService.running || dnsBenchRunning) {
         toast("برای تست گروهی، ابتدا اتصال فعال را قطع کن.")
         return
     }
@@ -558,7 +558,10 @@ internal fun MainActivity.testWgBatch(bases: List<String>) {
 }
 
 internal fun MainActivity.runWgBatch(bases: List<String>) {
-    if (wgBusy) return
+    if (wgBusy || WgState.up || V2VpnService.running || V2VpnService.busy || DnsVpnService.running || dnsBenchRunning) {
+        toast("برای تست گروهی، ابتدا همه اتصال‌های VPN را قطع کن.")
+        return
+    }
     wgBusy = true
     bases.forEach { wgTestRes[it] = "⏳ در صف تست گروهی…" }
     vpnRefresh?.invoke()
@@ -579,7 +582,10 @@ internal fun MainActivity.runWgBatch(bases: List<String>) {
 }
 
 internal fun MainActivity.runWgTest(base: String, speed: Boolean = true) {
-    if (wgBusy) return
+    if (wgBusy || WgState.up || V2VpnService.running || V2VpnService.busy || DnsVpnService.running || dnsBenchRunning) {
+        toast("برای تست کانفیگ، ابتدا همه اتصال‌های VPN را قطع کن.")
+        return
+    }
     val text = readCfg("wg", base + ".conf")
     if (text.isEmpty()) {
         toast("کانفیگ پیدا نشد.")
@@ -886,8 +892,8 @@ internal fun MainActivity.wgBackendGet(): GoBackend {
 }
 
 internal fun MainActivity.connectWg(base: String) {
-    if (V2VpnService.running || V2VpnService.busy) {
-        toast("برای جلوگیری از اختلال، ابتدا EzzGaming را دستی قطع کن؛ سپس Pro Gaming را وصل کن.")
+    if (V2VpnService.running || V2VpnService.busy || DnsVpnService.running || dnsBenchRunning) {
+        toast("برای جلوگیری از اختلال، ابتدا اتصال VPN فعلی را قطع کن؛ سپس Pro Gaming را وصل کن.")
         return
     }
     if (wgBusy) return

@@ -720,7 +720,11 @@ internal fun MainActivity.bestDnsIndex(): Int {
 }
 
 internal fun MainActivity.runDnsBench(btn: TextView, onUpdate: () -> Unit, onDone: (() -> Unit)?) {
-    if (dnsBenchRunning) return
+    if (dnsBenchRunning || wgBusy) return
+    if (WgState.up || V2VpnService.running || V2VpnService.busy || DnsVpnService.running) {
+        toast("برای تست DNS، ابتدا اتصال VPN را قطع کن.")
+        return
+    }
     dnsBenchRunning = true
     dnsPing.clear()
     btn.text = Tr.t("در حال تست…")
@@ -751,6 +755,10 @@ internal fun MainActivity.runDnsBench(btn: TextView, onUpdate: () -> Unit, onDon
 }
 
 internal fun MainActivity.connectDns(pr: DnsProvider) {
+    if (wgBusy || dnsBenchRunning || WgState.up || V2VpnService.running || V2VpnService.busy) {
+        toast("ابتدا تست یا اتصال فعال را تمام کن.")
+        return
+    }
     pendingDns = pr
     val intent = VpnService.prepare(this)
     if (intent != null) {
