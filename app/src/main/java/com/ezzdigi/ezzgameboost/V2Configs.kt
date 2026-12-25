@@ -525,7 +525,7 @@ internal fun MainActivity.v2Status(): String {
 }
 
 internal fun MainActivity.connectV2(item: V2Item) {
-    if (WgState.up || WgState.wanted || wgBusy || DnsVpnService.running || V2VpnService.busy) {
+    if (WgState.up || WgState.wanted || wgBusy || DnsVpnService.running || V2VpnService.busy || dnsBenchRunning) {
         toast("برای جلوگیری از قطع Pro Gaming، ابتدا آن را دستی قطع کن؛ سپس EzzGaming را وصل کن.")
         return
     }
@@ -637,7 +637,9 @@ internal fun MainActivity.buildV2Section(): (Boolean) -> Unit {
             val br = LinearLayout(this)
             br.orientation = LinearLayout.HORIZONTAL
             val b1 = smallBtn("🧪 تست", false) {
-                if (item.proto == "hysteria2" || item.proto == "hy2" || item.proto == "tuic") {
+                if (WgState.up || wgBusy || V2VpnService.running || V2VpnService.busy || DnsVpnService.running || dnsBenchRunning) {
+                    toast("برای تست کانفیگ، ابتدا همه اتصال‌های VPN و تست‌های فعال را متوقف کن.")
+                } else if (item.proto == "hysteria2" || item.proto == "hy2" || item.proto == "tuic") {
                     resLbl.text = Tr.t("این پروتکل UDP است؛ تست TCP معنی ندارد.")
                 } else {
                     resLbl.text = Tr.t("در حال تست…")
