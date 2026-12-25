@@ -720,7 +720,7 @@ internal fun MainActivity.bestDnsIndex(): Int {
 }
 
 internal fun MainActivity.runDnsBench(btn: TextView, onUpdate: () -> Unit, onDone: (() -> Unit)?) {
-    if (dnsBenchRunning) return
+    if (dnsBenchRunning || wgBusy) return
     if (WgState.up || V2VpnService.running || V2VpnService.busy || DnsVpnService.running) {
         toast("برای تست DNS، ابتدا اتصال VPN را قطع کن.")
         return
