@@ -522,8 +522,13 @@ internal fun MainActivity.wgSelfCheck(text: String, fast: Boolean = false, speed
             } else {
                 "⚠️ تونل برقرار شد ولی اینترنت از آن رد نمی‌شود (DNS یا فیلتر سرور)"
             }
-            // Pro screen: while the tunnel is still up, also report packet loss and speed.
-            if (speed && !dnsOnly && hsOk && ms >= 0) result += "\n" + wgSpeedReport()
+            // Quick Gaming Pro check: reuse the single successful probe above; do not run
+            // a second batch of ping/loss samples for every server.
+            if (!dnsOnly && hsOk && ms >= 0 && !speed) {
+                result += "\n📊 Ping: $ms ms"
+            } else if (!dnsOnly && hsOk && ms >= 0 && speed) {
+                result += "\n" + wgSpeedReport()
+            }
         }
     } catch (e: Throwable) {
         result = "❌ " + hideAddr((e.message ?: e.javaClass.simpleName).take(120))
@@ -568,7 +573,7 @@ internal fun MainActivity.runWgBatch(bases: List<String>) {
     runBg {
         for (base in bases) {
             val cfg = readCfg("wg", "$base.conf")
-            val result = if (cfg.isBlank()) "❌ فایل کانفیگ پیدا نشد." else wgSelfCheck(cfg, false, false)
+            val result = if (cfg.isBlank()) "❌ فایل کانفیگ پیدا نشد." else wgSelfCheck(cfg, true, false)
             wgTestRes[base] = result
             ui { vpnRefresh?.invoke() }
         }

@@ -525,6 +525,31 @@ private fun proToProvider(p: ProPick): DnsProvider = DnsProvider(
     p.addrs.getOrElse(3) { "" }
 )
 
+// Returns the carrier attached to the active SIM. Wi-Fi is identified separately because
+// Android cannot reliably infer the Wi-Fi ISP name from local network capabilities.
+private fun MainActivity.proOperatorLabel(): String {
+    val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+    val caps = cm.getNetworkCapabilities(proPhysicalNetwork())
+    val transport = when {
+        caps?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true -> "دیتای موبایل"
+        caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true -> "Wi-Fi"
+        else -> "شبکه نامشخص"
+    }
+    val carrier = try {
+        if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED) {
+            val tm = getSystemService(Context.TELEPHONY_SERVICE) as android.telephony.TelephonyManager
+            tm.networkOperatorName.trim().ifBlank { tm.simOperatorName.trim() }
+        } else ""
+    } catch (_: Throwable) { "" }
+    return when {
+        carrier.isNotEmpty() && transport == "دیتای موبایل" -> "📶 اپراتور: $carrier · دیتای موبایل"
+        carrier.isNotEmpty() && transport == "Wi-Fi" -> "📶 اتصال: Wi-Fi · اپراتور سیم‌کارت: $carrier"
+        transport == "دیتای موبایل" -> "📶 دیتای موبایل · برای نمایش نام اپراتور، اجازه تلفن را فعال کن"
+        transport == "Wi-Fi" -> "📶 اتصال: Wi-Fi · نام اپراتور اینترنت از داخل گوشی قابل تشخیص نیست"
+        else -> "📶 نوع اتصال: $transport"
+    }
+}
+
 // ----- PRO DNS tab -------------------------------------------------------------------------
 
 internal fun MainActivity.buildProDnsTab() {
@@ -532,6 +557,9 @@ internal fun MainActivity.buildProDnsTab() {
     if (subToken().isEmpty()) {
         subNeedLogin("PRO DNS")
         return
+    }
+    if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED) {
+        try { requestPermissions(arrayOf(Manifest.permission.READ_PHONE_STATE), 4772) } catch (_: Throwable) { }
     }
     val render = buildProDnsCard()
     buildProTestCard()
@@ -545,9 +573,11 @@ private fun MainActivity.buildProDnsCard(): (Boolean) -> Unit {
     section("PRO DNS")
     val cardV = subGlass(14)
     val status = label("", 15f, white, true, false)
+    val operator = label("", 12.5f, muted, false, false)
     val ipState = label("", 12.5f, muted, false, false)
     val msg = label("", 12.5f, white, false, false)
     cardV.addView(status)
+    cardV.addView(operator, vlp(2, 0))
     cardV.addView(ipState, vlp(2, 0))
     cardV.addView(msg, vlp(2, 6))
     // Gaming ping animation: jittery while connecting, turns green once connected.
@@ -614,6 +644,7 @@ private fun MainActivity.buildProDnsCard(): (Boolean) -> Unit {
             Tr.t("⚪ DNS گیمینگ قطع")
         }
         status.setTextColor(if (running) good else white)
+        operator.text = proOperatorLabel()
         val st = prefs.getString("proIpState", "") ?: ""
         ipState.text = when (st) {
             "approved" -> "🔒 " + Tr.t("وضعیت IP: تایید شده")
