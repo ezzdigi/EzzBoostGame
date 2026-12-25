@@ -342,48 +342,44 @@ private fun MainActivity.proProbeJobs(jobs: List<Pair<ProDnsItem, String>>, prob
     }
 }
 
-// Gaming-oriented two-stage DNS selection: a fast sweep of every address, then
-// three samples only for the eight most promising providers to compare latency, loss and jitter.
+// Flexible selection: quick sweep of all addresses, then two confirmations for up to twelve
+// responsive providers. One slow/lost sample is not an automatic rejection.
 private fun MainActivity.proProbeAll(items: List<ProDnsItem>): List<ProProbe> {
     val all = ArrayList<Pair<ProDnsItem, String>>()
     for (p in items) for (a in p.servers) all.add(Pair(p, a))
     if (all.isEmpty()) return emptyList()
-    val quick = proProbeJobs(all, 1, 500, 64)
+    val quick = proProbeJobs(all, 1, 700, 64)
     val bestMs = HashMap<ProDnsItem, Int>()
     for (q in quick) {
         if (q.ms < 0) continue
         val cur = bestMs[q.item]
         if (cur == null || q.ms < cur) bestMs[q.item] = q.ms
     }
-    val top = bestMs.entries.sortedBy { it.value }.take(8).map { it.key }
+    val top = bestMs.entries.sortedBy { it.value }.take(12).map { it.key }
     if (top.isEmpty()) return quick
     val jobs = ArrayList<Pair<ProDnsItem, String>>()
     for (item in top) for (addr in item.servers) jobs.add(Pair(item, addr))
-    return proProbeJobs(jobs, 3, 800, 24)
+    return proProbeJobs(jobs, 2, 1000, 32)
 }
 
-// Best DNS first. A lost probe costs 250 ms of score, so a fast but flaky address does not win.
 private fun proChoose(probes: List<ProProbe>): List<ProPick> {
     val picks = ArrayList<ProPick>()
     for (item in probes.map { it.item }.distinct()) {
-        val ok = probes.filter { it.item === item && it.ms >= 0 }.sortedBy { it.ms + it.fails * 250 + it.jitter * 2 }
+        val ok = probes.filter { it.item === item && it.ms >= 0 }
+            .sortedBy { it.ms + it.fails * 80 + it.jitter }
         if (ok.isEmpty()) continue
-        picks.add(ProPick(item, ok.map { it.addr }.take(4), ok[0].ms + ok[0].fails * 250 + ok[0].jitter * 2))
+        picks.add(ProPick(item, ok.map { it.addr }.take(4), ok[0].ms + ok[0].fails * 80 + ok[0].jitter))
     }
     return picks.sortedBy { it.score }
 }
 
 // Gives the server a moment to apply a new IP, then tests everything; retries once if nothing answered. Blocking.
 private fun MainActivity.proFindBest(items: List<ProDnsItem>): ProPick? {
-    for (attempt in 0..1) {
-        try {
-            Thread.sleep(if (attempt == 0) 1200L else 3000L)
-        } catch (_: Throwable) {
-        }
-        val picks = proChoose(proProbeAll(items))
-        if (picks.isNotEmpty()) return picks[0]
-    }
-    return null
+    try { Thread.sleep(500L) } catch (_: Throwable) {}
+    val picks = proChoose(proProbeAll(items))
+    if (picks.isNotEmpty()) return picks[0]
+    try { Thread.sleep(700L) } catch (_: Throwable) {}
+    return proChoose(proProbeAll(items)).firstOrNull()
 }
 
 private fun proRegMsg(r: ProReg): String = when (r.status) {
@@ -556,8 +552,8 @@ private fun MainActivity.proLookupOperator(): String? {
         val connection = root.optJSONObject("connection") ?: return null
         val isp = connection.optString("isp").trim()
         val org = connection.optString("org").trim()
-        val name = if (isp.isNotEmpty() && isp != "null") isp else org
-        if (name.isEmpty() || name == "null") null else name
+        val raw = if (isp.isNotEmpty() && isp != "null") isp else org
+        if (raw.isEmpty() || raw == "null") null else proFriendlyOperatorName(raw)
     } catch (_: Throwable) {
         null
     } finally {
@@ -565,6 +561,20 @@ private fun MainActivity.proLookupOperator(): String? {
             holder?.disconnect()
         } catch (_: Throwable) {
         }
+    }
+}
+
+// Normalize common carrier/ISP names; unknown providers retain the provider-reported name.
+private fun proFriendlyOperatorName(raw: String): String {
+    val n = raw.lowercase(Locale.ROOT).replace(Regex("[^a-z0-9]+"), " ").trim()
+    return when {
+        n.contains("irancell") || n.contains("iran cell") -> "ایرانسل"
+        n.contains("mobile communication company of iran") || n == "mci" || n.contains("hamrah aval") || n.contains("hamrahe aval") -> "همراه اول"
+        n.contains("rightel") || n.contains("righ tel") -> "رایتل"
+        n.contains("shatel mobile") -> "شاتل موبایل"
+        n.contains("mobinnet") -> "مبین‌نت"
+        n.contains("taliya") -> "تالیا"
+        else -> raw
     }
 }
 
