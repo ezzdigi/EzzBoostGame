@@ -816,7 +816,7 @@ internal class ProGamingWebBridge(
                         val res = if (v.proto == "hysteria2" || v.proto == "hy2" || v.proto == "tuic") {
                             "UDP · پینگ TCP قابل اندازه‌گیری نیست"
                         } else {
-                            val ms = activity.tcpPing(v.host, v.port, 2000)
+                            val ms = activity.tcpPing(v.host, v.port, 1200)
                             if (ms >= 0) "📊 Ping: $ms ms" else "❌ بدون پاسخ"
                         }
                         v2Res[id] = res
