@@ -271,7 +271,7 @@ internal object ProNetWatch {
 
 // One address of one DNS with its measured speed: ms = average of the answered probes (-1 = none answered),
 // fails = how many of the 3 probes got no answer.
-private class ProProbe(val item: ProDnsItem, val addr: String, val ms: Int, val fails: Int, val jitter: Int)
+private class ProProbe(val item: ProDnsItem, val addr: String, val ms: Int, val fails: Int, val jitter: Int, val maxMs: Int)
 
 // The DNS that was chosen: its answering addresses (IPv4 and IPv6), fastest first, and the score of the fastest.
 private class ProPick(val item: ProDnsItem, val addrs: List<String>, val score: Int)
@@ -309,7 +309,7 @@ private fun MainActivity.proFetchUserDns(): List<ProDnsItem> {
     }
 }
 
-// Tests the given (DNS, address) pairs at the same time: `probes` tries each, `timeoutMs` per try. Blocking, at most ~25 s.
+// Tests each DNS address repeatedly. Median latency, loss, jitter and worst sample are retained for stable selection.
 private fun MainActivity.proProbeJobs(jobs: List<Pair<ProDnsItem, String>>, probes: Int, timeoutMs: Int, threads: Int): List<ProProbe> {
     if (jobs.isEmpty()) return emptyList()
     val pool = java.util.concurrent.Executors.newFixedThreadPool(minOf(threads, jobs.size))
@@ -322,14 +322,16 @@ private fun MainActivity.proProbeJobs(jobs: List<Pair<ProDnsItem, String>>, prob
                     val ms = dnsPingMs(job.second, timeoutMs)
                     if (ms >= 0) samples.add(ms)
                 }
-                val avg = if (samples.isNotEmpty()) samples.average().toInt() else -1
+                val sorted = samples.sorted()
+                val median = if (sorted.isNotEmpty()) sorted[sorted.size / 2] else -1
                 val deltas = samples.zipWithNext { a, b -> kotlin.math.abs(b - a) }
                 val jitter = if (deltas.isNotEmpty()) deltas.average().toInt() else 0
-                ProProbe(job.first, job.second, avg, probes - samples.size, jitter)
+                val worst = sorted.lastOrNull() ?: -1
+                ProProbe(job.first, job.second, median, probes - samples.size, jitter, worst)
             }))
         }
         val out = ArrayList<ProProbe>()
-        val deadline = System.currentTimeMillis() + 25000L
+        val deadline = System.currentTimeMillis() + 35000L
         for (f in futures) {
             val left = deadline - System.currentTimeMillis()
             try {
@@ -343,34 +345,38 @@ private fun MainActivity.proProbeJobs(jobs: List<Pair<ProDnsItem, String>>, prob
     }
 }
 
-// Stable two-stage selection restored: quick sweep, then three samples for the eight
-// fastest responsive providers. Loss and jitter remain meaningful in the final score.
+// Stability-first two-stage selection: a short repeated sweep, then five samples for the
+// six strongest providers. Median latency, loss, jitter and worst response all affect ranking.
 private fun MainActivity.proProbeAll(items: List<ProDnsItem>): List<ProProbe> {
     val all = ArrayList<Pair<ProDnsItem, String>>()
     for (p in items) for (a in p.servers) all.add(Pair(p, a))
     if (all.isEmpty()) return emptyList()
-    val quick = proProbeJobs(all, 1, 500, 64)
-    val bestMs = HashMap<ProDnsItem, Int>()
+    val quick = proProbeJobs(all, 2, 650, 64)
+    val bestScore = HashMap<ProDnsItem, Int>()
     for (q in quick) {
         if (q.ms < 0) continue
-        val cur = bestMs[q.item]
-        if (cur == null || q.ms < cur) bestMs[q.item] = q.ms
+        val score = proProbeScore(q)
+        val cur = bestScore[q.item]
+        if (cur == null || score < cur) bestScore[q.item] = score
     }
-    val top = bestMs.entries.sortedBy { it.value }.take(8).map { it.key }
+    val top = bestScore.entries.sortedBy { it.value }.take(6).map { it.key }
     if (top.isEmpty()) return quick
     val jobs = ArrayList<Pair<ProDnsItem, String>>()
     for (item in top) for (addr in item.servers) jobs.add(Pair(item, addr))
-    return proProbeJobs(jobs, 3, 800, 24)
+    return proProbeJobs(jobs, 5, 900, 24)
 }
 
-// Favor stable responses: packet loss and jitter carry a stronger penalty than in the relaxed pass.
+// Penalize loss, variation between samples, and occasional high-latency spikes.
+private fun proProbeScore(p: ProProbe): Int =
+    if (p.ms < 0) Int.MAX_VALUE else p.ms + p.fails * 400 + p.jitter * 5 + (p.maxMs.coerceAtLeast(p.ms) / 3)
+
 private fun proChoose(probes: List<ProProbe>): List<ProPick> {
     val picks = ArrayList<ProPick>()
     for (item in probes.map { it.item }.distinct()) {
         val ok = probes.filter { it.item === item && it.ms >= 0 }
-            .sortedBy { it.ms + it.fails * 250 + it.jitter * 2 }
+            .sortedBy { proProbeScore(it) }
         if (ok.isEmpty()) continue
-        picks.add(ProPick(item, ok.map { it.addr }.take(4), ok[0].ms + ok[0].fails * 250 + ok[0].jitter * 2))
+        picks.add(ProPick(item, ok.map { it.addr }.take(4), proProbeScore(ok[0])))
     }
     return picks.sortedBy { it.score }
 }
