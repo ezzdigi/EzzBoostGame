@@ -1,7 +1,7 @@
 {
-  "version": 8,
+  "version": 9,
   "updated": "2026-12-25",
-  "note": "Location labels are editable metadata; actual server country has not been verified.",
+  "note": "Location labels are editable metadata; actual server country has not been verified. Long DNS lists are split into sequential groups of two; any odd final address is retained as a single-address group.",
   "locations": [
     {
       "name": "Turkey",
@@ -51,55 +51,200 @@
     {
       "name": "CA",
       "providers": [
-        "CA"
+        "CA - DNS 1",
+        "CA - DNS 2",
+        "CA - DNS 3"
       ]
     },
     {
       "name": "CN",
       "providers": [
-        "CN"
+        "CN - DNS 1",
+        "CN - DNS 2",
+        "CN - DNS 3",
+        "CN - DNS 4",
+        "CN - DNS 5",
+        "CN - DNS 6",
+        "CN - DNS 7"
       ]
     },
     {
       "name": "EU",
       "providers": [
-        "EU"
+        "EU - DNS 1",
+        "EU - DNS 2",
+        "EU - DNS 3",
+        "EU - DNS 4",
+        "EU - DNS 5",
+        "EU - DNS 6",
+        "EU - DNS 7"
       ]
     },
     {
       "name": "Global",
       "providers": [
-        "Global"
+        "Global - DNS 1",
+        "Global - DNS 2",
+        "Global - DNS 3",
+        "Global - DNS 4",
+        "Global - DNS 5",
+        "Global - DNS 6",
+        "Global - DNS 7",
+        "Global - DNS 8",
+        "Global - DNS 9",
+        "Global - DNS 10",
+        "Global - DNS 11",
+        "Global - DNS 12",
+        "Global - DNS 13",
+        "Global - DNS 14",
+        "Global - DNS 15",
+        "Global - DNS 16",
+        "Global - DNS 17",
+        "Global - DNS 18",
+        "Global - DNS 19",
+        "Global - DNS 20",
+        "Global - DNS 21",
+        "Global - DNS 22",
+        "Global - DNS 23",
+        "Global - DNS 24",
+        "Global - DNS 25",
+        "Global - DNS 26",
+        "Global - DNS 27",
+        "Global - DNS 28",
+        "Global - DNS 29",
+        "Global - DNS 30",
+        "Global - DNS 31",
+        "Global - DNS 32",
+        "Global - DNS 33",
+        "Global - DNS 34",
+        "Global - DNS 35",
+        "Global - DNS 36",
+        "Global - DNS 37",
+        "Global - DNS 38",
+        "Global - DNS 39"
       ]
     },
     {
       "name": "HK",
       "providers": [
-        "HK"
+        "HK - DNS 1",
+        "HK - DNS 2"
       ]
     },
     {
       "name": "ID",
       "providers": [
-        "ID"
+        "ID - DNS 1",
+        "ID - DNS 2",
+        "ID - DNS 3"
       ]
     },
     {
       "name": "IR",
       "providers": [
-        "IR"
+        "IR - DNS 1",
+        "IR - DNS 2",
+        "IR - DNS 3",
+        "IR - DNS 4",
+        "IR - DNS 5",
+        "IR - DNS 6",
+        "IR - DNS 7",
+        "IR - DNS 8",
+        "IR - DNS 9",
+        "IR - DNS 10",
+        "IR - DNS 11",
+        "IR - DNS 12",
+        "IR - DNS 13",
+        "IR - DNS 14",
+        "IR - DNS 15",
+        "IR - DNS 16",
+        "IR - DNS 17",
+        "IR - DNS 18",
+        "IR - DNS 19",
+        "IR - DNS 20",
+        "IR - DNS 21",
+        "IR - DNS 22",
+        "IR - DNS 23",
+        "IR - DNS 24",
+        "IR - DNS 25",
+        "IR - DNS 26",
+        "IR - DNS 27",
+        "IR - DNS 28",
+        "IR - DNS 29",
+        "IR - DNS 30",
+        "IR - DNS 31",
+        "IR - DNS 32",
+        "IR - DNS 33",
+        "IR - DNS 34",
+        "IR - DNS 35",
+        "IR - DNS 36",
+        "IR - DNS 37",
+        "IR - DNS 38",
+        "IR - DNS 39",
+        "IR - DNS 40",
+        "IR - DNS 41",
+        "IR - DNS 42",
+        "IR - DNS 43",
+        "IR - DNS 44",
+        "IR - DNS 45",
+        "IR - DNS 46",
+        "IR - DNS 47",
+        "IR - DNS 48",
+        "IR - DNS 49",
+        "IR - DNS 50",
+        "IR - DNS 51",
+        "IR - DNS 52",
+        "IR - DNS 53",
+        "IR - DNS 54",
+        "IR - DNS 55",
+        "IR - DNS 56",
+        "IR - DNS 57",
+        "IR - DNS 58",
+        "IR - DNS 59",
+        "IR - DNS 60",
+        "IR - DNS 61",
+        "IR - DNS 62",
+        "IR - DNS 63",
+        "IR - DNS 64",
+        "IR - DNS 65",
+        "IR - DNS 66",
+        "IR - DNS 67",
+        "IR - DNS 68",
+        "IR - DNS 69",
+        "IR - DNS 70",
+        "IR - DNS 71",
+        "IR - DNS 72",
+        "IR - DNS 73",
+        "IR - DNS 74",
+        "IR - DNS 75",
+        "IR - DNS 76",
+        "IR - DNS 77",
+        "IR - DNS 78",
+        "IR - DNS 79",
+        "IR - DNS 80",
+        "IR - DNS 81",
+        "IR - DNS 82",
+        "IR - DNS 83",
+        "IR - DNS 84",
+        "IR - DNS 85",
+        "IR - DNS 86",
+        "IR - DNS 87",
+        "IR - DNS 88"
       ]
     },
     {
       "name": "JP",
       "providers": [
-        "JP"
+        "JP - DNS 1",
+        "JP - DNS 2",
+        "JP - DNS 3"
       ]
     },
     {
       "name": "KR",
       "providers": [
-        "KR"
+        "KR - DNS 1",
+        "KR - DNS 2"
       ]
     },
     {
@@ -111,13 +256,93 @@
     {
       "name": "RU",
       "providers": [
-        "RU"
+        "RU - DNS 1",
+        "RU - DNS 2",
+        "RU - DNS 3"
       ]
     },
     {
       "name": "Regional",
       "providers": [
-        "Regional"
+        "Regional - DNS 1",
+        "Regional - DNS 2",
+        "Regional - DNS 3",
+        "Regional - DNS 4",
+        "Regional - DNS 5",
+        "Regional - DNS 6",
+        "Regional - DNS 7",
+        "Regional - DNS 8",
+        "Regional - DNS 9",
+        "Regional - DNS 10",
+        "Regional - DNS 11",
+        "Regional - DNS 12",
+        "Regional - DNS 13",
+        "Regional - DNS 14",
+        "Regional - DNS 15",
+        "Regional - DNS 16",
+        "Regional - DNS 17",
+        "Regional - DNS 18",
+        "Regional - DNS 19",
+        "Regional - DNS 20",
+        "Regional - DNS 21",
+        "Regional - DNS 22",
+        "Regional - DNS 23",
+        "Regional - DNS 24",
+        "Regional - DNS 25",
+        "Regional - DNS 26",
+        "Regional - DNS 27",
+        "Regional - DNS 28",
+        "Regional - DNS 29",
+        "Regional - DNS 30",
+        "Regional - DNS 31",
+        "Regional - DNS 32",
+        "Regional - DNS 33",
+        "Regional - DNS 34",
+        "Regional - DNS 35",
+        "Regional - DNS 36",
+        "Regional - DNS 37",
+        "Regional - DNS 38",
+        "Regional - DNS 39",
+        "Regional - DNS 40",
+        "Regional - DNS 41",
+        "Regional - DNS 42",
+        "Regional - DNS 43",
+        "Regional - DNS 44",
+        "Regional - DNS 45",
+        "Regional - DNS 46",
+        "Regional - DNS 47",
+        "Regional - DNS 48",
+        "Regional - DNS 49",
+        "Regional - DNS 50",
+        "Regional - DNS 51",
+        "Regional - DNS 52",
+        "Regional - DNS 53",
+        "Regional - DNS 54",
+        "Regional - DNS 55",
+        "Regional - DNS 56",
+        "Regional - DNS 57",
+        "Regional - DNS 58",
+        "Regional - DNS 59",
+        "Regional - DNS 60",
+        "Regional - DNS 61",
+        "Regional - DNS 62",
+        "Regional - DNS 63",
+        "Regional - DNS 64",
+        "Regional - DNS 65",
+        "Regional - DNS 66",
+        "Regional - DNS 67",
+        "Regional - DNS 68",
+        "Regional - DNS 69",
+        "Regional - DNS 70",
+        "Regional - DNS 71",
+        "Regional - DNS 72",
+        "Regional - DNS 73",
+        "Regional - DNS 74",
+        "Regional - DNS 75",
+        "Regional - DNS 76",
+        "Regional - DNS 77",
+        "Regional - DNS 78",
+        "Regional - DNS 79"
       ]
     }
   ],
@@ -323,361 +548,1231 @@
       ]
     },
     {
-      "name": "CA - DNS",
+      "name": "CA - DNS 1",
       "location": "CA",
       "servers": [
         "149.112.121.10",
-        "149.112.121.20",
+        "149.112.121.20"
+      ]
+    },
+    {
+      "name": "CA - DNS 2",
+      "location": "CA",
+      "servers": [
         "149.112.121.30",
-        "149.112.122.10",
+        "149.112.122.10"
+      ]
+    },
+    {
+      "name": "CA - DNS 3",
+      "location": "CA",
+      "servers": [
         "149.112.122.20",
         "149.112.122.30"
       ]
     },
     {
-      "name": "CN - DNS",
+      "name": "CN - DNS 1",
       "location": "CN",
       "servers": [
         "1.2.4.8",
-        "101.226.4.6",
+        "101.226.4.6"
+      ]
+    },
+    {
+      "name": "CN - DNS 2",
+      "location": "CN",
+      "servers": [
         "114.114.114.114",
-        "114.114.115.115",
+        "114.114.115.115"
+      ]
+    },
+    {
+      "name": "CN - DNS 3",
+      "location": "CN",
+      "servers": [
         "117.50.11.11",
-        "117.50.22.22",
+        "117.50.22.22"
+      ]
+    },
+    {
+      "name": "CN - DNS 4",
+      "location": "CN",
+      "servers": [
         "119.29.29.29",
-        "180.76.76.76",
+        "180.76.76.76"
+      ]
+    },
+    {
+      "name": "CN - DNS 5",
+      "location": "CN",
+      "servers": [
         "182.254.116.116",
-        "210.2.4.8",
+        "210.2.4.8"
+      ]
+    },
+    {
+      "name": "CN - DNS 6",
+      "location": "CN",
+      "servers": [
         "218.30.19.40",
-        "223.5.5.5",
+        "223.5.5.5"
+      ]
+    },
+    {
+      "name": "CN - DNS 7",
+      "location": "CN",
+      "servers": [
         "223.6.6.6"
       ]
     },
     {
-      "name": "EU - DNS",
+      "name": "EU - DNS 1",
       "location": "EU",
       "servers": [
         "5.1.66.255",
-        "37.235.1.174",
+        "37.235.1.174"
+      ]
+    },
+    {
+      "name": "EU - DNS 2",
+      "location": "EU",
+      "servers": [
         "37.235.1.177",
-        "84.200.69.80",
+        "84.200.69.80"
+      ]
+    },
+    {
+      "name": "EU - DNS 3",
+      "location": "EU",
+      "servers": [
         "84.200.70.40",
-        "89.233.43.71",
+        "89.233.43.71"
+      ]
+    },
+    {
+      "name": "EU - DNS 4",
+      "location": "EU",
+      "servers": [
         "91.239.100.100",
-        "185.43.135.1",
+        "185.43.135.1"
+      ]
+    },
+    {
+      "name": "EU - DNS 5",
+      "location": "EU",
+      "servers": [
         "185.95.218.42",
-        "185.150.99.255",
+        "185.150.99.255"
+      ]
+    },
+    {
+      "name": "EU - DNS 6",
+      "location": "EU",
+      "servers": [
         "193.17.47.1",
-        "194.242.2.2",
+        "194.242.2.2"
+      ]
+    },
+    {
+      "name": "EU - DNS 7",
+      "location": "EU",
+      "servers": [
         "194.242.2.3",
         "194.242.2.4"
       ]
     },
     {
-      "name": "Global - DNS",
+      "name": "Global - DNS 1",
       "location": "Global",
       "servers": [
         "1.0.0.1",
-        "1.0.0.2",
+        "1.0.0.2"
+      ]
+    },
+    {
+      "name": "Global - DNS 2",
+      "location": "Global",
+      "servers": [
         "1.0.0.3",
-        "1.0.0.4",
+        "1.0.0.4"
+      ]
+    },
+    {
+      "name": "Global - DNS 3",
+      "location": "Global",
+      "servers": [
         "1.0.0.5",
-        "1.1.1.1",
+        "1.1.1.1"
+      ]
+    },
+    {
+      "name": "Global - DNS 4",
+      "location": "Global",
+      "servers": [
         "1.1.1.2",
-        "1.1.1.3",
+        "1.1.1.3"
+      ]
+    },
+    {
+      "name": "Global - DNS 5",
+      "location": "Global",
+      "servers": [
         "1.1.1.4",
-        "1.1.1.5",
+        "1.1.1.5"
+      ]
+    },
+    {
+      "name": "Global - DNS 6",
+      "location": "Global",
+      "servers": [
         "4.2.2.1",
-        "4.2.2.2",
+        "4.2.2.2"
+      ]
+    },
+    {
+      "name": "Global - DNS 7",
+      "location": "Global",
+      "servers": [
         "4.2.2.3",
-        "4.2.2.4",
+        "4.2.2.4"
+      ]
+    },
+    {
+      "name": "Global - DNS 8",
+      "location": "Global",
+      "servers": [
         "4.2.2.5",
-        "4.2.2.6",
+        "4.2.2.6"
+      ]
+    },
+    {
+      "name": "Global - DNS 9",
+      "location": "Global",
+      "servers": [
         "8.8.4.4",
-        "8.8.8.8",
+        "8.8.8.8"
+      ]
+    },
+    {
+      "name": "Global - DNS 10",
+      "location": "Global",
+      "servers": [
         "8.20.247.10",
-        "8.20.247.20",
+        "8.20.247.20"
+      ]
+    },
+    {
+      "name": "Global - DNS 11",
+      "location": "Global",
+      "servers": [
         "8.26.56.10",
-        "8.26.56.26",
+        "8.26.56.26"
+      ]
+    },
+    {
+      "name": "Global - DNS 12",
+      "location": "Global",
+      "servers": [
         "9.9.9.9",
-        "9.9.9.10",
+        "9.9.9.10"
+      ]
+    },
+    {
+      "name": "Global - DNS 13",
+      "location": "Global",
+      "servers": [
         "9.9.9.11",
-        "9.9.9.12",
+        "9.9.9.12"
+      ]
+    },
+    {
+      "name": "Global - DNS 14",
+      "location": "Global",
+      "servers": [
         "45.90.28.0",
-        "45.90.30.0",
+        "45.90.30.0"
+      ]
+    },
+    {
+      "name": "Global - DNS 15",
+      "location": "Global",
+      "servers": [
         "64.6.64.6",
-        "64.6.65.6",
+        "64.6.65.6"
+      ]
+    },
+    {
+      "name": "Global - DNS 16",
+      "location": "Global",
+      "servers": [
         "76.76.2.0",
-        "76.76.2.1",
+        "76.76.2.1"
+      ]
+    },
+    {
+      "name": "Global - DNS 17",
+      "location": "Global",
+      "servers": [
         "76.76.2.2",
-        "76.76.2.3",
+        "76.76.2.3"
+      ]
+    },
+    {
+      "name": "Global - DNS 18",
+      "location": "Global",
+      "servers": [
         "76.76.2.4",
-        "76.76.2.5",
+        "76.76.2.5"
+      ]
+    },
+    {
+      "name": "Global - DNS 19",
+      "location": "Global",
+      "servers": [
         "76.76.10.0",
-        "76.76.10.1",
+        "76.76.10.1"
+      ]
+    },
+    {
+      "name": "Global - DNS 20",
+      "location": "Global",
+      "servers": [
         "76.76.10.2",
-        "76.76.10.3",
+        "76.76.10.3"
+      ]
+    },
+    {
+      "name": "Global - DNS 21",
+      "location": "Global",
+      "servers": [
         "76.76.10.4",
-        "76.76.10.5",
+        "76.76.10.5"
+      ]
+    },
+    {
+      "name": "Global - DNS 22",
+      "location": "Global",
+      "servers": [
         "80.80.80.80",
-        "80.80.81.81",
+        "80.80.81.81"
+      ]
+    },
+    {
+      "name": "Global - DNS 23",
+      "location": "Global",
+      "servers": [
         "94.140.14.14",
-        "94.140.14.15",
+        "94.140.14.15"
+      ]
+    },
+    {
+      "name": "Global - DNS 24",
+      "location": "Global",
+      "servers": [
         "94.140.14.140",
-        "94.140.14.141",
+        "94.140.14.141"
+      ]
+    },
+    {
+      "name": "Global - DNS 25",
+      "location": "Global",
+      "servers": [
         "94.140.15.15",
-        "94.140.15.16",
+        "94.140.15.16"
+      ]
+    },
+    {
+      "name": "Global - DNS 26",
+      "location": "Global",
+      "servers": [
         "94.140.15.140",
-        "94.140.15.141",
+        "94.140.15.141"
+      ]
+    },
+    {
+      "name": "Global - DNS 27",
+      "location": "Global",
+      "servers": [
         "103.86.96.100",
-        "103.86.99.100",
+        "103.86.99.100"
+      ]
+    },
+    {
+      "name": "Global - DNS 28",
+      "location": "Global",
+      "servers": [
         "149.112.112.10",
-        "149.112.112.11",
+        "149.112.112.11"
+      ]
+    },
+    {
+      "name": "Global - DNS 29",
+      "location": "Global",
+      "servers": [
         "149.112.112.12",
-        "149.112.112.112",
+        "149.112.112.112"
+      ]
+    },
+    {
+      "name": "Global - DNS 30",
+      "location": "Global",
+      "servers": [
         "156.154.70.1",
-        "156.154.70.2",
+        "156.154.70.2"
+      ]
+    },
+    {
+      "name": "Global - DNS 31",
+      "location": "Global",
+      "servers": [
         "156.154.71.1",
-        "156.154.71.2",
+        "156.154.71.2"
+      ]
+    },
+    {
+      "name": "Global - DNS 32",
+      "location": "Global",
+      "servers": [
         "185.184.185.185",
-        "185.222.222.222",
+        "185.222.222.222"
+      ]
+    },
+    {
+      "name": "Global - DNS 33",
+      "location": "Global",
+      "servers": [
         "185.228.168.9",
-        "185.228.168.10",
+        "185.228.168.10"
+      ]
+    },
+    {
+      "name": "Global - DNS 34",
+      "location": "Global",
+      "servers": [
         "185.228.169.9",
-        "185.228.169.11",
+        "185.228.169.11"
+      ]
+    },
+    {
+      "name": "Global - DNS 35",
+      "location": "Global",
+      "servers": [
         "195.46.39.39",
-        "195.46.39.40",
+        "195.46.39.40"
+      ]
+    },
+    {
+      "name": "Global - DNS 36",
+      "location": "Global",
+      "servers": [
         "199.85.126.10",
-        "199.85.127.10",
+        "199.85.127.10"
+      ]
+    },
+    {
+      "name": "Global - DNS 37",
+      "location": "Global",
+      "servers": [
         "208.67.220.123",
-        "208.67.220.220",
+        "208.67.220.220"
+      ]
+    },
+    {
+      "name": "Global - DNS 38",
+      "location": "Global",
+      "servers": [
         "208.67.220.222",
-        "208.67.222.123",
+        "208.67.222.123"
+      ]
+    },
+    {
+      "name": "Global - DNS 39",
+      "location": "Global",
+      "servers": [
         "208.67.222.220",
         "208.67.222.222"
       ]
     },
     {
-      "name": "HK - DNS",
+      "name": "HK - DNS 1",
       "location": "HK",
       "servers": [
         "202.14.67.4",
-        "202.14.67.14",
+        "202.14.67.14"
+      ]
+    },
+    {
+      "name": "HK - DNS 2",
+      "location": "HK",
+      "servers": [
         "203.80.96.9",
         "203.80.96.10"
       ]
     },
     {
-      "name": "ID - DNS",
+      "name": "ID - DNS 1",
       "location": "ID",
       "servers": [
         "36.86.63.18",
-        "36.86.63.19",
+        "36.86.63.19"
+      ]
+    },
+    {
+      "name": "ID - DNS 2",
+      "location": "ID",
+      "servers": [
         "103.2.57.5",
-        "103.2.57.6",
+        "103.2.57.6"
+      ]
+    },
+    {
+      "name": "ID - DNS 3",
+      "location": "ID",
+      "servers": [
         "202.43.64.34",
         "202.43.64.35"
       ]
     },
     {
-      "name": "IR - DNS",
+      "name": "IR - DNS 1",
       "location": "IR",
       "servers": [
         "5.202.100.100",
-        "5.202.100.101",
+        "5.202.100.101"
+      ]
+    },
+    {
+      "name": "IR - DNS 2",
+      "location": "IR",
+      "servers": [
         "10.10.34.1",
-        "10.10.34.2",
+        "10.10.34.2"
+      ]
+    },
+    {
+      "name": "IR - DNS 3",
+      "location": "IR",
+      "servers": [
         "10.10.34.3",
-        "10.10.34.4",
+        "10.10.34.4"
+      ]
+    },
+    {
+      "name": "IR - DNS 4",
+      "location": "IR",
+      "servers": [
         "10.10.34.5",
-        "10.10.34.6",
+        "10.10.34.6"
+      ]
+    },
+    {
+      "name": "IR - DNS 5",
+      "location": "IR",
+      "servers": [
         "10.10.34.7",
-        "10.10.34.8",
+        "10.10.34.8"
+      ]
+    },
+    {
+      "name": "IR - DNS 6",
+      "location": "IR",
+      "servers": [
         "10.10.34.9",
-        "10.10.34.10",
+        "10.10.34.10"
+      ]
+    },
+    {
+      "name": "IR - DNS 7",
+      "location": "IR",
+      "servers": [
         "10.10.34.11",
-        "10.10.34.12",
+        "10.10.34.12"
+      ]
+    },
+    {
+      "name": "IR - DNS 8",
+      "location": "IR",
+      "servers": [
         "10.10.34.13",
-        "10.10.34.14",
+        "10.10.34.14"
+      ]
+    },
+    {
+      "name": "IR - DNS 9",
+      "location": "IR",
+      "servers": [
         "10.10.34.15",
-        "10.10.34.16",
+        "10.10.34.16"
+      ]
+    },
+    {
+      "name": "IR - DNS 10",
+      "location": "IR",
+      "servers": [
         "10.10.34.17",
-        "10.10.34.18",
+        "10.10.34.18"
+      ]
+    },
+    {
+      "name": "IR - DNS 11",
+      "location": "IR",
+      "servers": [
         "10.10.34.19",
-        "10.10.34.20",
+        "10.10.34.20"
+      ]
+    },
+    {
+      "name": "IR - DNS 12",
+      "location": "IR",
+      "servers": [
         "10.10.34.21",
-        "10.10.34.22",
+        "10.10.34.22"
+      ]
+    },
+    {
+      "name": "IR - DNS 13",
+      "location": "IR",
+      "servers": [
         "10.10.34.23",
-        "10.10.34.24",
+        "10.10.34.24"
+      ]
+    },
+    {
+      "name": "IR - DNS 14",
+      "location": "IR",
+      "servers": [
         "10.10.34.25",
-        "10.10.34.26",
+        "10.10.34.26"
+      ]
+    },
+    {
+      "name": "IR - DNS 15",
+      "location": "IR",
+      "servers": [
         "10.10.34.35",
-        "10.10.34.36",
+        "10.10.34.36"
+      ]
+    },
+    {
+      "name": "IR - DNS 16",
+      "location": "IR",
+      "servers": [
         "10.202.10.1",
-        "10.202.10.2",
+        "10.202.10.2"
+      ]
+    },
+    {
+      "name": "IR - DNS 17",
+      "location": "IR",
+      "servers": [
         "10.202.10.3",
-        "10.202.10.4",
+        "10.202.10.4"
+      ]
+    },
+    {
+      "name": "IR - DNS 18",
+      "location": "IR",
+      "servers": [
         "10.202.10.5",
-        "10.202.10.6",
+        "10.202.10.6"
+      ]
+    },
+    {
+      "name": "IR - DNS 19",
+      "location": "IR",
+      "servers": [
         "10.202.10.7",
-        "10.202.10.8",
+        "10.202.10.8"
+      ]
+    },
+    {
+      "name": "IR - DNS 20",
+      "location": "IR",
+      "servers": [
         "10.202.10.9",
-        "10.202.10.10",
+        "10.202.10.10"
+      ]
+    },
+    {
+      "name": "IR - DNS 21",
+      "location": "IR",
+      "servers": [
         "10.202.10.11",
-        "10.202.10.12",
+        "10.202.10.12"
+      ]
+    },
+    {
+      "name": "IR - DNS 22",
+      "location": "IR",
+      "servers": [
         "10.202.10.13",
-        "10.202.10.14",
+        "10.202.10.14"
+      ]
+    },
+    {
+      "name": "IR - DNS 23",
+      "location": "IR",
+      "servers": [
         "10.202.10.15",
-        "10.202.10.16",
+        "10.202.10.16"
+      ]
+    },
+    {
+      "name": "IR - DNS 24",
+      "location": "IR",
+      "servers": [
         "10.202.10.17",
-        "10.202.10.18",
+        "10.202.10.18"
+      ]
+    },
+    {
+      "name": "IR - DNS 25",
+      "location": "IR",
+      "servers": [
         "10.202.10.19",
-        "10.202.10.20",
+        "10.202.10.20"
+      ]
+    },
+    {
+      "name": "IR - DNS 26",
+      "location": "IR",
+      "servers": [
         "10.202.10.21",
-        "10.202.10.22",
+        "10.202.10.22"
+      ]
+    },
+    {
+      "name": "IR - DNS 27",
+      "location": "IR",
+      "servers": [
         "10.202.10.23",
-        "10.202.10.24",
+        "10.202.10.24"
+      ]
+    },
+    {
+      "name": "IR - DNS 28",
+      "location": "IR",
+      "servers": [
         "10.202.10.25",
-        "10.202.10.26",
+        "10.202.10.26"
+      ]
+    },
+    {
+      "name": "IR - DNS 29",
+      "location": "IR",
+      "servers": [
         "10.202.10.27",
-        "10.202.10.28",
+        "10.202.10.28"
+      ]
+    },
+    {
+      "name": "IR - DNS 30",
+      "location": "IR",
+      "servers": [
         "10.202.10.29",
-        "10.202.10.30",
+        "10.202.10.30"
+      ]
+    },
+    {
+      "name": "IR - DNS 31",
+      "location": "IR",
+      "servers": [
         "10.202.10.31",
-        "10.202.10.32",
+        "10.202.10.32"
+      ]
+    },
+    {
+      "name": "IR - DNS 32",
+      "location": "IR",
+      "servers": [
         "10.202.10.33",
-        "10.202.10.34",
+        "10.202.10.34"
+      ]
+    },
+    {
+      "name": "IR - DNS 33",
+      "location": "IR",
+      "servers": [
         "10.202.10.35",
-        "10.202.10.36",
+        "10.202.10.36"
+      ]
+    },
+    {
+      "name": "IR - DNS 34",
+      "location": "IR",
+      "servers": [
         "10.202.10.37",
-        "10.202.10.38",
+        "10.202.10.38"
+      ]
+    },
+    {
+      "name": "IR - DNS 35",
+      "location": "IR",
+      "servers": [
         "10.202.10.39",
-        "10.202.10.40",
+        "10.202.10.40"
+      ]
+    },
+    {
+      "name": "IR - DNS 36",
+      "location": "IR",
+      "servers": [
         "10.202.10.41",
-        "10.202.10.42",
+        "10.202.10.42"
+      ]
+    },
+    {
+      "name": "IR - DNS 37",
+      "location": "IR",
+      "servers": [
         "10.202.10.43",
-        "10.202.10.44",
+        "10.202.10.44"
+      ]
+    },
+    {
+      "name": "IR - DNS 38",
+      "location": "IR",
+      "servers": [
         "10.202.10.45",
-        "10.202.10.46",
+        "10.202.10.46"
+      ]
+    },
+    {
+      "name": "IR - DNS 39",
+      "location": "IR",
+      "servers": [
         "10.202.10.47",
-        "10.202.10.48",
+        "10.202.10.48"
+      ]
+    },
+    {
+      "name": "IR - DNS 40",
+      "location": "IR",
+      "servers": [
         "10.202.10.49",
-        "10.202.10.100",
+        "10.202.10.100"
+      ]
+    },
+    {
+      "name": "IR - DNS 41",
+      "location": "IR",
+      "servers": [
         "10.202.10.101",
-        "10.202.10.102",
+        "10.202.10.102"
+      ]
+    },
+    {
+      "name": "IR - DNS 42",
+      "location": "IR",
+      "servers": [
         "10.202.10.103",
-        "10.202.10.104",
+        "10.202.10.104"
+      ]
+    },
+    {
+      "name": "IR - DNS 43",
+      "location": "IR",
+      "servers": [
         "10.202.10.105",
-        "10.202.10.106",
+        "10.202.10.106"
+      ]
+    },
+    {
+      "name": "IR - DNS 44",
+      "location": "IR",
+      "servers": [
         "10.202.10.107",
-        "10.202.10.108",
+        "10.202.10.108"
+      ]
+    },
+    {
+      "name": "IR - DNS 45",
+      "location": "IR",
+      "servers": [
         "10.202.10.109",
-        "10.202.10.110",
+        "10.202.10.110"
+      ]
+    },
+    {
+      "name": "IR - DNS 46",
+      "location": "IR",
+      "servers": [
         "10.202.10.111",
-        "10.202.10.112",
+        "10.202.10.112"
+      ]
+    },
+    {
+      "name": "IR - DNS 47",
+      "location": "IR",
+      "servers": [
         "10.202.10.113",
-        "10.202.10.114",
+        "10.202.10.114"
+      ]
+    },
+    {
+      "name": "IR - DNS 48",
+      "location": "IR",
+      "servers": [
         "10.202.10.115",
-        "10.202.10.116",
+        "10.202.10.116"
+      ]
+    },
+    {
+      "name": "IR - DNS 49",
+      "location": "IR",
+      "servers": [
         "10.202.10.117",
-        "10.202.10.118",
+        "10.202.10.118"
+      ]
+    },
+    {
+      "name": "IR - DNS 50",
+      "location": "IR",
+      "servers": [
         "10.202.10.119",
-        "10.202.10.120",
+        "10.202.10.120"
+      ]
+    },
+    {
+      "name": "IR - DNS 51",
+      "location": "IR",
+      "servers": [
         "10.202.10.121",
-        "10.202.10.122",
+        "10.202.10.122"
+      ]
+    },
+    {
+      "name": "IR - DNS 52",
+      "location": "IR",
+      "servers": [
         "10.202.10.123",
-        "10.202.10.124",
+        "10.202.10.124"
+      ]
+    },
+    {
+      "name": "IR - DNS 53",
+      "location": "IR",
+      "servers": [
         "10.202.10.125",
-        "10.202.10.126",
+        "10.202.10.126"
+      ]
+    },
+    {
+      "name": "IR - DNS 54",
+      "location": "IR",
+      "servers": [
         "10.202.10.127",
-        "10.202.10.128",
+        "10.202.10.128"
+      ]
+    },
+    {
+      "name": "IR - DNS 55",
+      "location": "IR",
+      "servers": [
         "10.202.10.129",
-        "10.202.10.130",
+        "10.202.10.130"
+      ]
+    },
+    {
+      "name": "IR - DNS 56",
+      "location": "IR",
+      "servers": [
         "10.202.10.131",
-        "10.202.10.132",
+        "10.202.10.132"
+      ]
+    },
+    {
+      "name": "IR - DNS 57",
+      "location": "IR",
+      "servers": [
         "10.202.10.133",
-        "10.202.10.134",
+        "10.202.10.134"
+      ]
+    },
+    {
+      "name": "IR - DNS 58",
+      "location": "IR",
+      "servers": [
         "10.202.10.135",
-        "10.202.10.136",
+        "10.202.10.136"
+      ]
+    },
+    {
+      "name": "IR - DNS 59",
+      "location": "IR",
+      "servers": [
         "10.202.10.137",
-        "10.202.10.138",
+        "10.202.10.138"
+      ]
+    },
+    {
+      "name": "IR - DNS 60",
+      "location": "IR",
+      "servers": [
         "10.202.10.139",
-        "10.202.10.140",
+        "10.202.10.140"
+      ]
+    },
+    {
+      "name": "IR - DNS 61",
+      "location": "IR",
+      "servers": [
         "10.202.10.141",
-        "10.202.10.142",
+        "10.202.10.142"
+      ]
+    },
+    {
+      "name": "IR - DNS 62",
+      "location": "IR",
+      "servers": [
         "10.202.10.143",
-        "10.202.10.144",
+        "10.202.10.144"
+      ]
+    },
+    {
+      "name": "IR - DNS 63",
+      "location": "IR",
+      "servers": [
         "10.202.10.145",
-        "10.202.10.146",
+        "10.202.10.146"
+      ]
+    },
+    {
+      "name": "IR - DNS 64",
+      "location": "IR",
+      "servers": [
         "10.202.10.147",
-        "10.202.10.148",
+        "10.202.10.148"
+      ]
+    },
+    {
+      "name": "IR - DNS 65",
+      "location": "IR",
+      "servers": [
         "10.202.10.149",
-        "10.202.10.200",
+        "10.202.10.200"
+      ]
+    },
+    {
+      "name": "IR - DNS 66",
+      "location": "IR",
+      "servers": [
         "10.202.10.201",
-        "10.202.10.202",
+        "10.202.10.202"
+      ]
+    },
+    {
+      "name": "IR - DNS 67",
+      "location": "IR",
+      "servers": [
         "10.202.10.203",
-        "10.202.10.204",
+        "10.202.10.204"
+      ]
+    },
+    {
+      "name": "IR - DNS 68",
+      "location": "IR",
+      "servers": [
         "10.202.10.205",
-        "10.202.10.206",
+        "10.202.10.206"
+      ]
+    },
+    {
+      "name": "IR - DNS 69",
+      "location": "IR",
+      "servers": [
         "10.202.10.207",
-        "10.202.10.208",
+        "10.202.10.208"
+      ]
+    },
+    {
+      "name": "IR - DNS 70",
+      "location": "IR",
+      "servers": [
         "10.202.10.209",
-        "10.202.10.210",
+        "10.202.10.210"
+      ]
+    },
+    {
+      "name": "IR - DNS 71",
+      "location": "IR",
+      "servers": [
         "10.202.10.211",
-        "10.202.10.212",
+        "10.202.10.212"
+      ]
+    },
+    {
+      "name": "IR - DNS 72",
+      "location": "IR",
+      "servers": [
         "10.202.10.213",
-        "10.202.10.214",
+        "10.202.10.214"
+      ]
+    },
+    {
+      "name": "IR - DNS 73",
+      "location": "IR",
+      "servers": [
         "10.202.10.215",
-        "10.202.10.216",
+        "10.202.10.216"
+      ]
+    },
+    {
+      "name": "IR - DNS 74",
+      "location": "IR",
+      "servers": [
         "10.202.10.217",
-        "10.202.10.218",
+        "10.202.10.218"
+      ]
+    },
+    {
+      "name": "IR - DNS 75",
+      "location": "IR",
+      "servers": [
         "10.202.10.219",
-        "10.202.10.220",
+        "10.202.10.220"
+      ]
+    },
+    {
+      "name": "IR - DNS 76",
+      "location": "IR",
+      "servers": [
         "10.202.10.221",
-        "10.202.10.222",
+        "10.202.10.222"
+      ]
+    },
+    {
+      "name": "IR - DNS 77",
+      "location": "IR",
+      "servers": [
         "10.202.10.223",
-        "10.202.10.224",
+        "10.202.10.224"
+      ]
+    },
+    {
+      "name": "IR - DNS 78",
+      "location": "IR",
+      "servers": [
         "10.202.10.225",
-        "10.202.10.226",
+        "10.202.10.226"
+      ]
+    },
+    {
+      "name": "IR - DNS 79",
+      "location": "IR",
+      "servers": [
         "10.202.10.227",
-        "10.202.10.228",
+        "10.202.10.228"
+      ]
+    },
+    {
+      "name": "IR - DNS 80",
+      "location": "IR",
+      "servers": [
         "10.202.10.229",
-        "37.152.181.100",
+        "37.152.181.100"
+      ]
+    },
+    {
+      "name": "IR - DNS 81",
+      "location": "IR",
+      "servers": [
         "78.157.42.100",
-        "78.157.42.101",
+        "78.157.42.101"
+      ]
+    },
+    {
+      "name": "IR - DNS 82",
+      "location": "IR",
+      "servers": [
         "91.185.5.201",
-        "91.185.5.202",
+        "91.185.5.202"
+      ]
+    },
+    {
+      "name": "IR - DNS 83",
+      "location": "IR",
+      "servers": [
         "172.29.0.100",
-        "172.29.0.101",
+        "172.29.0.101"
+      ]
+    },
+    {
+      "name": "IR - DNS 84",
+      "location": "IR",
+      "servers": [
         "172.29.2.100",
-        "172.29.2.101",
+        "172.29.2.101"
+      ]
+    },
+    {
+      "name": "IR - DNS 85",
+      "location": "IR",
+      "servers": [
         "178.22.122.100",
-        "178.22.122.101",
+        "178.22.122.101"
+      ]
+    },
+    {
+      "name": "IR - DNS 86",
+      "location": "IR",
+      "servers": [
         "185.51.200.2",
-        "185.51.200.3",
+        "185.51.200.3"
+      ]
+    },
+    {
+      "name": "IR - DNS 87",
+      "location": "IR",
+      "servers": [
         "185.55.226.25",
-        "185.55.226.26",
+        "185.55.226.26"
+      ]
+    },
+    {
+      "name": "IR - DNS 88",
+      "location": "IR",
+      "servers": [
         "194.225.62.82",
         "194.225.62.83"
       ]
     },
     {
-      "name": "JP - DNS",
+      "name": "JP - DNS 1",
       "location": "JP",
       "servers": [
         "133.242.57.133",
-        "202.248.20.133",
+        "202.248.20.133"
+      ]
+    },
+    {
+      "name": "JP - DNS 2",
+      "location": "JP",
+      "servers": [
         "202.248.37.91",
-        "210.141.88.91",
+        "210.141.88.91"
+      ]
+    },
+    {
+      "name": "JP - DNS 3",
+      "location": "JP",
+      "servers": [
         "210.141.88.92"
       ]
     },
     {
-      "name": "KR - DNS",
+      "name": "KR - DNS 1",
       "location": "KR",
       "servers": [
         "168.126.63.1",
-        "168.126.63.2",
+        "168.126.63.2"
+      ]
+    },
+    {
+      "name": "KR - DNS 2",
+      "location": "KR",
+      "servers": [
         "210.220.163.82",
         "219.250.36.130"
       ]
@@ -691,177 +1786,657 @@
       ]
     },
     {
-      "name": "RU - DNS",
+      "name": "RU - DNS 1",
       "location": "RU",
       "servers": [
         "77.88.8.1",
-        "77.88.8.2",
+        "77.88.8.2"
+      ]
+    },
+    {
+      "name": "RU - DNS 2",
+      "location": "RU",
+      "servers": [
         "77.88.8.3",
-        "77.88.8.7",
+        "77.88.8.7"
+      ]
+    },
+    {
+      "name": "RU - DNS 3",
+      "location": "RU",
+      "servers": [
         "77.88.8.8",
         "77.88.8.88"
       ]
     },
     {
-      "name": "Regional - DNS",
+      "name": "Regional - DNS 1",
       "location": "Regional",
       "servers": [
         "12.121.116.101",
-        "12.121.117.101",
+        "12.121.117.101"
+      ]
+    },
+    {
+      "name": "Regional - DNS 2",
+      "location": "Regional",
+      "servers": [
         "24.113.32.9",
-        "24.113.32.10",
+        "24.113.32.10"
+      ]
+    },
+    {
+      "name": "Regional - DNS 3",
+      "location": "Regional",
+      "servers": [
         "41.222.36.10",
-        "41.222.36.11",
+        "41.222.36.11"
+      ]
+    },
+    {
+      "name": "Regional - DNS 4",
+      "location": "Regional",
+      "servers": [
         "45.90.28.167",
-        "45.90.30.167",
+        "45.90.30.167"
+      ]
+    },
+    {
+      "name": "Regional - DNS 5",
+      "location": "Regional",
+      "servers": [
         "49.0.0.10",
-        "49.0.0.11",
+        "49.0.0.11"
+      ]
+    },
+    {
+      "name": "Regional - DNS 6",
+      "location": "Regional",
+      "servers": [
         "61.8.0.113",
-        "61.8.0.114",
+        "61.8.0.114"
+      ]
+    },
+    {
+      "name": "Regional - DNS 7",
+      "location": "Regional",
+      "servers": [
         "62.140.239.1",
-        "62.140.239.2",
+        "62.140.239.2"
+      ]
+    },
+    {
+      "name": "Regional - DNS 8",
+      "location": "Regional",
+      "servers": [
         "68.87.64.146",
-        "68.87.85.98",
+        "68.87.85.98"
+      ]
+    },
+    {
+      "name": "Regional - DNS 9",
+      "location": "Regional",
+      "servers": [
         "68.94.156.1",
-        "68.94.157.1",
+        "68.94.157.1"
+      ]
+    },
+    {
+      "name": "Regional - DNS 10",
+      "location": "Regional",
+      "servers": [
         "71.242.0.1",
-        "71.242.0.2",
+        "71.242.0.2"
+      ]
+    },
+    {
+      "name": "Regional - DNS 11",
+      "location": "Regional",
+      "servers": [
         "75.75.75.75",
-        "75.75.76.76",
+        "75.75.76.76"
+      ]
+    },
+    {
+      "name": "Regional - DNS 12",
+      "location": "Regional",
+      "servers": [
         "80.67.169.12",
-        "80.67.169.40",
+        "80.67.169.40"
+      ]
+    },
+    {
+      "name": "Regional - DNS 13",
+      "location": "Regional",
+      "servers": [
         "80.67.188.188",
-        "81.169.163.106",
+        "81.169.163.106"
+      ]
+    },
+    {
+      "name": "Regional - DNS 14",
+      "location": "Regional",
+      "servers": [
         "81.169.163.107",
-        "85.17.131.1",
+        "85.17.131.1"
+      ]
+    },
+    {
+      "name": "Regional - DNS 15",
+      "location": "Regional",
+      "servers": [
         "85.17.131.2",
-        "87.118.100.175",
+        "87.118.100.175"
+      ]
+    },
+    {
+      "name": "Regional - DNS 16",
+      "location": "Regional",
+      "servers": [
         "87.118.109.2",
-        "128.2.1.10",
+        "128.2.1.10"
+      ]
+    },
+    {
+      "name": "Regional - DNS 17",
+      "location": "Regional",
+      "servers": [
         "128.2.1.11",
-        "146.182.11.10",
+        "146.182.11.10"
+      ]
+    },
+    {
+      "name": "Regional - DNS 18",
+      "location": "Regional",
+      "servers": [
         "146.182.11.11",
-        "148.233.151.160",
+        "148.233.151.160"
+      ]
+    },
+    {
+      "name": "Regional - DNS 19",
+      "location": "Regional",
+      "servers": [
         "148.233.151.161",
-        "156.154.70.5",
+        "156.154.70.5"
+      ]
+    },
+    {
+      "name": "Regional - DNS 20",
+      "location": "Regional",
+      "servers": [
         "156.154.70.6",
-        "156.154.71.5",
+        "156.154.71.5"
+      ]
+    },
+    {
+      "name": "Regional - DNS 21",
+      "location": "Regional",
+      "servers": [
         "156.154.71.6",
-        "180.241.111.180",
+        "180.241.111.180"
+      ]
+    },
+    {
+      "name": "Regional - DNS 22",
+      "location": "Regional",
+      "servers": [
         "180.241.111.181",
-        "185.185.185.185",
+        "185.185.185.185"
+      ]
+    },
+    {
+      "name": "Regional - DNS 23",
+      "location": "Regional",
+      "servers": [
         "190.0.34.36",
-        "190.0.34.37",
+        "190.0.34.37"
+      ]
+    },
+    {
+      "name": "Regional - DNS 24",
+      "location": "Regional",
+      "servers": [
         "193.85.192.10",
-        "193.85.192.11",
+        "193.85.192.11"
+      ]
+    },
+    {
+      "name": "Regional - DNS 25",
+      "location": "Regional",
+      "servers": [
         "193.110.145.50",
-        "193.110.145.51",
+        "193.110.145.51"
+      ]
+    },
+    {
+      "name": "Regional - DNS 26",
+      "location": "Regional",
+      "servers": [
         "193.226.16.10",
-        "193.226.16.11",
+        "193.226.16.11"
+      ]
+    },
+    {
+      "name": "Regional - DNS 27",
+      "location": "Regional",
+      "servers": [
         "193.255.144.10",
-        "193.255.144.11",
+        "193.255.144.11"
+      ]
+    },
+    {
+      "name": "Regional - DNS 28",
+      "location": "Regional",
+      "servers": [
         "194.170.1.6",
-        "194.170.1.7",
+        "194.170.1.7"
+      ]
+    },
+    {
+      "name": "Regional - DNS 29",
+      "location": "Regional",
+      "servers": [
         "194.177.40.100",
-        "194.177.40.101",
+        "194.177.40.101"
+      ]
+    },
+    {
+      "name": "Regional - DNS 30",
+      "location": "Regional",
+      "servers": [
         "194.204.152.34",
-        "194.204.152.35",
+        "194.204.152.35"
+      ]
+    },
+    {
+      "name": "Regional - DNS 31",
+      "location": "Regional",
+      "servers": [
         "195.2.64.10",
-        "195.2.64.11",
+        "195.2.64.11"
+      ]
+    },
+    {
+      "name": "Regional - DNS 32",
+      "location": "Regional",
+      "servers": [
         "195.34.32.10",
-        "195.34.32.11",
+        "195.34.32.11"
+      ]
+    },
+    {
+      "name": "Regional - DNS 33",
+      "location": "Regional",
+      "servers": [
         "195.56.64.10",
-        "195.56.64.11",
+        "195.56.64.11"
+      ]
+    },
+    {
+      "name": "Regional - DNS 34",
+      "location": "Regional",
+      "servers": [
         "195.113.16.10",
-        "195.113.16.11",
+        "195.113.16.11"
+      ]
+    },
+    {
+      "name": "Regional - DNS 35",
+      "location": "Regional",
+      "servers": [
         "195.170.0.1",
-        "195.170.0.2",
+        "195.170.0.2"
+      ]
+    },
+    {
+      "name": "Regional - DNS 36",
+      "location": "Regional",
+      "servers": [
         "195.175.39.40",
-        "195.175.39.41",
+        "195.175.39.41"
+      ]
+    },
+    {
+      "name": "Regional - DNS 37",
+      "location": "Regional",
+      "servers": [
         "195.243.214.4",
-        "195.243.214.5",
+        "195.243.214.5"
+      ]
+    },
+    {
+      "name": "Regional - DNS 38",
+      "location": "Regional",
+      "servers": [
         "196.25.1.1",
-        "196.25.1.9",
+        "196.25.1.9"
+      ]
+    },
+    {
+      "name": "Regional - DNS 39",
+      "location": "Regional",
+      "servers": [
         "198.6.1.1",
-        "198.6.1.2",
+        "198.6.1.2"
+      ]
+    },
+    {
+      "name": "Regional - DNS 40",
+      "location": "Regional",
+      "servers": [
         "199.85.126.20",
-        "199.85.127.20",
+        "199.85.127.20"
+      ]
+    },
+    {
+      "name": "Regional - DNS 41",
+      "location": "Regional",
+      "servers": [
         "200.7.96.1",
-        "200.7.96.2",
+        "200.7.96.2"
+      ]
+    },
+    {
+      "name": "Regional - DNS 42",
+      "location": "Regional",
+      "servers": [
         "200.11.48.11",
-        "200.11.48.12",
+        "200.11.48.12"
+      ]
+    },
+    {
+      "name": "Regional - DNS 43",
+      "location": "Regional",
+      "servers": [
         "200.45.191.35",
-        "200.45.191.36",
+        "200.45.191.36"
+      ]
+    },
+    {
+      "name": "Regional - DNS 44",
+      "location": "Regional",
+      "servers": [
         "200.160.0.10",
-        "200.160.0.11",
+        "200.160.0.11"
+      ]
+    },
+    {
+      "name": "Regional - DNS 45",
+      "location": "Regional",
+      "servers": [
         "201.55.48.20",
-        "201.55.48.21",
+        "201.55.48.21"
+      ]
+    },
+    {
+      "name": "Regional - DNS 46",
+      "location": "Regional",
+      "servers": [
         "201.144.3.140",
-        "201.144.3.141",
+        "201.144.3.141"
+      ]
+    },
+    {
+      "name": "Regional - DNS 47",
+      "location": "Regional",
+      "servers": [
         "202.4.168.18",
-        "202.4.168.19",
+        "202.4.168.19"
+      ]
+    },
+    {
+      "name": "Regional - DNS 48",
+      "location": "Regional",
+      "servers": [
         "202.45.84.58",
-        "202.45.84.59",
+        "202.45.84.59"
+      ]
+    },
+    {
+      "name": "Regional - DNS 49",
+      "location": "Regional",
+      "servers": [
         "202.46.34.50",
-        "202.46.34.51",
+        "202.46.34.51"
+      ]
+    },
+    {
+      "name": "Regional - DNS 50",
+      "location": "Regional",
+      "servers": [
         "202.46.177.150",
-        "202.46.177.151",
+        "202.46.177.151"
+      ]
+    },
+    {
+      "name": "Regional - DNS 51",
+      "location": "Regional",
+      "servers": [
         "202.60.192.20",
-        "202.60.192.21",
+        "202.60.192.21"
+      ]
+    },
+    {
+      "name": "Regional - DNS 52",
+      "location": "Regional",
+      "servers": [
         "202.83.20.101",
-        "202.83.20.102",
+        "202.83.20.102"
+      ]
+    },
+    {
+      "name": "Regional - DNS 53",
+      "location": "Regional",
+      "servers": [
         "202.129.206.200",
-        "202.129.206.201",
+        "202.129.206.201"
+      ]
+    },
+    {
+      "name": "Regional - DNS 54",
+      "location": "Regional",
+      "servers": [
         "202.138.16.1",
-        "202.138.16.2",
+        "202.138.16.2"
+      ]
+    },
+    {
+      "name": "Regional - DNS 55",
+      "location": "Regional",
+      "servers": [
         "202.138.120.60",
-        "202.138.120.61",
+        "202.138.120.61"
+      ]
+    },
+    {
+      "name": "Regional - DNS 56",
+      "location": "Regional",
+      "servers": [
         "202.158.0.1",
-        "202.158.0.2",
+        "202.158.0.2"
+      ]
+    },
+    {
+      "name": "Regional - DNS 57",
+      "location": "Regional",
+      "servers": [
         "203.12.160.35",
-        "203.12.160.36",
+        "203.12.160.36"
+      ]
+    },
+    {
+      "name": "Regional - DNS 58",
+      "location": "Regional",
+      "servers": [
         "203.99.62.10",
-        "203.99.62.11",
+        "203.99.62.11"
+      ]
+    },
+    {
+      "name": "Regional - DNS 59",
+      "location": "Regional",
+      "servers": [
         "203.112.2.4",
-        "203.112.2.5",
+        "203.112.2.5"
+      ]
+    },
+    {
+      "name": "Regional - DNS 60",
+      "location": "Regional",
+      "servers": [
         "203.115.0.50",
-        "203.115.0.51",
+        "203.115.0.51"
+      ]
+    },
+    {
+      "name": "Regional - DNS 61",
+      "location": "Regional",
+      "servers": [
         "203.116.1.78",
-        "203.116.1.79",
+        "203.116.1.79"
+      ]
+    },
+    {
+      "name": "Regional - DNS 62",
+      "location": "Regional",
+      "servers": [
         "203.144.207.49",
-        "203.144.207.50",
+        "203.144.207.50"
+      ]
+    },
+    {
+      "name": "Regional - DNS 63",
+      "location": "Regional",
+      "servers": [
         "203.189.88.10",
-        "203.189.88.11",
+        "203.189.88.11"
+      ]
+    },
+    {
+      "name": "Regional - DNS 64",
+      "location": "Regional",
+      "servers": [
         "205.171.2.25",
-        "205.171.3.25",
+        "205.171.3.25"
+      ]
+    },
+    {
+      "name": "Regional - DNS 65",
+      "location": "Regional",
+      "servers": [
         "209.18.47.61",
-        "209.18.47.62",
+        "209.18.47.62"
+      ]
+    },
+    {
+      "name": "Regional - DNS 66",
+      "location": "Regional",
+      "servers": [
         "210.86.128.10",
-        "210.86.128.11",
+        "210.86.128.11"
+      ]
+    },
+    {
+      "name": "Regional - DNS 67",
+      "location": "Regional",
+      "servers": [
         "210.87.250.10",
-        "210.87.250.11",
+        "210.87.250.11"
+      ]
+    },
+    {
+      "name": "Regional - DNS 68",
+      "location": "Regional",
+      "servers": [
         "210.245.0.1",
-        "210.245.0.2",
+        "210.245.0.2"
+      ]
+    },
+    {
+      "name": "Regional - DNS 69",
+      "location": "Regional",
+      "servers": [
         "212.24.128.10",
-        "212.24.128.11",
+        "212.24.128.11"
+      ]
+    },
+    {
+      "name": "Regional - DNS 70",
+      "location": "Regional",
+      "servers": [
         "212.77.192.35",
-        "212.77.192.36",
+        "212.77.192.36"
+      ]
+    },
+    {
+      "name": "Regional - DNS 71",
+      "location": "Regional",
+      "servers": [
         "212.98.40.65",
-        "212.98.40.66",
+        "212.98.40.66"
+      ]
+    },
+    {
+      "name": "Regional - DNS 72",
+      "location": "Regional",
+      "servers": [
         "212.114.40.10",
-        "212.114.40.11",
+        "212.114.40.11"
+      ]
+    },
+    {
+      "name": "Regional - DNS 73",
+      "location": "Regional",
+      "servers": [
         "212.156.0.10",
-        "212.156.0.11",
+        "212.156.0.11"
+      ]
+    },
+    {
+      "name": "Regional - DNS 74",
+      "location": "Regional",
+      "servers": [
         "212.174.10.10",
-        "212.174.10.11",
+        "212.174.10.11"
+      ]
+    },
+    {
+      "name": "Regional - DNS 75",
+      "location": "Regional",
+      "servers": [
         "213.42.20.20",
-        "213.42.20.21",
+        "213.42.20.21"
+      ]
+    },
+    {
+      "name": "Regional - DNS 76",
+      "location": "Regional",
+      "servers": [
         "213.234.16.5",
-        "213.234.16.6",
+        "213.234.16.6"
+      ]
+    },
+    {
+      "name": "Regional - DNS 77",
+      "location": "Regional",
+      "servers": [
         "216.68.4.10",
-        "216.68.5.10",
+        "216.68.5.10"
+      ]
+    },
+    {
+      "name": "Regional - DNS 78",
+      "location": "Regional",
+      "servers": [
         "216.165.128.10",
-        "216.165.128.11",
+        "216.165.128.11"
+      ]
+    },
+    {
+      "name": "Regional - DNS 79",
+      "location": "Regional",
+      "servers": [
         "217.0.43.65"
       ]
     }
