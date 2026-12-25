@@ -12,23 +12,22 @@ private const val SPEED_UA = "EzzGameBOOST"
 
 // Packet loss: small UDP DNS probes sent through the tunnel; an unanswered probe counts as lost.
 // Returns Pair(loss percent, average ping in ms or -1).
-internal fun MainActivity.wgMeasureLoss(count: Int = 20): Pair<Int, Int> {
+internal fun MainActivity.wgMeasureLoss(count: Int = 20): Triple<Int, Int, Int> {
     val hosts = listOf("1.1.1.1", "8.8.8.8")
-    var ok = 0
-    var sum = 0
+    val samples = ArrayList<Int>()
     for (i in 0 until count) {
         val ms = dnsPingMs(hosts[i % 2], 700)
-        if (ms >= 0) {
-            ok++
-            sum += ms
-        }
+        if (ms >= 0) samples.add(ms)
         try {
             Thread.sleep(60)
         } catch (_: Throwable) {
         }
     }
-    val loss = (count - ok) * 100 / count
-    return Pair(loss, if (ok > 0) sum / ok else -1)
+    val loss = (count - samples.size) * 100 / count
+    val avg = if (samples.isNotEmpty()) samples.average().toInt() else -1
+    val deltas = samples.zipWithNext { a, b -> kotlin.math.abs(b - a) }
+    val jitter = if (deltas.isNotEmpty()) deltas.average().toInt() else -1
+    return Triple(loss, avg, jitter)
 }
 
 // Download speed in Mbit/s (-1 when it could not be measured). Reads for at most ~7 seconds.
@@ -128,7 +127,7 @@ internal fun wgMeasureUpMbps(): Double {
 
 // Multi-line report shown under the server in the Pro screen.
 internal fun MainActivity.wgSpeedReport(): String {
-    val (loss, avg) = wgMeasureLoss()
+    val (loss, avg, jitter) = wgMeasureLoss()
     val down = wgMeasureDownMbps()
     val up = wgMeasureUpMbps()
     fun f(v: Double) = if (v < 0) "—" else String.format(Locale.US, "%.1f Mbps", v)
