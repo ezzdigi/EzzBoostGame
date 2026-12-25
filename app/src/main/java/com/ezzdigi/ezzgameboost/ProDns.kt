@@ -535,6 +535,65 @@ private fun MainActivity.proOperatorLabel(): String {
     }
 }
 
+// Looks up the public IP's ISP on the physical network (no phone-state permission required).
+// The lookup provider receives the public IP; the result is cached to avoid repeated requests.
+@Volatile
+private var proOperatorLookupBusy = false
+
+private fun MainActivity.proLookupOperator(): String? {
+    val net = proPhysicalNetwork() ?: return null
+    var holder: java.net.HttpURLConnection? = null
+    return try {
+        val conn = net.openConnection(java.net.URL("https://ipwho.is/")) as java.net.HttpURLConnection
+        holder = conn
+        conn.connectTimeout = 5000
+        conn.readTimeout = 5000
+        conn.requestMethod = "GET"
+        conn.setRequestProperty("User-Agent", "EzzGameBOOST")
+        if (conn.responseCode !in 200..299) return null
+        val root = org.json.JSONObject(conn.inputStream.bufferedReader().readText())
+        if (!root.optBoolean("success", false)) return null
+        val connection = root.optJSONObject("connection") ?: return null
+        val isp = connection.optString("isp").trim()
+        val org = connection.optString("org").trim()
+        val name = if (isp.isNotEmpty() && isp != "null") isp else org
+        if (name.isEmpty() || name == "null") null else name
+    } catch (_: Throwable) {
+        null
+    } finally {
+        try {
+            holder?.disconnect()
+        } catch (_: Throwable) {
+        }
+    }
+}
+
+private fun MainActivity.proUpdateOperator(view: TextView) {
+    val transport = proOperatorLabel()
+    val cached = prefs.getString("proOperatorName", "")?.trim() ?: ""
+    val savedAt = prefs.getLong("proOperatorLookupTs", 0L)
+    val fresh = cached.isNotEmpty() && System.currentTimeMillis() - savedAt < 1800000L
+    view.text = if (fresh) "$transport · 📡 اپراتور: $cached"
+        else "$transport · در حال تشخیص اپراتور…"
+    if (fresh || proOperatorLookupBusy) return
+    proOperatorLookupBusy = true
+    runBg {
+        val found = proLookupOperator()
+        if (!found.isNullOrBlank()) {
+            prefs.edit()
+                .putString("proOperatorName", found)
+                .putLong("proOperatorLookupTs", System.currentTimeMillis())
+                .apply()
+        }
+        proOperatorLookupBusy = false
+        ui {
+            val current = prefs.getString("proOperatorName", "")?.trim() ?: ""
+            view.text = if (current.isNotEmpty()) "$transport · 📡 اپراتور: $current"
+                else "$transport · نام اپراتور در دسترس نیست"
+        }
+    }
+}
+
 // ----- PRO DNS tab -------------------------------------------------------------------------
 
 internal fun MainActivity.buildProDnsTab() {
@@ -626,7 +685,7 @@ private fun MainActivity.buildProDnsCard(): (Boolean) -> Unit {
             Tr.t("⚪ DNS گیمینگ قطع")
         }
         status.setTextColor(if (running) good else white)
-        operator.text = proOperatorLabel()
+        proUpdateOperator(operator)
         val st = prefs.getString("proIpState", "") ?: ""
         ipState.text = when (st) {
             "approved" -> "🔒 " + Tr.t("وضعیت IP: تایید شده")
