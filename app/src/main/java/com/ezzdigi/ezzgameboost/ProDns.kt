@@ -52,6 +52,7 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.telephony.TelephonyManager
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
@@ -342,44 +343,49 @@ private fun MainActivity.proProbeJobs(jobs: List<Pair<ProDnsItem, String>>, prob
     }
 }
 
-// Flexible selection: quick sweep of all addresses, then two confirmations for up to twelve
-// responsive providers. One slow/lost sample is not an automatic rejection.
+// Stable two-stage selection restored: quick sweep, then three samples for the eight
+// fastest responsive providers. Loss and jitter remain meaningful in the final score.
 private fun MainActivity.proProbeAll(items: List<ProDnsItem>): List<ProProbe> {
     val all = ArrayList<Pair<ProDnsItem, String>>()
     for (p in items) for (a in p.servers) all.add(Pair(p, a))
     if (all.isEmpty()) return emptyList()
-    val quick = proProbeJobs(all, 1, 700, 64)
+    val quick = proProbeJobs(all, 1, 500, 64)
     val bestMs = HashMap<ProDnsItem, Int>()
     for (q in quick) {
         if (q.ms < 0) continue
         val cur = bestMs[q.item]
         if (cur == null || q.ms < cur) bestMs[q.item] = q.ms
     }
-    val top = bestMs.entries.sortedBy { it.value }.take(12).map { it.key }
+    val top = bestMs.entries.sortedBy { it.value }.take(8).map { it.key }
     if (top.isEmpty()) return quick
     val jobs = ArrayList<Pair<ProDnsItem, String>>()
     for (item in top) for (addr in item.servers) jobs.add(Pair(item, addr))
-    return proProbeJobs(jobs, 2, 1000, 32)
+    return proProbeJobs(jobs, 3, 800, 24)
 }
 
+// Favor stable responses: packet loss and jitter carry a stronger penalty than in the relaxed pass.
 private fun proChoose(probes: List<ProProbe>): List<ProPick> {
     val picks = ArrayList<ProPick>()
     for (item in probes.map { it.item }.distinct()) {
         val ok = probes.filter { it.item === item && it.ms >= 0 }
-            .sortedBy { it.ms + it.fails * 80 + it.jitter }
+            .sortedBy { it.ms + it.fails * 250 + it.jitter * 2 }
         if (ok.isEmpty()) continue
-        picks.add(ProPick(item, ok.map { it.addr }.take(4), ok[0].ms + ok[0].fails * 80 + ok[0].jitter))
+        picks.add(ProPick(item, ok.map { it.addr }.take(4), ok[0].ms + ok[0].fails * 250 + ok[0].jitter * 2))
     }
     return picks.sortedBy { it.score }
 }
 
 // Gives the server a moment to apply a new IP, then tests everything; retries once if nothing answered. Blocking.
 private fun MainActivity.proFindBest(items: List<ProDnsItem>): ProPick? {
-    try { Thread.sleep(500L) } catch (_: Throwable) {}
-    val picks = proChoose(proProbeAll(items))
-    if (picks.isNotEmpty()) return picks[0]
-    try { Thread.sleep(700L) } catch (_: Throwable) {}
-    return proChoose(proProbeAll(items)).firstOrNull()
+    for (attempt in 0..1) {
+        try {
+            Thread.sleep(if (attempt == 0) 1200L else 3000L)
+        } catch (_: Throwable) {
+        }
+        val picks = proChoose(proProbeAll(items))
+        if (picks.isNotEmpty()) return picks[0]
+    }
+    return null
 }
 
 private fun proRegMsg(r: ProReg): String = when (r.status) {
@@ -519,24 +525,20 @@ private fun proToProvider(p: ProPick): DnsProvider = DnsProvider(
     p.addrs.getOrElse(3) { "" }
 )
 
-// Detect the active physical transport without requesting phone-state permission.
-// Carrier/ISP names are not exposed by Android's network capabilities API.
-private fun MainActivity.proOperatorLabel(): String {
-    val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-    val caps = cm.getNetworkCapabilities(proPhysicalNetwork())
-    return when {
-        caps?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true -> "📶 اتصال: دیتای موبایل"
-        caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true -> "📶 اتصال: Wi-Fi"
-        else -> "📶 نوع اتصال: شبکه نامشخص"
+// Read the actual registered mobile network name directly from Android's telephony service.
+// getNetworkOperatorName does not require READ_PHONE_STATE; Android documents only the telephony feature requirement.
+private fun MainActivity.proCellularOperator(): String? {
+    return try {
+        val tm = getSystemService(Context.TELEPHONY_SERVICE) as? TelephonyManager ?: return null
+        val raw = tm.networkOperatorName?.trim().orEmpty()
+        if (raw.isEmpty()) null else proFriendlyOperatorName(raw)
+    } catch (_: Throwable) {
+        null
     }
 }
 
-// Looks up the public IP's ISP on the physical network (no phone-state permission required).
-// The lookup provider receives the public IP; the result is cached to avoid repeated requests.
-@Volatile
-private var proOperatorLookupBusy = false
-
-private fun MainActivity.proLookupOperator(): String? {
+// Public-IP provider lookup is used only for Wi-Fi, where there is no SIM operator to display.
+private fun MainActivity.proLookupWifiProvider(): String? {
     val net = proPhysicalNetwork() ?: return null
     var holder: java.net.HttpURLConnection? = null
     return try {
@@ -552,24 +554,20 @@ private fun MainActivity.proLookupOperator(): String? {
         val connection = root.optJSONObject("connection") ?: return null
         val isp = connection.optString("isp").trim()
         val org = connection.optString("org").trim()
-        val raw = if (isp.isNotEmpty() && isp != "null") isp else org
-        if (raw.isEmpty() || raw == "null") null else proFriendlyOperatorName(raw)
+        val name = if (isp.isNotEmpty() && isp != "null") isp else org
+        if (name.isEmpty() || name == "null") null else name
     } catch (_: Throwable) {
         null
     } finally {
-        try {
-            holder?.disconnect()
-        } catch (_: Throwable) {
-        }
+        try { holder?.disconnect() } catch (_: Throwable) {}
     }
 }
 
-// Normalize common carrier/ISP names; unknown providers retain the provider-reported name.
 private fun proFriendlyOperatorName(raw: String): String {
     val n = raw.lowercase(Locale.ROOT).replace(Regex("[^a-z0-9]+"), " ").trim()
     return when {
-        n.contains("irancell") || n.contains("iran cell") -> "ایرانسل"
-        n.contains("mobile communication company of iran") || n == "mci" || n.contains("hamrah aval") || n.contains("hamrahe aval") -> "همراه اول"
+        n.contains("irancell") || n.contains("iran cell") || n.contains("mtn") -> "ایرانسل"
+        n.contains("mci") || n.contains("mobile communication company of iran") || n.contains("hamrah aval") || n.contains("hamrahe aval") -> "همراه اول"
         n.contains("rightel") || n.contains("righ tel") -> "رایتل"
         n.contains("shatel mobile") -> "شاتل موبایل"
         n.contains("mobinnet") -> "مبین‌نت"
@@ -578,29 +576,36 @@ private fun proFriendlyOperatorName(raw: String): String {
     }
 }
 
+@Volatile
+private var proWifiLookupBusy = false
+
 private fun MainActivity.proUpdateOperator(view: TextView) {
-    val transport = proOperatorLabel()
-    val cached = prefs.getString("proOperatorName", "")?.trim() ?: ""
-    val savedAt = prefs.getLong("proOperatorLookupTs", 0L)
-    val fresh = cached.isNotEmpty() && System.currentTimeMillis() - savedAt < 1800000L
-    view.text = if (fresh) "$transport · 📡 اپراتور: $cached"
-        else "$transport · در حال تشخیص اپراتور…"
-    if (fresh || proOperatorLookupBusy) return
-    proOperatorLookupBusy = true
-    runBg {
-        val found = proLookupOperator()
-        if (!found.isNullOrBlank()) {
-            prefs.edit()
-                .putString("proOperatorName", found)
-                .putLong("proOperatorLookupTs", System.currentTimeMillis())
-                .apply()
+    val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+    val caps = cm.getNetworkCapabilities(proPhysicalNetwork())
+    when {
+        caps?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true -> {
+            val name = proCellularOperator()
+            view.text = if (name.isNullOrBlank()) "📶 دیتای موبایل · اپراتور نامشخص"
+                else "📶 دیتای موبایل · اپراتور: $name"
         }
-        proOperatorLookupBusy = false
-        ui {
-            val current = prefs.getString("proOperatorName", "")?.trim() ?: ""
-            view.text = if (current.isNotEmpty()) "$transport · 📡 اپراتور: $current"
-                else "$transport · نام اپراتور در دسترس نیست"
+        caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true -> {
+            val cached = prefs.getString("proWifiProviderName", "")?.trim().orEmpty()
+            view.text = if (cached.isNotEmpty()) "📶 Wi-Fi · ارائه‌دهنده اینترنت: $cached"
+                else "📶 Wi-Fi · در حال تشخیص ارائه‌دهنده اینترنت…"
+            if (cached.isNotEmpty() || proWifiLookupBusy) return
+            proWifiLookupBusy = true
+            runBg {
+                val found = proLookupWifiProvider()
+                if (!found.isNullOrBlank()) prefs.edit().putString("proWifiProviderName", found).apply()
+                proWifiLookupBusy = false
+                ui {
+                    val current = prefs.getString("proWifiProviderName", "")?.trim().orEmpty()
+                    view.text = if (current.isNotEmpty()) "📶 Wi-Fi · ارائه‌دهنده اینترنت: $current"
+                        else "📶 Wi-Fi · نام ارائه‌دهنده در دسترس نیست"
+                }
+            }
         }
+        else -> view.text = "📶 نوع اتصال: شبکه نامشخص"
     }
 }
 
