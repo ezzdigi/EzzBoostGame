@@ -475,6 +475,17 @@ private fun MainActivity.proRunPipeline(onStep: (String) -> Unit, onDone: (ProPi
 @Volatile
 private var proFlowBusy = false
 
+// Refresh the visible network label whenever Android reports a physical network change.
+internal fun MainActivity.proNetworkChanged() {
+    val networkKey = proPhysicalNetwork()?.toString().orEmpty()
+    val oldKey = prefs.getString("proWifiProviderNetwork", "").orEmpty()
+    if (networkKey != oldKey) {
+        prefs.edit().putString("proWifiProviderNetwork", networkKey)
+            .remove("proWifiProviderName").apply()
+    }
+    handler.post { vpnRefresh?.invoke() }
+}
+
 // Runs on every network change (see ProNetWatch): registers the new IP. If the IP is not approved the Pro DNS
 // is disconnected; if it is approved and the Pro DNS is connected, the best DNS for that IP is picked again.
 // Never asks for VPN permission from the background.
@@ -544,8 +555,7 @@ private fun MainActivity.proCellularOperator(): String? {
 }
 
 // Public-IP provider lookup is used only for Wi-Fi, where there is no SIM operator to display.
-private fun MainActivity.proLookupWifiProvider(): String? {
-    val net = proPhysicalNetwork() ?: return null
+private fun MainActivity.proLookupWifiProvider(net: android.net.Network): String? {
     var holder: java.net.HttpURLConnection? = null
     return try {
         val conn = net.openConnection(java.net.URL("https://ipwho.is/")) as java.net.HttpURLConnection
@@ -587,7 +597,8 @@ private var proWifiLookupBusy = false
 
 private fun MainActivity.proUpdateOperator(view: TextView) {
     val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-    val caps = cm.getNetworkCapabilities(proPhysicalNetwork())
+    val net = proPhysicalNetwork()
+    val caps = cm.getNetworkCapabilities(net)
     when {
         caps?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true -> {
             val name = proCellularOperator()
@@ -595,19 +606,31 @@ private fun MainActivity.proUpdateOperator(view: TextView) {
                 else "📶 دیتای موبایل · اپراتور: $name"
         }
         caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true -> {
+            val networkKey = net?.toString().orEmpty()
+            val cachedNetwork = prefs.getString("proWifiProviderNetwork", "").orEmpty()
+            if (networkKey != cachedNetwork) {
+                prefs.edit().putString("proWifiProviderNetwork", networkKey)
+                    .remove("proWifiProviderName").apply()
+            }
             val cached = prefs.getString("proWifiProviderName", "")?.trim().orEmpty()
             view.text = if (cached.isNotEmpty()) "📶 Wi-Fi · ارائه‌دهنده اینترنت: $cached"
                 else "📶 Wi-Fi · در حال تشخیص ارائه‌دهنده اینترنت…"
-            if (cached.isNotEmpty() || proWifiLookupBusy) return
+            if (cached.isNotEmpty() || proWifiLookupBusy || net == null) return
             proWifiLookupBusy = true
             runBg {
-                val found = proLookupWifiProvider()
-                if (!found.isNullOrBlank()) prefs.edit().putString("proWifiProviderName", found).apply()
+                val found = proLookupWifiProvider(net)
+                val stillSameNetwork = proPhysicalNetwork()?.toString() == networkKey
+                if (stillSameNetwork && !found.isNullOrBlank()) {
+                    prefs.edit().putString("proWifiProviderNetwork", networkKey)
+                        .putString("proWifiProviderName", found).apply()
+                }
                 proWifiLookupBusy = false
                 ui {
-                    val current = prefs.getString("proWifiProviderName", "")?.trim().orEmpty()
-                    view.text = if (current.isNotEmpty()) "📶 Wi-Fi · ارائه‌دهنده اینترنت: $current"
-                        else "📶 Wi-Fi · نام ارائه‌دهنده در دسترس نیست"
+                    if (proPhysicalNetwork()?.toString() == networkKey) {
+                        val current = prefs.getString("proWifiProviderName", "")?.trim().orEmpty()
+                        view.text = if (current.isNotEmpty()) "📶 Wi-Fi · ارائه‌دهنده اینترنت: $current"
+                            else "📶 Wi-Fi · نام ارائه‌دهنده در دسترس نیست"
+                    }
                 }
             }
         }
