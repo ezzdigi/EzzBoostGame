@@ -742,20 +742,6 @@ internal fun MainActivity.buildSubWg() {
     // Native refresh control, like the subscription refresh action in V2Box.
     val refreshStatus = label("در حال بررسی وضعیت کانفیگ‌ها…", 11.5f, accent, false, false)
     content.addView(refreshStatus, vlp(0, 6))
-    val refreshButton = smallBtn("🔄 به‌روزرسانی کانفیگ‌ها", true) {
-        if (wgBusy || WgState.up || WgState.wanted || V2VpnService.running || V2VpnService.busy) {
-            toast("برای به‌روزرسانی، ابتدا اتصال فعال را قطع کن.")
-        } else {
-            refreshStatus.text = "در حال دریافت کانفیگ‌های جدید از پنل…"
-            syncSubscription(true) { msg ->
-                refreshStatus.text = if (msg.isEmpty()) {
-                    "کانفیگ‌ها از پنل به‌روزرسانی شدند."
-                } else msg
-                web.post { web.evaluateJavascript("window.proGamingUpdate && window.proGamingUpdate()", null) }
-            }
-        }
-    }
-    content.addView(refreshButton, vlp(0, 8))
     content.addView(web, LinearLayout.LayoutParams(MATCH, dp(680)))
     web.loadUrl("file:///android_asset/pro-gaming.html")
 
