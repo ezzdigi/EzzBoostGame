@@ -562,7 +562,7 @@ internal fun MainActivity.startV2Service() {
     i.putExtra("pkgs", scopedPackages(null).toTypedArray())
     try {
         startService(i)
-        if (!OtherGamesState.busy) toast(Tr.t("در حال اتصال V2Ray…"))
+        if (!OtherGamesState.busy) toast(Tr.t("در حال اتصال…"))
     } catch (_: Exception) {
         toast(Tr.t("شروع سرویس ناموفق بود."))
     }
