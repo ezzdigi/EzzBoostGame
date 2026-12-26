@@ -366,8 +366,12 @@ private fun MainActivity.parseWgEntries(body: String): List<SubWgEntry> {
 // Downloads the account's status and its two server lists. onDone gets "" on success or a message.
 internal fun MainActivity.syncSubscription(manual: Boolean, onDone: ((String) -> Unit)? = null) {
     val token = subToken()
-    if (token.isEmpty() || subSyncBusy) {
-        if (manual && onDone != null) onDone("")
+    if (token.isEmpty()) {
+        if (manual && onDone != null) onDone("ابتدا وارد حساب اشتراک شو.")
+        return
+    }
+    if (subSyncBusy) {
+        if (manual && onDone != null) onDone("به‌روزرسانی دیگری در حال انجام است.")
         return
     }
     subSyncBusy = true
@@ -392,16 +396,14 @@ internal fun MainActivity.syncSubscription(manual: Boolean, onDone: ((String) ->
                 prefs.edit().putBoolean("subActive", true).putString("subExp", st.expires)
                     .putInt("subDays", st.days).apply()
 
-                // V2Gaming
+                // V2Gaming direct subscription list. Keep the last good copy if this source fails.
                 val bodyV2 = httpGet(SUB_API + "?a=list&f=v2ray.json&t=" + Uri.encode(token), 8000, 1500000)
-                if (bodyV2 != null && bodyV2.trimStart().startsWith("{")) {
-                    val pairs = parseV2Json(bodyV2)
-                    if (pairs != null && subToken() == token) {
-                        val lines = pairs.joinToString("\n") {
-                            it.first.replace("\t", " ").replace("\n", " ") + "\t" + it.second
-                        }
-                        prefs.edit().putString("subV2", lines).apply()
+                val v2DirectPairs = if (bodyV2 != null && bodyV2.trimStart().startsWith("{")) parseV2Json(bodyV2) else null
+                if (v2DirectPairs != null && subToken() == token) {
+                    val lines = v2DirectPairs.joinToString("\n") {
+                        it.first.replace("\t", " ").replace("\n", " ") + "\t" + it.second
                     }
+                    prefs.edit().putString("subV2Direct", lines).apply()
                 } else if (bodyV2 == null) {
                     msg = "سرور اشتراک در دسترس نیست (" + lastHttpErr + ")"
                 }
@@ -467,17 +469,27 @@ internal fun MainActivity.syncSubscription(manual: Boolean, onDone: ((String) ->
                 } else if (bodyWg == null && msg.isEmpty()) {
                     msg = "سرور اشتراک در دسترس نیست (" + lastHttpErr + ")"
                 }
-                // V2Ray links that the panel placed inside the Pro Gaming (wireguard.json) list
-                if (bodyWg != null && bodyWg.trimStart().startsWith("{") && subToken() == token) {
-                    val extra = v2PairsFromMixedJson(bodyWg)
-                    if (extra.isNotEmpty()) {
-                        val cur = (prefs.getString("subV2", "") ?: "").split("\n").filter { it.isNotBlank() }.toMutableList()
-                        for (e in extra) {
-                            val line = e.first.replace("\t", " ").replace("\n", " ") + "\t" + e.second
-                            if (cur.none { it.substringAfter("\t", it) == e.second }) cur.add(line)
-                        }
-                        prefs.edit().putString("subV2", cur.joinToString("\n")).apply()
+                // V2 links can be assigned through either panel list. Store each source separately,
+                // then rebuild the visible list so removed/changed panel configs do not remain stale.
+                val v2MixedPairs = if (bodyWg != null && bodyWg.trimStart().startsWith("{")) v2PairsFromMixedJson(bodyWg) else null
+                if (v2MixedPairs != null && subToken() == token) {
+                    val lines = v2MixedPairs.joinToString("\n") {
+                        it.first.replace("\t", " ").replace("\n", " ") + "\t" + it.second
                     }
+                    prefs.edit().putString("subV2Mixed", lines).apply()
+                }
+                if ((v2DirectPairs != null || v2MixedPairs != null) && subToken() == token) {
+                    val merged = ArrayList<String>()
+                    val seen = HashSet<String>()
+                    for (source in arrayOf("subV2Direct", "subV2Mixed")) {
+                        val saved = prefs.getString(source, "") ?: ""
+                        for (line in saved.split("\n")) {
+                            if (line.isBlank()) continue
+                            val link = line.substringAfter("\t", line).trim()
+                            if (link.isNotEmpty() && seen.add(link)) merged.add(line)
+                        }
+                    }
+                    prefs.edit().putString("subV2", merged.joinToString("\n")).apply()
                 }
                 // Location metadata of V2 configs (country/city/flag/lat/lng), same fields as WireGuard
                 run {
@@ -726,9 +738,39 @@ internal fun MainActivity.buildSubWg() {
         }
     }
     web.addJavascriptInterface(ProGamingWebBridge(this, web), "Android")
-    syncSubscription(false)
-    content.addView(web, LinearLayout.LayoutParams(MATCH, dp(720)))
+
+    // Native refresh control, like the subscription refresh action in V2Box.
+    val refreshStatus = label("در حال بررسی وضعیت کانفیگ‌ها…", 11.5f, accent, false, false)
+    content.addView(refreshStatus, vlp(0, 6))
+    val refreshButton = smallBtn("🔄 به‌روزرسانی کانفیگ‌ها", true) {
+        if (wgBusy || WgState.up || WgState.wanted || V2VpnService.running || V2VpnService.busy) {
+            toast("برای به‌روزرسانی، ابتدا اتصال فعال را قطع کن.")
+        } else {
+            refreshStatus.text = "در حال دریافت کانفیگ‌های جدید از پنل…"
+            syncSubscription(true) { msg ->
+                refreshStatus.text = if (msg.isEmpty()) {
+                    "کانفیگ‌ها از پنل به‌روزرسانی شدند."
+                } else msg
+                web.post { web.evaluateJavascript("window.proGamingUpdate && window.proGamingUpdate()", null) }
+            }
+        }
+    }
+    content.addView(refreshButton, vlp(0, 8))
+    content.addView(web, LinearLayout.LayoutParams(MATCH, dp(680)))
     web.loadUrl("file:///android_asset/pro-gaming.html")
+
+    // Refresh panel-assigned configs every time Pro Gaming is opened.
+    if (wgBusy || WgState.up || WgState.wanted || V2VpnService.running || V2VpnService.busy) {
+        refreshStatus.text = "برای دریافت نسخه جدید، اتصال فعال را ابتدا قطع کن."
+    } else {
+        refreshStatus.text = "در حال دریافت کانفیگ‌ها از پنل…"
+        syncSubscription(true) { msg ->
+            refreshStatus.text = if (msg.isEmpty()) {
+                "کانفیگ‌ها از پنل به‌روزرسانی شدند."
+            } else msg
+            web.post { web.evaluateJavascript("window.proGamingUpdate && window.proGamingUpdate()", null) }
+        }
+    }
 }
 
 internal class ProGamingWebBridge(
