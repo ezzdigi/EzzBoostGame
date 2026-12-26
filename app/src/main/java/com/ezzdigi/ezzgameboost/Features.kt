@@ -34,6 +34,7 @@ import java.net.DatagramSocket
 import java.net.InetAddress
 import java.util.concurrent.atomic.AtomicLong
 import android.app.Activity
+import android.app.DownloadManager
 import android.app.ActivityManager
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -267,73 +268,20 @@ internal fun isNewerVersion(remote: String, local: String): Boolean {
 
 class ReleaseInfo(val tag: String, val url: String, val notes: String)
 
-private fun releaseFromJson(o: JSONObject): ReleaseInfo? {
-    val tag = o.optString("tag_name", "")
-    if (tag.isEmpty()) return null
-    var url = o.optString("html_url", RELEASES_PAGE)
-    val assets = o.optJSONArray("assets")
-    if (assets != null) {
-        for (i in 0 until assets.length()) {
-            val a = assets.optJSONObject(i) ?: continue
-            val u = a.optString("browser_download_url", "")
-            if (u.endsWith(".apk")) {
-                url = u
-                break
-            }
-        }
-    }
-    return ReleaseInfo(tag, url, o.optString("body", "").trim().take(500))
-}
-
-// Tries three sources in turn, because api.github.com is often blocked or rate-limited and
-// "releases/latest" returns 404 when the newest release is a pre-release:
-//   1) /releases/latest   2) /releases?per_page=1   3) the releases.atom feed on github.com
+// Update metadata is controlled only by the EzzGameBOOST subscription panel.
+// GitHub Releases are deliberately not used for update checks or APK downloads.
 internal fun MainActivity.fetchLatestRelease(): ReleaseInfo? {
-    // Own server first (GitHub is blocked on many networks): SUB_BASE/update.json
-    try {
-        val own = httpGet(SUB_BASE + "/update.json", 8000, 20000)
-        if (own != null && own.trimStart().startsWith("{")) {
-            val o = JSONObject(own)
-            val v = o.optString("version", "").trim()
-            if (v.isNotEmpty()) {
-                val u = o.optString("url", "").trim()
-                return ReleaseInfo(v, if (u.isNotEmpty()) u else RELEASES_PAGE, o.optString("notes", "").trim().take(500))
-            }
-        }
+    return try {
+        val body = httpGet(SUB_API + "?a=update", 8000, 20000) ?: return null
+        val o = JSONObject(body)
+        if (!o.optBoolean("ok", false)) return null
+        val version = o.optString("version", "").trim()
+        val url = o.optString("url", "").trim()
+        if (version.isEmpty() || !url.startsWith("https://", ignoreCase = true)) return null
+        ReleaseInfo(version, url, o.optString("notes", "").trim().take(500))
     } catch (_: Exception) {
+        null
     }
-    val repo = ghRepo()
-    try {
-        val b1 = httpGet("https://api.github.com/repos/$repo/releases/latest", 8000, 1000000)
-        if (b1 != null) {
-            val r = releaseFromJson(JSONObject(b1))
-            if (r != null) return r
-        }
-    } catch (_: Exception) {
-    }
-    try {
-        val b2 = httpGet("https://api.github.com/repos/$repo/releases?per_page=1", 8000, 1000000)
-        if (b2 != null) {
-            val arr = org.json.JSONArray(b2)
-            if (arr.length() > 0) {
-                val r = releaseFromJson(arr.getJSONObject(0))
-                if (r != null) return r
-            }
-        }
-    } catch (_: Exception) {
-    }
-    try {
-        val b3 = httpGet("https://github.com/$repo/releases.atom", 8000, 1000000)
-        if (b3 != null) {
-            val m = Regex("href=\"[^\"]*/releases/tag/([^\"]+)\"").find(b3)
-            if (m != null) {
-                val tag = android.net.Uri.decode(m.groupValues[1])
-                return ReleaseInfo(tag, "https://github.com/$repo/releases/tag/" + m.groupValues[1], "")
-            }
-        }
-    } catch (_: Exception) {
-    }
-    return null
 }
 
 // onDone gets "new", "latest", or "fail|<reason>"
@@ -349,8 +297,17 @@ internal fun MainActivity.checkUpdate(manual: Boolean, onDone: ((String) -> Unit
                 .putString("updTag", r.tag)
                 .putString("updUrl", r.url)
                 .putString("updNotes", r.notes)
+                .putString("updSource", "panel")
                 .apply()
             msg = if (isNewerVersion(r.tag, currentVersion())) "new" else "latest"
+        } else {
+            // Clear legacy GitHub update URLs cached by older app versions.
+            prefs.edit()
+                .remove("updTag")
+                .remove("updUrl")
+                .remove("updNotes")
+                .remove("updSource")
+                .apply()
         }
         ui {
             onDone?.invoke(msg)
@@ -360,6 +317,7 @@ internal fun MainActivity.checkUpdate(manual: Boolean, onDone: ((String) -> Unit
 }
 
 internal fun MainActivity.showUpdateDialogIfNeeded() {
+    if (prefs.getString("updSource", "") != "panel") return
     val tag = prefs.getString("updTag", "") ?: ""
     if (tag.isEmpty() || !isNewerVersion(tag, currentVersion())) return
     if (prefs.getString("updPromptedTag", "") == tag) return
@@ -377,8 +335,7 @@ internal fun MainActivity.showUpdateDialogIfNeeded() {
             .setTitle("🆕 آپدیت جدید منتشر شد")
             .setMessage(message)
             .setPositiveButton("به‌روزرسانی") { _, _ ->
-                val url = prefs.getString("updUrl", RELEASES_PAGE) ?: RELEASES_PAGE
-                openUrl(url)
+                downloadUpdateApk()
             }
             .setNegativeButton("بعداً", null)
             .setCancelable(true)
@@ -388,14 +345,44 @@ internal fun MainActivity.showUpdateDialogIfNeeded() {
     }
 }
 
+internal fun MainActivity.downloadUpdateApk() {
+    val url = (prefs.getString("updUrl", "") ?: "").trim()
+    if (!url.startsWith("https://", ignoreCase = true)) {
+        toast("لینک مستقیم APK در پنل ثبت نشده است.")
+        return
+    }
+    try {
+        val version = (prefs.getString("updTag", "new") ?: "new")
+            .replace(Regex("[^A-Za-z0-9._-]"), "_")
+            .take(40)
+        val request = DownloadManager.Request(Uri.parse(url))
+            .setTitle("EzzGameBOOST • آپدیت $version")
+            .setDescription("دانلود فایل نصب نسخه جدید")
+            .setMimeType("application/vnd.android.package-archive")
+            .setAllowedOverMetered(true)
+            .setAllowedOverRoaming(false)
+            .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+            .setDestinationInExternalFilesDir(
+                this,
+                Environment.DIRECTORY_DOWNLOADS,
+                "EzzGameBOOST-$version.apk"
+            )
+        val manager = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+        manager.enqueue(request)
+        toast("دانلود آپدیت شروع شد؛ پس از پایان، اعلان دانلود را باز کن تا نصب انجام شود.")
+    } catch (_: Exception) {
+        toast("شروع دانلود ناموفق بود؛ لینک APK پنل را بررسی کن.")
+    }
+}
+
 internal fun MainActivity.addUpdateBanner() {
+    if (prefs.getString("updSource", "") != "panel") return
     val tag = prefs.getString("updTag", "") ?: ""
     if (tag.isEmpty() || !isNewerVersion(tag, currentVersion())) return
-    val url = prefs.getString("updUrl", RELEASES_PAGE) ?: RELEASES_PAGE
     val c = card()
     c.background = rounded(accentAlpha(40), 16, accent)
     c.addView(label(Tr.t("🆕 نسخه جدید موجود است:") + " " + tag, 14f, white, true, false))
-    c.addView(button("⬇️ دانلود آپدیت") { openUrl(url) }, vlp(8, 0))
+    c.addView(button("⬇️ دانلود و نصب آپدیت") { downloadUpdateApk() }, vlp(8, 0))
     content.addView(c, vlp(0, 6))
 }
 
