@@ -163,7 +163,7 @@ object Tr {
         "📋 کلیپ‌بورد" to "📋 Clipboard",
         "هسته‌ی Xray در این نسخه نیست. نسخه‌ی Release را نصب کن." to "The Xray core is not included in this build. Install the Release version.",
         "اجازه‌ی VPN داده نشد؛ بدون آن اتصال V2Ray ممکن نیست." to "VPN permission denied; V2Ray cannot connect without it.",
-        "در حال اتصال V2Ray…" to "Connecting V2Ray…",
+        "در حال اتصال…" to "Connecting…",
         "شروع سرویس ناموفق بود." to "Starting the service failed.",
         "کانفیگ‌های V2Ray/Xray را از کلیپ‌بورد، فایل (لینک‌ها یا لینک اشتراک) یا لیست آنلاین اضافه کن، تست کن و مستقیم با دکمه‌ی «اتصال» وصل شو (vmess، vless، trojan، ss). پروتکل‌های UDP مثل hysteria2 و tuic از طریق کلاینت V2Ray باز می‌شوند." to
             "Add V2Ray/Xray configs from the clipboard, a file (links or a subscription link) or the online list, test them and connect directly with the Connect button (vmess, vless, trojan, ss). UDP protocols such as hysteria2 and tuic open through your V2Ray client.",
