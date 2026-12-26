@@ -286,7 +286,7 @@ class V2VpnService : VpnService() {
             // Games only: never tunnel the whole phone.
             if (pkgs.isEmpty()) throw IllegalStateException("بازی‌ای پیدا نشد؛ یک بازی را در تب بازی‌ها علاقه‌مند کن.")
             val b = Builder()
-            b.setSession("EzzGameBOOST V2Ray")
+            b.setSession("EzzGameBOOST")
             b.addAddress("172.19.0.1", 30)
             b.addRoute("0.0.0.0", 0)
             run {
@@ -439,7 +439,7 @@ class V2VpnService : VpnService() {
         try {
             val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             nm.createNotificationChannel(
-                NotificationChannel("ezz_v2", "V2Ray", NotificationManager.IMPORTANCE_LOW)
+                NotificationChannel("ezz_v2", "اتصال بازی", NotificationManager.IMPORTANCE_LOW)
             )
             val pi = PendingIntent.getActivity(
                 this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
