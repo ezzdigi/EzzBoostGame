@@ -227,4 +227,14 @@ internal fun MainActivity.buildStats() {
     }
     about.addView(button("اشتراک‌گذاری اپ", false) { shareApp() }, vlp(0, 8))
     content.addView(about, vlp(0, 4))
+
+    section("ارتباط با ما")
+    val contact = card()
+    contact.addView(button("✈️ پشتیبانی تلگرام") {
+        openUrl("https://t.me/ezzgametm")
+    }, vlp(0, 8))
+    contact.addView(button("📢 کانال اطلاع‌رسانی") {
+        openUrl("https://t.me/ezzgameboost")
+    }, vlp(0, 0))
+    content.addView(contact, vlp(0, 4))
 }
