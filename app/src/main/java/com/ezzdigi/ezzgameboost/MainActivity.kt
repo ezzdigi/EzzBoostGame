@@ -277,7 +277,7 @@ class MainActivity : Activity() {
         prefs = getSharedPreferences("ezzgameboost", Context.MODE_PRIVATE)
         installCrashLog()
         Tr.load(this)
-        ProNetWatch.start(this) { proAutoFlow() }
+        ProNetWatch.start(this) { proNetworkChanged(); proAutoFlow() }
         val idx = prefs.getInt("accent", 0)
         accent = accents[idx.coerceIn(0, accents.size - 1)]
         applyPalette(resolveLight())
