@@ -297,6 +297,7 @@ internal fun MainActivity.checkUpdate(manual: Boolean, onDone: ((String) -> Unit
                 .putString("updTag", r.tag)
                 .putString("updUrl", r.url)
                 .putString("updNotes", r.notes)
+                .putString("updSource", "panel")
                 .apply()
             msg = if (isNewerVersion(r.tag, currentVersion())) "new" else "latest"
         } else {
@@ -305,6 +306,7 @@ internal fun MainActivity.checkUpdate(manual: Boolean, onDone: ((String) -> Unit
                 .remove("updTag")
                 .remove("updUrl")
                 .remove("updNotes")
+                .remove("updSource")
                 .apply()
         }
         ui {
@@ -315,6 +317,7 @@ internal fun MainActivity.checkUpdate(manual: Boolean, onDone: ((String) -> Unit
 }
 
 internal fun MainActivity.showUpdateDialogIfNeeded() {
+    if (prefs.getString("updSource", "") != "panel") return
     val tag = prefs.getString("updTag", "") ?: ""
     if (tag.isEmpty() || !isNewerVersion(tag, currentVersion())) return
     if (prefs.getString("updPromptedTag", "") == tag) return
@@ -373,6 +376,7 @@ internal fun MainActivity.downloadUpdateApk() {
 }
 
 internal fun MainActivity.addUpdateBanner() {
+    if (prefs.getString("updSource", "") != "panel") return
     val tag = prefs.getString("updTag", "") ?: ""
     if (tag.isEmpty() || !isNewerVersion(tag, currentVersion())) return
     val c = card()
