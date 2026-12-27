@@ -178,18 +178,18 @@ class MainActivity : Activity() {
     internal val accentNames = arrayOf("قرمز", "فیروزه‌ای", "بنفش", "سبز", "نارنجی")
     internal var accent = accents[0]
 
-    internal val tabIcons = arrayOf("🏠", "🎮", "📡", "🔐", "💎", "📊", "🛡️", "⚡", "🛠️", "🕹️")
-    internal val tabNames = arrayOf("خانه", "بازی‌ها", "سرور گیمینگ کالاف دیوتی", "سرور گیمینگ", "اشتراک ویژه", "آمار", "PRO DNS", "Pro Gaming", "سرور گیمینگ", "سرور گیمینگ سایر بازی‌ها")
+    internal val tabIcons = arrayOf("🏠", "🎮", "📡", "🔐", "💎", "📊", "🛡️", "⚡", "🛠️", "🕹️", "📶")
+    internal val tabNames = arrayOf("خانه", "بازی‌ها", "سرور گیمینگ کالاف دیوتی", "سرور گیمینگ", "اشتراک ویژه", "آمار", "PRO DNS", "Pro Gaming", "سرور گیمینگ", "سرور گیمینگ سایر بازی‌ها", "Smart Tower")
     internal val tabIconRes = intArrayOf(
         R.drawable.ic_tab_home, R.drawable.ic_tab_games, R.drawable.ic_tab_cod, R.drawable.ic_tab_games,
         R.drawable.ic_tab_premium, R.drawable.ic_tab_stats, R.drawable.ic_tab_shield, R.drawable.ic_tab_bolt,
-        R.drawable.ic_tab_bolt, R.drawable.ic_tab_joystick
+        R.drawable.ic_tab_bolt, R.drawable.ic_tab_joystick, R.drawable.ic_tab_stats
     )
     // The Home (0) and Gaming server (3) tabs are removed from the app. Indices stay the same so the
     // other tabs keep working; those two are neither shown nor built.
     // "ساخت کانفیگ" (8) is a Pro-subscription tab: it appears only while an account is logged in.
     internal val visibleTabs: IntArray
-        get() = intArrayOf(1, 2, 9, 4, 6, 7, 5)
+        get() = intArrayOf(1, 2, 9, 4, 6, 7, 5, 10)
 
     internal var dnsCache: List<DnsProvider>? = null
     internal val dnsProviders: List<DnsProvider>
@@ -380,6 +380,12 @@ class MainActivity : Activity() {
         if (lastAutoRefresh != 0L && System.currentTimeMillis() - lastAutoRefresh > 1800000L) autoRefreshOnLaunch()
     }
 
+    @Deprecated("Deprecated in Android API; retained for compatibility with the app permission flow")
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 711 && tab == 10) buildSmartTower()
+    }
+
     override fun onPause() {
         handler.removeCallbacks(ticker)
         super.onPause()
@@ -541,6 +547,7 @@ class MainActivity : Activity() {
             7 -> buildSubWg()
             8 -> buildSubMake()
             9 -> buildOtherGames()
+            10 -> buildSmartTower()
             else -> buildStats()
         }
         scroll.scrollTo(0, 0)
