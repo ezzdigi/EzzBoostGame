@@ -117,12 +117,18 @@ private fun MainActivity.cellCard(info: CellInfo): LinearLayout {
             if (id.mccString != null && id.mncString != null) details.add("PLMN: ${id.mccString}-${id.mncString}")
         }
         is CellInfoNr -> {
+            // Read Android 10+ NR identity fields through reflection. This avoids
+            // compile-time API-stub differences across Android SDK installations.
             if (Build.VERSION.SDK_INT >= 29) {
                 val id = info.cellIdentity
-                if (id.pci != Int.MAX_VALUE) details.add("PCI: ${id.pci}")
-                if (id.tac != Int.MAX_VALUE) details.add("TAC: ${id.tac}")
-                if (id.nrarfcn != Int.MAX_VALUE) details.add("NR-ARFCN: ${id.nrarfcn} (شماره کانال؛ باند دقیق ممکن است توسط دستگاه ارائه نشود)")
-                if (id.mccString != null && id.mncString != null) details.add("PLMN: ${id.mccString}-${id.mncString}")
+                readCellInt(id, "getPci")?.let { details.add("PCI: $it") }
+                readCellInt(id, "getTac")?.let { details.add("TAC: $it") }
+                readCellInt(id, "getNrarfcn")?.let {
+                    details.add("NR-ARFCN: $it (شماره کانال؛ باند دقیق ممکن است توسط دستگاه ارائه نشود)")
+                }
+                val mcc = readCellString(id, "getMccString")
+                val mnc = readCellString(id, "getMncString")
+                if (!mcc.isNullOrBlank() && !mnc.isNullOrBlank()) details.add("PLMN: $mcc-$mnc")
             }
         }
         is CellInfoWcdma -> {
@@ -180,3 +186,19 @@ private fun lteBandFromEarfcn(channel: Int): String? = when (channel) {
     in 39650..41589 -> "B41"
     else -> null
 }
+
+
+// Reflection helpers keep optional cellular identity fields compatible with
+// devices and SDK stubs where newer NR accessors are not exposed to Kotlin.
+private fun readCellInt(target: Any, methodName: String): Int? = try {
+    val value = target.javaClass.methods.firstOrNull {
+        it.name == methodName && it.parameterTypes.isEmpty()
+    }?.invoke(target) as? Number
+    value?.toInt()?.takeIf { it >= 0 && it != Int.MAX_VALUE }
+} catch (_: Throwable) { null }
+
+private fun readCellString(target: Any, methodName: String): String? = try {
+    target.javaClass.methods.firstOrNull {
+        it.name == methodName && it.parameterTypes.isEmpty()
+    }?.invoke(target) as? String
+} catch (_: Throwable) { null }
