@@ -37,7 +37,7 @@ internal fun MainActivity.buildSmartTower() {
         return
     }
 
-    val tm = getSystemService(TELEPHONY_SERVICE) as TelephonyManager
+    val tm = getSystemService(android.content.Context.TELEPHONY_SERVICE) as TelephonyManager
     val networkType = try { networkTypeName(tm) } catch (_: Throwable) { "نامشخص" }
     val summary = card()
     summary.addView(label("شبکه فعلی", 12f, muted, true))
