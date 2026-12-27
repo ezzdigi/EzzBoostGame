@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.content.Intent
 import android.provider.Settings
+import android.net.wifi.WifiManager
 import android.os.Build
 import android.telephony.CellInfo
 import android.telephony.CellInfoLte
@@ -59,59 +60,88 @@ internal fun MainActivity.buildSmartTower() {
 }
 
 private fun MainActivity.renderSmartTowerCells(tm: TelephonyManager) {
-    // Replace the previous dynamic cell list; keep the screen header, summary and refresh button.
+    // Remove previously rendered cell cards while retaining the title, summary and refresh button.
     while (content.childCount > 4) content.removeViewAt(4)
-
-    section("دو گزینه برتر Smart Tower")
-    val cells = try {
-        tm.allCellInfo ?: emptyList()
-    } catch (_: SecurityException) {
-        emptyList()
-    } catch (_: Throwable) {
-        emptyList()
-    }
-
+    section("سلول‌های قابل مشاهده")
+    val cells = try { tm.allCellInfo ?: emptyList() } catch (_: SecurityException) { emptyList() } catch (_: Throwable) { emptyList() }
     if (cells.isEmpty()) {
-        content.addView(
-            label("اطلاعات سلول در دسترس نیست. Location گوشی را روشن کنید و دوباره بررسی کنید.", 12f, warn),
-            vlp(0, 10)
-        )
+        content.addView(label("اطلاعات سلول در دسترس نیست. Location گوشی را روشن کنید و دوباره بررسی کنید.", 12f, warn), vlp(0, 10))
+        renderSmartTowerWifi()
         return
     }
-
-    // Rank by reported signal strength and show only the two strongest visible cells.
-    val topTwo = cells
-        .distinctBy { cellStableKey(it) }
-        .sortedByDescending { cellDbm(it) ?: -999 }
-        .take(2)
-
-    topTwo.forEachIndexed { index, info ->
-        content.addView(cellCard(info, index + 1), vlp(0, 9))
+    val ordered = cells.sortedByDescending { cellDbm(it) ?: -999 }
+    val registered = ordered.filter { it.isRegistered }
+    val others = ordered.filterNot { it.isRegistered }
+    val best = ordered.firstOrNull()
+    if (best != null) {
+        val suggestion = card()
+        suggestion.addView(label("پیشنهاد Smart Tower", 13f, good, true))
+        suggestion.addView(label(if (best.isRegistered) "سلول فعلی بهترین سیگنال قابل مشاهده را دارد." else "این سلول از نظر قدرت سیگنال، گزینه مناسب‌تری در میان سلول‌های قابل مشاهده است؛ اتصال خودکار به آن تضمین‌شده نیست.", 12f, white), vlp(5, 0))
+        content.addView(suggestion, vlp(0, 10))
     }
-
-    content.addView(
-        label(
-            "دکمه انتخاب شبکه، تنظیمات شبکه موبایل گوشی را باز می‌کند. انتخاب مستقیم یک دکل مشخص توسط برنامه‌های عادی اندروید پشتیبانی نمی‌شود.",
-            11f,
-            muted
-        ),
-        vlp(0, 8)
-    )
+    if (registered.isNotEmpty()) {
+        section("سلول متصل")
+        registered.forEach { content.addView(cellCard(it), vlp(0, 8)) }
+    }
+    if (others.isNotEmpty()) {
+        section("سلول‌های دیگر")
+        others.take(12).forEach { content.addView(cellCard(it), vlp(0, 8)) }
+    }
+    renderSmartTowerWifi()
 }
 
-private fun cellStableKey(info: CellInfo): String = try {
-    when (info) {
-        is CellInfoLte -> "LTE:${info.cellIdentity.ci}:${info.cellIdentity.pci}:${info.isRegistered}"
-        is CellInfoNr -> "NR:${readCellInt(info.cellIdentity, "getNci")}:${readCellInt(info.cellIdentity, "getPci")}:${info.isRegistered}"
-        is CellInfoWcdma -> "WCDMA:${info.cellIdentity.cid}:${info.cellIdentity.psc}:${info.isRegistered}"
-        is CellInfoGsm -> "GSM:${info.cellIdentity.cid}:${info.cellIdentity.bsic}:${info.isRegistered}"
-        else -> info.toString()
+private fun MainActivity.renderSmartTowerWifi() {
+    section("بهینه‌سازی Wi-Fi")
+    val wifiCard = card(13)
+    val wifiManager = try {
+        applicationContext.getSystemService(android.content.Context.WIFI_SERVICE) as WifiManager
+    } catch (_: Throwable) { null }
+    val info = try { wifiManager?.connectionInfo } catch (_: Throwable) { null }
+    val connected = info != null && info.networkId != -1
+    if (connected) {
+        val rssi = info!!.rssi
+        val quality = when {
+            rssi >= -55 -> "عالی"
+            rssi >= -67 -> "خوب"
+            rssi >= -75 -> "متوسط"
+            else -> "ضعیف"
+        }
+        wifiCard.addView(label("وضعیت: متصل به Wi-Fi", 13f, good, true))
+        wifiCard.addView(label("قدرت سیگنال: $rssi dBm  •  کیفیت: $quality", 12f, white), vlp(5, 5))
+        val frequency = try { info.frequency } catch (_: Throwable) { 0 }
+        val band = when {
+            frequency in 2400..2500 -> "2.4 GHz"
+            frequency in 4900..5900 -> "5 GHz"
+            frequency >= 5925 -> "6 GHz"
+            else -> "نامشخص"
+        }
+        if (band != "نامشخص") wifiCard.addView(label("باند Wi-Fi: $band", 12f, muted), vlp(2, 2))
+        val linkSpeed = try { info.linkSpeed } catch (_: Throwable) { 0 }
+        if (linkSpeed > 0) wifiCard.addView(label("سرعت لینک اعلام‌شده: $linkSpeed Mbps", 12f, muted), vlp(2, 2))
+        val advice = when {
+            rssi < -75 -> "سیگنال ضعیف است؛ برای پایداری بیشتر به روتر نزدیک‌تر شو و موانع فیزیکی را کمتر کن. در فاصله‌های دور، باند 2.4 گیگاهرتز معمولاً پوشش بیشتری دارد."
+            rssi < -67 -> "قدرت سیگنال متوسط است؛ نزدیک‌تر شدن به روتر و انتخاب کانال خلوت‌تر در تنظیمات روتر می‌تواند کمک کند."
+            else -> "قدرت سیگنال مناسب است. برای بازی نزدیک روتر بمان و دانلودهای سنگین هم‌زمان را محدود کن."
+        }
+        wifiCard.addView(label(advice, 12f, muted), vlp(6, 8))
+    } else {
+        wifiCard.addView(label("اتصال Wi-Fi فعال شناسایی نشد یا اطلاعات اتصال توسط اندروید محدود شده است.", 12f, muted))
+        wifiCard.addView(label("برای پایداری بهتر، شبکه‌ای با سیگنال قوی‌تر انتخاب کن و در صورت امکان به روتر نزدیک‌تر شو.", 12f, muted), vlp(5, 6))
     }
-} catch (_: Throwable) {
-    info.toString()
+    wifiCard.addView(button("تنظیم و انتخاب شبکه Wi-Fi", true) {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) startActivity(Intent(Settings.Panel.ACTION_WIFI))
+            else startActivity(Intent(Settings.ACTION_WIFI_SETTINGS))
+        } catch (_: Throwable) {
+            try { startActivity(Intent(Settings.ACTION_WIFI_SETTINGS)) }
+            catch (_: Throwable) { startActivity(Intent(Settings.ACTION_SETTINGS)) }
+        }
+    }, vlp(0, 10))
+    content.addView(wifiCard, vlp(0, 10))
+    content.addView(label("Smart Tower تنظیمات داخلی روتر، کانال یا توان ارسال Wi-Fi را خودکار تغییر نمی‌دهد؛ این موارد در اختیار روتر و اندروید هستند.", 11f, muted), vlp(0, 6))
 }
 
-private fun MainActivity.cellCard(info: CellInfo, rank: Int): LinearLayout {
+private fun MainActivity.cellCard(info: CellInfo): LinearLayout {
     val c = card(13)
     val tech = when (info) {
         is CellInfoLte -> "4G LTE"
@@ -128,7 +158,7 @@ private fun MainActivity.cellCard(info: CellInfo, rank: Int): LinearLayout {
         dbm >= -110 -> "متوسط"
         else -> "ضعیف"
     }
-    c.addView(label("رتبه $rank  •  " + (if (info.isRegistered) "● سلول متصل  •  " else "○ سلول قابل مشاهده  •  ") + tech, 13f, if (info.isRegistered) good else accent, true))
+    c.addView(label((if (info.isRegistered) "● سلول متصل  •  " else "○ سلول قابل مشاهده  •  ") + tech, 13f, if (info.isRegistered) good else accent, true))
     c.addView(label("قدرت سیگنال: ${dbm?.let { "$it dBm" } ?: "نامشخص"}  |  کیفیت: $strength", 12f, white), vlp(5, 5))
     val details = ArrayList<String>()
     when (info) {
@@ -171,21 +201,6 @@ private fun MainActivity.cellCard(info: CellInfo, rank: Int): LinearLayout {
         }
     }
     c.addView(label(if (details.isEmpty()) "شناسه و باند: توسط دستگاه ارائه نشده" else details.joinToString("  •  "), 11f, muted), vlp(0, 0))
-
-    val actionText = if (info.isRegistered) "در حال حاضر متصل است" else "رفتن به تنظیمات انتخاب شبکه"
-    c.addView(button(actionText, !info.isRegistered) {
-        if (!info.isRegistered) {
-            try {
-                startActivity(Intent(Settings.ACTION_NETWORK_OPERATOR_SETTINGS))
-            } catch (_: Throwable) {
-                try {
-                    startActivity(Intent(Settings.ACTION_WIRELESS_SETTINGS))
-                } catch (_: Throwable) {
-                    startActivity(Intent(Settings.ACTION_SETTINGS))
-                }
-            }
-        }
-    }, vlp(0, 10))
     return c
 }
 
