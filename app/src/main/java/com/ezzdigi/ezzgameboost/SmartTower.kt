@@ -2,6 +2,8 @@ package com.ezzdigi.ezzgameboost
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.content.Intent
+import android.provider.Settings
 import android.os.Build
 import android.telephony.CellInfo
 import android.telephony.CellInfoLte
@@ -57,35 +59,59 @@ internal fun MainActivity.buildSmartTower() {
 }
 
 private fun MainActivity.renderSmartTowerCells(tm: TelephonyManager) {
-    // Remove previously rendered cell cards while retaining the title, summary and refresh button.
+    // Replace the previous dynamic cell list; keep the screen header, summary and refresh button.
     while (content.childCount > 4) content.removeViewAt(4)
-    section("سلول‌های قابل مشاهده")
-    val cells = try { tm.allCellInfo ?: emptyList() } catch (_: SecurityException) { emptyList() } catch (_: Throwable) { emptyList() }
+
+    section("دو گزینه برتر Smart Tower")
+    val cells = try {
+        tm.allCellInfo ?: emptyList()
+    } catch (_: SecurityException) {
+        emptyList()
+    } catch (_: Throwable) {
+        emptyList()
+    }
+
     if (cells.isEmpty()) {
-        content.addView(label("اطلاعات سلول در دسترس نیست. Location گوشی را روشن کنید و دوباره بررسی کنید.", 12f, warn), vlp(0, 10))
+        content.addView(
+            label("اطلاعات سلول در دسترس نیست. Location گوشی را روشن کنید و دوباره بررسی کنید.", 12f, warn),
+            vlp(0, 10)
+        )
         return
     }
-    val ordered = cells.sortedByDescending { cellDbm(it) ?: -999 }
-    val registered = ordered.filter { it.isRegistered }
-    val others = ordered.filterNot { it.isRegistered }
-    val best = ordered.firstOrNull()
-    if (best != null) {
-        val suggestion = card()
-        suggestion.addView(label("پیشنهاد Smart Tower", 13f, good, true))
-        suggestion.addView(label(if (best.isRegistered) "سلول فعلی بهترین سیگنال قابل مشاهده را دارد." else "این سلول از نظر قدرت سیگنال، گزینه مناسب‌تری در میان سلول‌های قابل مشاهده است؛ اتصال خودکار به آن تضمین‌شده نیست.", 12f, white), vlp(5, 0))
-        content.addView(suggestion, vlp(0, 10))
+
+    // Rank by reported signal strength and show only the two strongest visible cells.
+    val topTwo = cells
+        .distinctBy { cellStableKey(it) }
+        .sortedByDescending { cellDbm(it) ?: -999 }
+        .take(2)
+
+    topTwo.forEachIndexed { index, info ->
+        content.addView(cellCard(info, index + 1), vlp(0, 9))
     }
-    if (registered.isNotEmpty()) {
-        section("سلول متصل")
-        registered.forEach { content.addView(cellCard(it), vlp(0, 8)) }
-    }
-    if (others.isNotEmpty()) {
-        section("سلول‌های دیگر")
-        others.take(12).forEach { content.addView(cellCard(it), vlp(0, 8)) }
-    }
+
+    content.addView(
+        label(
+            "دکمه انتخاب شبکه، تنظیمات شبکه موبایل گوشی را باز می‌کند. انتخاب مستقیم یک دکل مشخص توسط برنامه‌های عادی اندروید پشتیبانی نمی‌شود.",
+            11f,
+            muted
+        ),
+        vlp(0, 8)
+    )
 }
 
-private fun MainActivity.cellCard(info: CellInfo): LinearLayout {
+private fun cellStableKey(info: CellInfo): String = try {
+    when (info) {
+        is CellInfoLte -> "LTE:${info.cellIdentity.ci}:${info.cellIdentity.pci}:${info.isRegistered}"
+        is CellInfoNr -> "NR:${readCellInt(info.cellIdentity, "getNci")}:${readCellInt(info.cellIdentity, "getPci")}:${info.isRegistered}"
+        is CellInfoWcdma -> "WCDMA:${info.cellIdentity.cid}:${info.cellIdentity.psc}:${info.isRegistered}"
+        is CellInfoGsm -> "GSM:${info.cellIdentity.cid}:${info.cellIdentity.bsic}:${info.isRegistered}"
+        else -> info.toString()
+    }
+} catch (_: Throwable) {
+    info.toString()
+}
+
+private fun MainActivity.cellCard(info: CellInfo, rank: Int): LinearLayout {
     val c = card(13)
     val tech = when (info) {
         is CellInfoLte -> "4G LTE"
@@ -102,7 +128,7 @@ private fun MainActivity.cellCard(info: CellInfo): LinearLayout {
         dbm >= -110 -> "متوسط"
         else -> "ضعیف"
     }
-    c.addView(label((if (info.isRegistered) "● سلول متصل  •  " else "○ سلول قابل مشاهده  •  ") + tech, 13f, if (info.isRegistered) good else accent, true))
+    c.addView(label("رتبه $rank  •  " + (if (info.isRegistered) "● سلول متصل  •  " else "○ سلول قابل مشاهده  •  ") + tech, 13f, if (info.isRegistered) good else accent, true))
     c.addView(label("قدرت سیگنال: ${dbm?.let { "$it dBm" } ?: "نامشخص"}  |  کیفیت: $strength", 12f, white), vlp(5, 5))
     val details = ArrayList<String>()
     when (info) {
@@ -145,6 +171,21 @@ private fun MainActivity.cellCard(info: CellInfo): LinearLayout {
         }
     }
     c.addView(label(if (details.isEmpty()) "شناسه و باند: توسط دستگاه ارائه نشده" else details.joinToString("  •  "), 11f, muted), vlp(0, 0))
+
+    val actionText = if (info.isRegistered) "در حال حاضر متصل است" else "رفتن به تنظیمات انتخاب شبکه"
+    c.addView(button(actionText, !info.isRegistered) {
+        if (!info.isRegistered) {
+            try {
+                startActivity(Intent(Settings.ACTION_NETWORK_OPERATOR_SETTINGS))
+            } catch (_: Throwable) {
+                try {
+                    startActivity(Intent(Settings.ACTION_WIRELESS_SETTINGS))
+                } catch (_: Throwable) {
+                    startActivity(Intent(Settings.ACTION_SETTINGS))
+                }
+            }
+        }
+    }, vlp(0, 10))
     return c
 }
 
