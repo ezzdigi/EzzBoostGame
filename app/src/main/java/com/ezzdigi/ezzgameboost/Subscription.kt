@@ -17,7 +17,7 @@ private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
 private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
 
 // Telegram support link for the buy / renew buttons (kept here so this file builds on its own).
-private const val SUPPORT_TG_URL = "https://t.me/ezzgameTM"
+private const val SUPPORT_TG_URL = "https://t.me/ezzgameboostbot"
 
 // ----- Premium subscription (per-user account) --------------------------------
 //
