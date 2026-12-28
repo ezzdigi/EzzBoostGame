@@ -189,7 +189,7 @@ class MainActivity : Activity() {
     // other tabs keep working; those two are neither shown nor built.
     // "ساخت کانفیگ" (8) is a Pro-subscription tab: it appears only while an account is logged in.
     internal val visibleTabs: IntArray
-        get() = intArrayOf(1, 2, 9, 4, 6, 7, 5, 10)
+        get() = intArrayOf(1, 2, 9, 4, 6, 7, 5)
 
     internal var dnsCache: List<DnsProvider>? = null
     internal val dnsProviders: List<DnsProvider>
