@@ -25,7 +25,13 @@ internal object OtherGamesState {
     @Volatile var connectedId = ""
 }
 
-private val OG_FILES = arrayOf("Sub1.txt", "Sub3.txt", "Sub11.txt")
+private val OG_FILES = arrayOf(
+    "Sub1.txt",
+    "Sub3.txt",
+    "Sub11.txt",
+    "Sub17.txt",
+    "All_Configs_Sub.txt"
+)
 private const val OG_RAW = "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/"
 private const val OG_CDN = "https://cdn.jsdelivr.net/gh/barry-far/V2ray-Config@main/"
 private const val OG_POOL = 900
